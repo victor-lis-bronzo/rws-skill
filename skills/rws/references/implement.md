@@ -1,46 +1,46 @@
 # /implement
 
-**Objetivo:** orquestrar a construção mecânica de software partindo de especificações persistentes na wiki, aplicando o ciclo completo de TDD até a entrega final com histórico limpo e rastreável.
+**Goal:** orchestrate the mechanical construction of software from persistent specifications in the wiki, applying the full TDD cycle through to final delivery with a clean, traceable history.
 
-## Formas de Acionamento
+## Ways to Invoke
 
-| Invocação | Comportamento |
+| Invocation | Behavior |
 |---|---|
-| `/implement <slug-ou-id>` | Executa a task específica diretamente (ex.: `/implement webhook-stripe` ou `/implement #42`). |
-| `/implement vertical:<nome>` | Filtra as tasks pendentes daquela verticalidade e executa a de maior prioridade/sem bloqueios. |
-| `/implement` ou `/implement --roadmap` | Analisa todo o roadmap de tasks da wiki, determina a próxima tarefa viável e executa. |
+| `/implement <slug-or-id>` | Runs the specific task directly (e.g. `/implement stripe-webhook` or `/implement #42`). |
+| `/implement vertical:<name>` | Filters the pending tasks of that vertical and runs the highest-priority/unblocked one. |
+| `/implement` or `/implement --roadmap` | Analyzes the wiki's whole task roadmap, determines the next viable task and runs it. |
 
 ---
 
-## Passos
+## Steps
 
-### 1. Resolução do Alvo e Análise de Roadmap
+### 1. Target Resolution and Roadmap Analysis
 
-1. **Se informado um ticket específico**:
-   - Localizar `wiki/tasks/<slug>.md`.
-   - Verificar se as dependências declaradas em `depends_on` estão com `status: completed`.
-   - Se houver pendências não concluídas, alertar o usuário antes de prosseguir.
+1. **If a specific ticket was given**:
+   - Locate `wiki/tasks/<slug>.md`.
+   - Check that the dependencies declared in `depends_on` have `status: completed`.
+   - If there are unfinished dependencies, warn the user before proceeding.
 
-2. **Se informado `vertical:<nome>` ou sem argumentos (modo Roadmap)**:
-   - Fazer varredura de todos os arquivos em `wiki/tasks/*.md` com `status: planned`.
-   - Se `vertical:` foi especificado, filtrar apenas as tasks pertencentes àquela vertical.
-   - Construir a ordenação lógica:
-     1. Tasks com **todas as dependências (`depends_on`) já concluídas** (`status: completed`);
-     2. Ordenadas por nível de prioridade (`high` > `medium` > `low`);
-     3. Ordem de criação (`created`).
-   - Apresentar o roadmap resumido ao usuário:
+2. **If `vertical:<name>` or no arguments were given (Roadmap mode)**:
+   - Scan all files in `wiki/tasks/*.md` with `status: planned`.
+   - If `vertical:` was specified, keep only the tasks that belong to that vertical.
+   - Build the logical ordering:
+     1. Tasks with **all dependencies (`depends_on`) already finished** (`status: completed`);
+     2. Ordered by priority level (`high` > `medium` > `low`);
+     3. Creation order (`created`).
+   - Present the summarized roadmap to the user:
      ```markdown
-     ### Roadmap de Execução: <vertical ou geral>
-     1. 🟢 [[task-proxima]] (Prioridade: high · Dependências resolvidas) 👈 Alvo atual
-     2. ⏳ [[task-futura]] (Aguardando conclusão de [[task-proxima]])
+     ### Execution Roadmap: <vertical or general>
+     1. 🟢 [[next-task]] (Priority: high · Dependencies resolved) 👈 Current target
+     2. ⏳ [[future-task]] (Waiting for [[next-task]] to finish)
      ```
-   - Se houver mais de uma task desimpedida com mesma prioridade, usar pergunta de múltipla escolha com a recomendação em primeiro lugar.
+   - If more than one unblocked task has the same priority, use a multiple-choice question with the recommendation first.
 
 ---
 
-### 2. Pipeline de Execução (TDD → Code → Review)
+### 2. Execution Pipeline (TDD → Code → Review)
 
-Uma vez definido o `<slug>` da task, o orquestrador executa as 3 etapas em sequência ininterrupta:
+Once the task's `<slug>` is defined, the orchestrator runs the 3 stages in an uninterrupted sequence:
 
 ```mermaid
 flowchart LR
@@ -48,31 +48,31 @@ flowchart LR
     B --> C["/ticket:review\n(Refactor + Commit + Sync)"]
 ```
 
-1. **Fase RED — [/ticket:tdd](./ticket-tdd.md)**:
-   - Altera status para `in_progress` (na wiki e issue GitHub).
-   - Escreve os testes unitários/integrados cobrindo critérios de aceite e casos de borda.
-   - Roda a suíte de testes e valida que os novos testes falham pelo motivo correto.
+1. **RED phase — [/ticket:tdd](./ticket-tdd.md)**:
+   - Changes the status to `in_progress` (in the wiki and the GitHub issue).
+   - Writes the unit/integration tests covering acceptance criteria and edge cases.
+   - Runs the test suite and validates that the new tests fail for the right reason.
 
-2. **Fase GREEN — [/ticket:code](./ticket-code.md)**:
-   - Implementa a lógica no código de produção respeitando o `schema/schema.md`.
-   - Roda a suíte iterativamente até atingir **100% de testes verdes**.
-   - Assegura que nenhum teste preexistente sofreu regressão.
+2. **GREEN phase — [/ticket:code](./ticket-code.md)**:
+   - Implements the logic in production code, respecting `schema/schema.md`.
+   - Runs the suite iteratively until **100% of tests are green**.
+   - Ensures no pre-existing test regressed.
 
-3. **Fase REFACTOR & SYNC — [/ticket:review](./ticket-review.md)**:
-   - Roda linters e verificadores estáticos do projeto.
-   - Refatora duplicações e simplifica a implementação mantendo os testes verdes.
-   - Cria o commit estritamente convencional:
-     `git commit -m "<tipo>(<vertical>): <descrição> (#<issue>)"`
-   - Atualiza `wiki/tasks/<slug>.md` para `status: completed`.
-   - Atualiza entidades afetadas com [/wiki:increment](./wiki-increment.md).
-   - Fecha a issue no GitHub com comentário e label `status:done`.
-   - Registra o encerramento em `wiki/log.md`.
+3. **REFACTOR & SYNC phase — [/ticket:review](./ticket-review.md)**:
+   - Runs the project's linters and static checkers.
+   - Refactors duplication and simplifies the implementation while keeping the tests green.
+   - Creates the strictly conventional commit:
+     `git commit -m "<type>(<vertical>): <description> (#<issue>)"`
+   - Updates `wiki/tasks/<slug>.md` to `status: completed`.
+   - Updates affected entities with [/wiki:increment](./wiki-increment.md).
+   - Closes the GitHub issue with a comment and the `status:done` label.
+   - Records the closure in `wiki/log.md`.
 
 ---
 
-### 3. Conclusão e Próximo Passo
+### 3. Completion and Next Step
 
-Ao concluir o pipeline:
-- Informar o resultado da entrega (testes verdes, commit gerado, issue fechada).
-- Se estiver rodando no escopo de uma vertical com outras tasks planejadas, perguntar se deseja avançar para o próximo item do roadmap:
-  *"Deseja executar a próxima task: `[[slug-da-proxima-task]]`? (/implement [[slug-da-proxima-task]])"*.
+When the pipeline finishes:
+- Report the delivery result (green tests, commit created, issue closed).
+- If running within a vertical that has other planned tasks, ask whether to move on to the next roadmap item:
+  *"Do you want to run the next task: `[[next-task-slug]]`? (/implement [[next-task-slug]])"*.

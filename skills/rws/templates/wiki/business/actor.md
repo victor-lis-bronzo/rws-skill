@@ -1,29 +1,29 @@
 ---
-title: "<Nome do ator>"
+title: "<Actor name>"
 type: actor
 status: active
-tags: [negocio]
+tags: [business]
 sources: []
-related: ["[[catalogo]]"]
-created: AAAA-MM-DD
-updated: AAAA-MM-DD
+related: ["[[catalog]]"]
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# <Nome do ator>
+# <Actor name>
 
-<Quem é este ator em 1-2 frases, usando os termos do [[glossario]]. Pode ser uma pessoa, um papel, uma área ou uma organização externa.>
+<Who this actor is in 1-2 sentences, using the terms of the [[glossary]]. It can be a person, a role, a department or an external organization.>
 
-## Objetivos
-<!-- O que este ator quer alcançar ao se relacionar com o negócio -->
-- <Objetivo>
+## Goals
+<!-- What this actor wants to achieve when dealing with the business -->
+- <Goal>
 
-## Pode
-<!-- Ações permitidas; cite a regra que autoriza quando houver -->
-- <Ação permitida> ([[br-001-<slug>]])
+## May
+<!-- Allowed actions; cite the rule that authorizes them when there is one -->
+- <Allowed action> ([[br-001-<slug>]])
 
-## Não pode
-<!-- Ações proibidas; cite a regra que proíbe -->
-- <Ação proibida> ([[br-002-<slug>]])
+## May not
+<!-- Forbidden actions; cite the rule that forbids them -->
+- <Forbidden action> ([[br-002-<slug>]])
 
-## Processos em que participa
-- [[<slug-do-processo>]] — <papel do ator neste processo>
+## Processes they take part in
+- [[<process-slug>]] — <the actor's role in this process>

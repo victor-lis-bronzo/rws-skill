@@ -1,33 +1,33 @@
 # /ticket:add
 
-**Objetivo:** exportar ou sincronizar uma task existente em `wiki/tasks/` para o GitHub Issues, mantendo a consistência de flags e links sem recriar o arquivo da wiki.
+**Goal:** export or sync an existing task in `wiki/tasks/` to GitHub Issues, keeping flags and links consistent without recreating the wiki file.
 
-## Passos
+## Steps
 
-1. **Localizar a Task**:
-   - Localizar o arquivo `wiki/tasks/<slug>.md`.
-   - Ler o frontmatter (`title`, `vertical`, `status`, `github_issue`).
-   - Se já possuir `github_issue` válido (número inteiro), confirmar com o usuário se deseja reabrir ou manter a issue existente.
+1. **Locate the Task**:
+   - Locate the file `wiki/tasks/<slug>.md`.
+   - Read the frontmatter (`title`, `vertical`, `status`, `github_issue`).
+   - If it already has a valid `github_issue` (integer), confirm with the user whether to reopen or keep the existing issue.
 
-2. **Validar Metadados**:
-   - Garantir que `vertical:` está definido (se não estiver, inferir pelo domínio ou perguntar ao usuário).
-   - Determinar a flag de status inicial do GitHub (`status:planned` ou `status:in_progress` conforme o status do `.md`).
+2. **Validate Metadata**:
+   - Make sure `vertical:` is defined (if not, infer it from the domain or ask the user).
+   - Determine the initial GitHub status flag (`status:planned` or `status:in_progress`, according to the `.md` status).
 
-3. **Criar a Issue no GitHub**:
-   - Verificar autenticação com `gh auth status`.
-   - Executar:
+3. **Create the GitHub Issue**:
+   - Check authentication with `gh auth status`.
+   - Run:
      ```bash
      gh issue create --title "<title>" --body "Ref Wiki: [[wiki/tasks/<slug>.md]]&#10;&#10;$(cat wiki/tasks/<slug>.md)" --label "vertical:<vertical>,status:<status>"
      ```
-   - Capturar o número da issue criada.
+   - Capture the number of the created issue.
 
-4. **Atualizar a Task na Wiki**:
-   - Atualizar o frontmatter de `wiki/tasks/<slug>.md`:
-     `github_issue: <número>`
-     `updated: AAAA-MM-DD`
+4. **Update the Task in the Wiki**:
+   - Update the frontmatter of `wiki/tasks/<slug>.md`:
+     `github_issue: <number>`
+     `updated: YYYY-MM-DD`
 
-5. **Atualizar Index e Log**:
-   - Atualizar a linha correspondente em `wiki/index.md` adicionando `· issue: #<número>`.
-   - Append em `wiki/log.md`:
-     `## [AAAA-MM-DD] ticket:add | <slug>`
-     `- Issue #<número> criada no GitHub para a task [[<slug>]] (vertical: <vertical>).`
+5. **Update Index and Log**:
+   - Update the matching line in `wiki/index.md`, adding `· issue: #<number>`.
+   - Append to `wiki/log.md`:
+     `## [YYYY-MM-DD] ticket:add | <slug>`
+     `- Issue #<number> created on GitHub for task [[<slug>]] (vertical: <vertical>).`

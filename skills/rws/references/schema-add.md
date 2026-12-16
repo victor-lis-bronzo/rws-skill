@@ -1,29 +1,29 @@
 # /schema:add
 
-> O schema governa o comportamento do agente. **Nada entra sem aprovação explícita.**
-> (Se veio de `/grill` ou `/grill-design`, a aprovação do gate já vale.)
+> The schema governs the agent's behavior. **Nothing goes in without explicit approval.**
+> (If it came from `/grill` or `/grill-design`, the gate approval already counts.)
 
-## O que pertence ao schema
-- Convenções de código e arquitetura (ex.: "services não acessam o banco direto").
-- Tipos de página extras, campos de frontmatter, taxonomias de tags.
-- Workflows específicos do projeto (ex.: "toda migration gera página em entities/").
-- Regras de design system (`schema/design-system.md`).
-- Preferências do usuário sobre o processo (ex.: "ingestão sempre em modo batch").
+## What belongs in the schema
+- Code and architecture conventions (e.g. "services do not access the database directly").
+- Extra page types, frontmatter fields, tag taxonomies.
+- Project-specific workflows (e.g. "every migration generates a page in entities/").
+- Design system rules (`schema/design-system.md`).
+- User preferences about the process (e.g. "ingestion always in batch mode").
 
-Se é **descrição do projeto** e não **regra**, vai para a wiki (`/wiki:add`).
+If it is a **description of the project** and not a **rule**, it goes in the wiki (`/wiki:add`).
 
-## Passos
-1. Verificar se já existe regra equivalente ou conflitante em `schema/` → se sim, propor `/schema:increment`.
-2. Redigir a regra no formato:
+## Steps
+1. Check whether an equivalent or conflicting rule already exists in `schema/` → if so, propose `/schema:increment`.
+2. Write the rule in this format:
    ```markdown
-   ### <ID curto> — <título>
-   - **Regra:** <imperativo claro e verificável>
-   - **Motivo:** <por quê>
-   - **Exemplo:** ✅ ... / ❌ ...
-   - **Origem:** [[decisao-ou-pagina]] · AAAA-MM-DD
+   ### <Short ID> — <title>
+   - **Rule:** <clear, verifiable imperative>
+   - **Reason:** <why>
+   - **Example:** ✅ ... / ❌ ...
+   - **Origin:** [[decision-or-page]] · YYYY-MM-DD
    ```
-3. Escolher o arquivo: seção apropriada de `schema/schema.md`, `schema/design-system.md`, ou novo `schema/<tema>.md` (linkado a partir de `schema/schema.md`).
-4. Pedir aprovação (exceto se já aprovado num gate de grill).
-5. Gravar; se a regra criar novo tipo de página, criar também o template em `schema/templates/`.
-6. Append em `wiki/log.md`: `## [AAAA-MM-DD] schema:add | <ID> — <título>`.
-7. Se a regra exige adequar páginas existentes, listar e oferecer `/wiki:increment` em lote.
+3. Choose the file: the appropriate section of `schema/schema.md`, `schema/design-system.md`, or a new `schema/<topic>.md` (linked from `schema/schema.md`).
+4. Ask for approval (unless already approved at a grill gate).
+5. Write it; if the rule creates a new page type, also create the template in `schema/templates/`.
+6. Append to `wiki/log.md`: `## [YYYY-MM-DD] schema:add | <ID> — <title>`.
+7. If the rule requires adapting existing pages, list them and offer a batch `/wiki:increment`.

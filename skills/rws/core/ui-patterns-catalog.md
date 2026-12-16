@@ -1,117 +1,117 @@
-# Catálogo de Patterns de UI × Aplicações de Referência
+# Catalog of UI Patterns × Reference Applications
 
-Usado pelo `/grill-design` para **sugerir patterns nomeados** e **apps correlatos** a cada decisão.
-Não é exaustivo: o agente deve complementar com conhecimento próprio e, se possível, pesquisa web.
+Used by `/grill-design` to **suggest named patterns** and **related apps** for each decision.
+It is not exhaustive: the agent should complement it with its own knowledge and, if possible, web research.
 
-## Como usar
-1. Identifique o **problema de interface** (ex.: "usuário precisa achar 1 item entre milhares").
-2. Encontre a categoria abaixo e ofereça **2-3 patterns** com prós/contras.
-3. Cite **2-3 apps de referência** e diga exatamente **o que copiar** de cada um.
-4. Recomende um, justificando pelo contexto do projeto (público, densidade, plataforma).
+## How to use
+1. Identify the **interface problem** (e.g. "the user needs to find 1 item among thousands").
+2. Find the category below and offer **2-3 patterns** with pros/cons.
+3. Cite **2-3 reference apps** and say exactly **what to copy** from each one.
+4. Recommend one, justified by the project's context (audience, density, platform).
 
 ---
 
-## Navegação e estrutura
+## Navigation and structure
 
-| Pattern | Quando usar | Evitar quando | Referências |
+| Pattern | When to use | Avoid when | References |
 |---|---|---|---|
-| **Sidebar persistente** | Apps com 5+ seções e uso diário | Mobile-first, poucas seções | Linear, Notion, Slack |
-| **Top nav + tabs** | Poucas seções, conteúdo largo | Hierarquia profunda | GitHub (repo), Vercel |
-| **Bottom tab bar** | Mobile, 3-5 destinos principais | Desktop, >5 destinos | Instagram, Nubank, Spotify |
-| **Command Palette (⌘K)** | Power users, muitas ações | Público leigo como único acesso | Linear, Raycast, VS Code, Vercel |
-| **Breadcrumbs** | Hierarquias de 3+ níveis | Apps rasos | Google Drive, AWS Console |
-| **Workspace switcher** | Multi-tenant / multi-org | Usuário com 1 conta | Slack, Vercel, Notion |
+| **Persistent sidebar** | Apps with 5+ sections and daily use | Mobile-first, few sections | Linear, Notion, Slack |
+| **Top nav + tabs** | Few sections, wide content | Deep hierarchy | GitHub (repo), Vercel |
+| **Bottom tab bar** | Mobile, 3-5 main destinations | Desktop, >5 destinations | Instagram, Nubank, Spotify |
+| **Command Palette (⌘K)** | Power users, many actions | As the only access for a lay audience | Linear, Raycast, VS Code, Vercel |
+| **Breadcrumbs** | Hierarchies of 3+ levels | Shallow apps | Google Drive, AWS Console |
+| **Workspace switcher** | Multi-tenant / multi-org | User with 1 account | Slack, Vercel, Notion |
 
-## Listas, dados e busca
+## Lists, data and search
 
-| Pattern | Quando usar | Evitar quando | Referências |
+| Pattern | When to use | Avoid when | References |
 |---|---|---|---|
-| **Data table + filtros facetados** | Muitos registros, atributos comparáveis | Mobile, itens visuais | Stripe Dashboard, Airtable, Retool |
-| **Master-Detail (split view)** | Navegar lista e ver detalhe sem perder contexto | Telas estreitas | Gmail, Linear, Apple Mail |
-| **Kanban** | Itens com estados/fluxo | Muitos estados (>7) ou muitos itens por coluna | Trello, Linear (board), Jira |
-| **Cards grid** | Itens visuais / heterogêneos | Comparar atributos | Airbnb, Dribbble, Notion gallery |
-| **Infinite scroll** | Consumo de feed | Quando o usuário precisa "chegar ao fim" ou voltar | Twitter/X, Pinterest |
-| **Paginação** | Dados tabulares, referência de posição | Feeds | Google Search, Stripe |
-| **Saved views / filtros salvos** | Usuários repetem as mesmas consultas | Uso esporádico | Linear, Airtable, HubSpot |
-| **Search-as-you-type** | Catálogos grandes | Backend lento sem debounce | Algolia demos, Spotify |
+| **Data table + faceted filters** | Many records, comparable attributes | Mobile, visual items | Stripe Dashboard, Airtable, Retool |
+| **Master-Detail (split view)** | Browse a list and see details without losing context | Narrow screens | Gmail, Linear, Apple Mail |
+| **Kanban** | Items with states/flow | Many states (>7) or many items per column | Trello, Linear (board), Jira |
+| **Cards grid** | Visual / heterogeneous items | Comparing attributes | Airbnb, Dribbble, Notion gallery |
+| **Infinite scroll** | Feed consumption | When the user needs to "reach the end" or come back | Twitter/X, Pinterest |
+| **Pagination** | Tabular data, position reference | Feeds | Google Search, Stripe |
+| **Saved views / saved filters** | Users repeat the same queries | Sporadic use | Linear, Airtable, HubSpot |
+| **Search-as-you-type** | Large catalogs | Slow backend without debounce | Algolia demos, Spotify |
 
-## Criação e edição
+## Creation and editing
 
-| Pattern | Quando usar | Evitar quando | Referências |
+| Pattern | When to use | Avoid when | References |
 |---|---|---|---|
-| **Wizard / Stepper** | Processo longo, ordem importa, onboarding | Usuários experientes editando 1 campo | Stripe onboarding, TurboTax |
-| **Inline edit** | Edições pequenas e frequentes | Validação complexa | Notion, Airtable, Linear |
-| **Modal / Dialog** | Tarefa curta e focada | Formulários longos | GitHub (novo repo), Figma |
-| **Drawer / Side panel** | Editar mantendo contexto da lista | Conteúdo que precisa da tela inteira | Linear (issue peek), HubSpot |
-| **Autosave + indicador** | Documentos, formulários longos | Ações com consequência financeira | Google Docs, Notion |
-| **Optimistic UI** | Ações de alta frequência e baixa falha | Pagamentos, ações irreversíveis | Linear, Trello, Twitter likes |
-| **Undo toast** (em vez de confirmação) | Ações destrutivas reversíveis | Irreversível de verdade | Gmail ("Desfazer"), Linear |
-| **Slash commands no editor** | Editores ricos | Formulários simples | Notion, Slack, Linear |
+| **Wizard / Stepper** | Long process, order matters, onboarding | Experienced users editing 1 field | Stripe onboarding, TurboTax |
+| **Inline edit** | Small, frequent edits | Complex validation | Notion, Airtable, Linear |
+| **Modal / Dialog** | Short, focused task | Long forms | GitHub (new repo), Figma |
+| **Drawer / Side panel** | Edit while keeping the list context | Content that needs the full screen | Linear (issue peek), HubSpot |
+| **Autosave + indicator** | Documents, long forms | Actions with financial consequences | Google Docs, Notion |
+| **Optimistic UI** | High-frequency, low-failure actions | Payments, irreversible actions | Linear, Trello, Twitter likes |
+| **Undo toast** (instead of confirmation) | Reversible destructive actions | Truly irreversible | Gmail ("Undo"), Linear |
+| **Slash commands in the editor** | Rich editors | Simple forms | Notion, Slack, Linear |
 
-## Feedback e estados
+## Feedback and states
 
-| Pattern | Quando usar | Referências |
+| Pattern | When to use | References |
 |---|---|---|
-| **Skeleton loading** | Layout previsível, carregamento < 3s | YouTube, LinkedIn, Facebook |
-| **Spinner / progress** | Operação indeterminada / com % conhecido | macOS, uploads do Google Drive |
-| **Empty state educativo** | Primeiro uso; mostrar valor + CTA | Linear, Notion, Dropbox |
-| **Error state com ação** | Falha recuperável (retry, contato) | Stripe, Vercel deploy logs |
-| **Toast / Snackbar** | Confirmação não-bloqueante | Gmail, Linear, Vercel |
-| **Inline validation** | Formulários | Stripe Checkout, GOV.UK |
-| **Status page / banner global** | Incidentes, manutenção | GitHub, Vercel |
+| **Skeleton loading** | Predictable layout, loading < 3s | YouTube, LinkedIn, Facebook |
+| **Spinner / progress** | Indeterminate operation / with known % | macOS, Google Drive uploads |
+| **Educational empty state** | First use; show value + CTA | Linear, Notion, Dropbox |
+| **Error state with action** | Recoverable failure (retry, contact) | Stripe, Vercel deploy logs |
+| **Toast / Snackbar** | Non-blocking confirmation | Gmail, Linear, Vercel |
+| **Inline validation** | Forms | Stripe Checkout, GOV.UK |
+| **Status page / global banner** | Incidents, maintenance | GitHub, Vercel |
 
-## Onboarding e ativação
+## Onboarding and activation
 
-| Pattern | Quando usar | Referências |
+| Pattern | When to use | References |
 |---|---|---|
-| **Checklist de onboarding** | SaaS com vários passos de setup | Stripe, Vercel, Intercom |
-| **Template gallery** | Página em branco intimida | Notion, Figma, Miro |
-| **Sample data / sandbox** | Produto de dados | Stripe test mode, Metabase |
-| **Progressive disclosure** | Produto com muitas features | Apple Settings, Figma |
-| **Product tour (tooltips)** | Pouco recomendado; use com parcimônia | Intercom, Pendo |
+| **Onboarding checklist** | SaaS with several setup steps | Stripe, Vercel, Intercom |
+| **Template gallery** | A blank page is intimidating | Notion, Figma, Miro |
+| **Sample data / sandbox** | Data product | Stripe test mode, Metabase |
+| **Progressive disclosure** | Product with many features | Apple Settings, Figma |
+| **Product tour (tooltips)** | Rarely recommended; use sparingly | Intercom, Pendo |
 
-## Dashboards e analytics
+## Dashboards and analytics
 
-| Pattern | Quando usar | Referências |
+| Pattern | When to use | References |
 |---|---|---|
-| **KPI cards + tendência** | Visão executiva rápida | Stripe Home, Shopify, Vercel Analytics |
-| **Seletor de período global** | Todos os gráficos compartilham o filtro | Google Analytics, Mixpanel, PostHog |
-| **Drill-down** | Do agregado ao registro | Metabase, Amplitude |
-| **Comparação com período anterior** | Métricas de negócio | Stripe, Plausible |
+| **KPI cards + trend** | Quick executive view | Stripe Home, Shopify, Vercel Analytics |
+| **Global period selector** | All charts share the filter | Google Analytics, Mixpanel, PostHog |
+| **Drill-down** | From the aggregate to the record | Metabase, Amplitude |
+| **Comparison with previous period** | Business metrics | Stripe, Plausible |
 
-## Configurações, permissões e conta
+## Settings, permissions and account
 
-| Pattern | Quando usar | Referências |
+| Pattern | When to use | References |
 |---|---|---|
-| **Settings com nav lateral agrupada** | Muitas configurações | GitHub Settings, Vercel, Linear |
-| **Zona de perigo (danger zone)** | Ações destrutivas de conta/projeto | GitHub, Vercel |
-| **Roles + matriz de permissões** | B2B multiusuário | Notion, Figma, Google Workspace |
-| **Billing com plano atual + uso** | SaaS por assinatura | Vercel, OpenAI Platform, Supabase |
+| **Settings with grouped side nav** | Many settings | GitHub Settings, Vercel, Linear |
+| **Danger zone** | Destructive account/project actions | GitHub, Vercel |
+| **Roles + permission matrix** | Multi-user B2B | Notion, Figma, Google Workspace |
+| **Billing with current plan + usage** | Subscription SaaS | Vercel, OpenAI Platform, Supabase |
 
-## E-commerce, checkout e marketplaces
+## E-commerce, checkout and marketplaces
 
-| Pattern | Quando usar | Referências |
+| Pattern | When to use | References |
 |---|---|---|
-| **Checkout em uma página** | Compras simples | Shopify, Stripe Checkout |
-| **Carrinho em drawer** | Continuar comprando | Shopify themes, Apple Store |
-| **Filtros laterais + chips** | Catálogo grande | Amazon, Mercado Livre, Zalando |
-| **Mapa + lista sincronizados** | Itens geolocalizados | Airbnb, Zillow, iFood |
+| **One-page checkout** | Simple purchases | Shopify, Stripe Checkout |
+| **Cart in a drawer** | Keep shopping | Shopify themes, Apple Store |
+| **Side filters + chips** | Large catalog | Amazon, Mercado Livre, Zalando |
+| **Synced map + list** | Geolocated items | Airbnb, Zillow, iFood |
 
 ## Mobile
 
-| Pattern | Quando usar | Referências |
+| Pattern | When to use | References |
 |---|---|---|
-| **Bottom sheet** | Ações/contexto sem sair da tela | Google Maps, Uber, Apple Maps |
-| **Pull-to-refresh** | Conteúdo que atualiza | Twitter/X, Gmail |
-| **Swipe actions** | Ações rápidas em listas | Apple Mail, Gmail, Tinder |
-| **FAB (Floating Action Button)** | Uma ação primária dominante | Gmail (escrever), Google Keep |
+| **Bottom sheet** | Actions/context without leaving the screen | Google Maps, Uber, Apple Maps |
+| **Pull-to-refresh** | Content that updates | Twitter/X, Gmail |
+| **Swipe actions** | Quick actions in lists | Apple Mail, Gmail, Tinder |
+| **FAB (Floating Action Button)** | One dominant primary action | Gmail (compose), Google Keep |
 
 ---
 
-## Fontes para pesquisa adicional
-- Mobbin (mobbin.com) — screenshots de apps reais por pattern
-- Page Flows (pageflows.com) — gravações de fluxos
+## Sources for further research
+- Mobbin (mobbin.com) — screenshots of real apps by pattern
+- Page Flows (pageflows.com) — flow recordings
 - UI Patterns (ui-patterns.com)
-- Nielsen Norman Group (nngroup.com) — fundamentação de UX
-- Refactoring UI — hierarquia visual e espaçamento
-- Material Design / Apple HIG — guidelines de plataforma
+- Nielsen Norman Group (nngroup.com) — UX foundations
+- Refactoring UI — visual hierarchy and spacing
+- Material Design / Apple HIG — platform guidelines

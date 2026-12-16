@@ -1,57 +1,57 @@
 ---
 title: Design System
 type: schema
-updated: AAAA-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# Design System — <projeto>
+# Design System — <project>
 
-> Regras visuais e de interação. Gerado/evoluído por `/grill-design` via `/schema:add|increment`.
+> Visual and interaction rules. Generated/evolved by `/grill-design` via `/schema:add|increment`.
 
-## 1. Fundamentos
-| Item | Decisão |
+## 1. Foundations
+| Item | Decision |
 |---|---|
-| Biblioteca de componentes | ex.: shadcn/ui + Radix |
-| Estilização | ex.: Tailwind CSS |
-| Ícones | ex.: lucide |
-| Dark mode | sim / não / automático |
-| Plataformas | desktop / mobile / ambos |
+| Component library | e.g. shadcn/ui + Radix |
+| Styling | e.g. Tailwind CSS |
+| Icons | e.g. lucide |
+| Dark mode | yes / no / automatic |
+| Platforms | desktop / mobile / both |
 
 ## 2. Tokens
-### Cores semânticas
-| Token | Uso | Light | Dark |
+### Semantic colors
+| Token | Use | Light | Dark |
 |---|---|---|---|
-| `--primary` | Ação principal | | |
-| `--destructive` | Ações destrutivas | | |
-| `--muted` | Texto secundário | | |
+| `--primary` | Primary action | | |
+| `--destructive` | Destructive actions | | |
+| `--muted` | Secondary text | | |
 
-### Tipografia
-| Token | Tamanho / peso | Uso |
+### Typography
+| Token | Size / weight | Use |
 |---|---|---|
 
-### Espaçamento e raio
-- Escala: 4px (4, 8, 12, 16, 24, 32, 48)
-- Raio: 
+### Spacing and radius
+- Scale: 4px (4, 8, 12, 16, 24, 32, 48)
+- Radius: 
 
-## 3. Patterns padrão do projeto
-| Problema | Pattern adotado | Referência |
+## 3. Project default patterns
+| Problem | Adopted pattern | Reference |
 |---|---|---|
-| Listas grandes | | |
-| Edição | | |
-| Confirmação destrutiva | | |
+| Large lists | | |
+| Editing | | |
+| Destructive confirmation | | |
 | Loading | | |
 | Empty state | | |
 
-## 4. Regras
+## 4. Rules
 <!--
-### DS-<n> — <título>
-- **Regra:**
-- **Motivo:**
-- **Exemplo:** ✅ / ❌
-- **Origem:** [[ui-spec]] · AAAA-MM-DD
+### DS-<n> — <title>
+- **Rule:**
+- **Reason:**
+- **Example:** ✅ / ❌
+- **Origin:** [[ui-spec]] · YYYY-MM-DD
 -->
 
-## 5. Acessibilidade (mínimo)
-- Contraste WCAG AA
-- Todo elemento interativo acessível por teclado com foco visível
-- Respeitar `prefers-reduced-motion`
+## 5. Accessibility (minimum)
+- WCAG AA contrast
+- Every interactive element reachable by keyboard with visible focus
+- Respect `prefers-reduced-motion`

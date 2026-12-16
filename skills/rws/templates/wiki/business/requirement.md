@@ -1,39 +1,39 @@
 ---
-title: "<Necessidade em uma frase curta>"
+title: "<Need in one short sentence>"
 type: requirement
-id: REQ-001              # REQ-### (3+ dígitos, maiúsculo); igual ao prefixo do arquivo req-001-<slug>.md. Nunca reutilizar.
+id: REQ-001              # REQ-### (3+ digits, uppercase); same as the file prefix req-001-<slug>.md. Never reuse.
 priority: must           # must | should | could | wont
 status: draft            # draft | active | deprecated
-rules: ["[[br-001-<slug>]]"]   # regras de negócio que este requisito atende
-tags: [negocio]
+rules: ["[[br-001-<slug>]]"]   # business rules this requirement fulfills
+tags: [business]
 sources: []
-related: ["[[catalogo]]"]
-# superseded_by: "[[req-002-<slug>]]"  # apenas quando status: deprecated
-created: AAAA-MM-DD
-updated: AAAA-MM-DD
+related: ["[[catalog]]"]
+# superseded_by: "[[req-002-<slug>]]"  # only when status: deprecated
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# REQ-001 — <Necessidade em uma frase curta>
+# REQ-001 — <Need in one short sentence>
 
-## Necessidade
-**Como** [[<slug-do-ator>]], **preciso** <capacidade>, **para** <benefício de negócio>.
+## Need
+**As** [[<actor-slug>]], **I need** <capability>, **so that** <business benefit>.
 
-## Regras relacionadas
-- [[br-001-<slug>]] — <regra em uma frase>
+## Related rules
+- [[br-001-<slug>]] — <rule in one sentence>
 
-## Critérios de aceite
-<!-- Obrigatório. Em Dado/Quando/Então, linguagem de negócio, valores concretos. -->
+## Acceptance criteria
+<!-- Mandatory. In Given/When/Then, business language, concrete values. -->
 
-### Critério 1 — <caminho principal>
-- **Dado** <situação inicial>
-- **Quando** <acontecimento>
-- **Então** <resultado observável pelo negócio>
+### Criterion 1 — <main path>
+- **Given** <initial situation>
+- **When** <event>
+- **Then** <result observable by the business>
 
-### Critério 2 — <variação ou caso de borda>
-- **Dado** <situação inicial>
-- **Quando** <acontecimento>
-- **Então** <resultado observável pelo negócio>
+### Criterion 2 — <variation or edge case>
+- **Given** <initial situation>
+- **When** <event>
+- **Then** <result observable by the business>
 
-## Fora de escopo
-<!-- O que este requisito explicitamente não cobre -->
-- <Item fora de escopo>
+## Out of scope
+<!-- What this requirement explicitly does not cover -->
+- <Out-of-scope item>

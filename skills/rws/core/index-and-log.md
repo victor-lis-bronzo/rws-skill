@@ -1,77 +1,77 @@
-# index.md e log.md
+# index.md and log.md
 
-Duas páginas especiais que permitem navegar a wiki sem infraestrutura de embeddings
-(funciona bem até ~100 fontes / centenas de páginas).
+Two special pages that make the wiki navigable without embedding infrastructure
+(works well up to ~100 sources / hundreds of pages).
 
-## wiki/index.md — orientado a conteúdo
+## wiki/index.md — content-oriented
 
-Catálogo de **todas** as páginas, agrupado por tipo. Uma linha por página: link + resumo de uma linha + metadados.
-O agente **lê o index primeiro** em toda Query e **atualiza o index em toda escrita**.
+Catalog of **all** pages, grouped by type. One line per page: link + one-line summary + metadata.
+The agent **reads the index first** on every Query and **updates the index on every write**.
 
 ```markdown
-# Índice
+# Index
 
-> Última atualização: 2026-10-16 · 24 páginas · 6 fontes
+> Last updated: 2026-10-16 · 24 pages · 6 sources
 
-## Visão geral
-- [[overview]] — O que é o projeto, para quem e como está organizado.
+## Overview
+- [[overview]] — What the project is, who it is for and how it is organized.
 
-## Negócio
-- [[catalogo]] — Porta de entrada para stakeholders: processos, regras e requisitos.
-- [[glossario]] — Termos do negócio.
-- [[br-012-desconto-maximo]] — BR-012 · Desconto não ultrapassa 15% do pedido. · status: active
-- [[req-004-aplicar-desconto]] — REQ-004 · Vendedor aplica desconto no pedido. · priority: must
+## Business
+- [[catalog]] — Stakeholder entry point: processes, rules and requirements.
+- [[glossary]] — Business terms.
+- [[br-012-maximum-discount]] — BR-012 · A discount never exceeds 15% of the order. · status: active
+- [[req-004-apply-discount]] — REQ-004 · A salesperson applies a discount to an order. · priority: must
 
-## Entidades
-- [[api-gateway]] — Ponto de entrada HTTP; autenticação JWT. · fontes: 2
-- [[tabela-pedidos]] — Schema e ciclo de vida de pedidos. · fontes: 1
+## Entities
+- [[api-gateway]] — HTTP entry point; JWT authentication. · sources: 2
+- [[orders-table]] — Schema and lifecycle of orders. · sources: 1
 
-## Conceitos
-- [[pagamento-recorrente]] — Regras de cobrança mensal e retentativa. · fontes: 3
+## Concepts
+- [[recurring-payment]] — Monthly charge and retry rules. · sources: 3
 
-## Decisões
-- [[2026-10-16-adotar-stripe]] — Stripe no lugar do gateway legado. · status: active
+## Decisions
+- [[2026-10-16-adopt-stripe]] — Stripe replaces the legacy gateway. · status: active
 
 ## UI Specs
-- [[dashboard-financeiro]] — Visão de receita com filtros facetados.
+- [[finance-dashboard]] — Revenue view with faceted filters.
 
-## Tasks de Implementação
-- [[implementar-webhook-stripe]] — Endpoint de webhook para confirmação de pagamento. · vertical: billing · status: planned · issue: #42
+## Implementation Tasks
+- [[implement-stripe-webhook]] — Webhook endpoint for payment confirmation. · vertical: billing · status: planned · issue: #42
 
-## Sínteses
-- [[comparativo-filas]] — SQS vs RabbitMQ para o worker de e-mail.
+## Syntheses
+- [[queue-comparison]] — SQS vs RabbitMQ for the email worker.
 
-## Fontes
-- [[src-2026-10-16-codebase-audit]] — Auditoria inicial (setup-brown-space).
+## Sources
+- [[src-2026-10-16-codebase-audit]] — Initial audit (setup-brown-space).
 
-## Lacunas
-- `[[observabilidade]]` — mencionado em 3 páginas, sem página própria.
+## Gaps
+- `[[observability]]` — mentioned in 3 pages, no page of its own.
 ```
 
-## wiki/log.md — cronológico, append-only
+## wiki/log.md — chronological, append-only
 
-Nunca edite entradas antigas. Sempre adicione ao **final**.
-Cabeçalho padronizado para ser parseável com ferramentas simples:
+Never edit old entries. Always add to the **end**.
+The header is standardized so simple tools can parse it:
 
 ```
-## [AAAA-MM-DD] <operação> | <título>
+## [YYYY-MM-DD] <operation> | <title>
 ```
 
-Operações válidas: `setup`, `ingest`, `query`, `lint`, `grill`, `grill-design`, `grill-business`,
+Valid operations: `setup`, `ingest`, `query`, `lint`, `grill`, `grill-design`, `grill-business`,
 `ticket:new|add|tdd|code|review`, `implement`,
 `raw-source:add|remove|increment`, `wiki:add|remove|increment`, `schema:add|remove|increment`.
 
 ```markdown
-## [2026-10-16] setup | Auditoria inicial da codebase
-- Criado: [[overview]], [[api-gateway]], [[tabela-pedidos]]
-- Fonte: raw/2026-10-16-codebase-audit.md
+## [2026-10-16] setup | Initial codebase audit
+- Created: [[overview]], [[api-gateway]], [[orders-table]]
+- Source: raw/2026-10-16-codebase-audit.md
 
-## [2026-10-16] wiki:increment | pagamento-recorrente
-- Adicionada regra de retentativa (3x, backoff exponencial)
-- Fonte: raw/2026-10-16-reuniao-kickoff.md
+## [2026-10-16] wiki:increment | recurring-payment
+- Added retry rule (3x, exponential backoff)
+- Source: raw/2026-10-16-kickoff-meeting.md
 ```
 
-Últimas 5 entradas:
+Last 5 entries:
 
 ```bash
 grep "^## \[" wiki/log.md | tail -5
