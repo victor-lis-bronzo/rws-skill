@@ -1,30 +1,30 @@
 ---
-title: "<Decisão em forma de frase>"
+title: "<Decision phrased as a sentence>"
 type: decision
 status: active             # proposed | active | superseded | revoked
 tags: []
 sources: []
 related: []
 supersedes: ""
-created: AAAA-MM-DD
-updated: AAAA-MM-DD
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# <Decisão>
+# <Decision>
 
-## Contexto
-<Qual problema/força levou à decisão.>
+## Context
+<Which problem/force led to the decision.>
 
-## Decisão
-<O que foi decidido, no imperativo.>
+## Decision
+<What was decided, in the imperative.>
 
-## Alternativas consideradas
-| Alternativa | Por que não |
+## Alternatives considered
+| Alternative | Why not |
 |---|---|
 
-## Consequências
+## Consequences
 - ✅ 
 - ⚠️ 
 
-## Origem
-- Sessão `/grill` de AAAA-MM-DD
+## Origin
+- `/grill` session of YYYY-MM-DD

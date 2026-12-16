@@ -1,28 +1,28 @@
 # /raw-source:add
 
-**Entrada:** arquivo, URL, texto colado ou anexo. **Saída:** fonte imutável em `raw/` + wiki atualizada.
+**Input:** file, URL, pasted text or attachment. **Output:** immutable source in `raw/` + updated wiki.
 
-## Passos
-1. **Checar duplicidade**: buscar no `wiki/index.md` (seção Fontes) e em `raw/`. Se já existe algo equivalente → oferecer `/raw-source:increment`.
-2. **Gravar a fonte** em `raw/AAAA-MM-DD-<slug>.<ext>`:
-   - Texto/markdown: preservar conteúdo **literal**; adicionar no topo o frontmatter de [raw-source-meta.md](../templates/raw/raw-source-meta.md).
-   - URL: salvar o conteúdo convertido para markdown (não apenas o link) + `origin_url`.
-   - Binário (PDF, imagem): copiar o arquivo e criar `raw/AAAA-MM-DD-<slug>.meta.md` ao lado.
-   - Imagens referenciadas: baixar para `raw/assets/` quando possível.
-3. **A partir daqui o arquivo é imutável.**
-4. **Ingest** conforme [lifecycle.md](../core/lifecycle.md#ingest):
-   - discutir takeaways com o usuário (exceto modo batch);
-   - criar `wiki/sources/src-<slug>.md` com [source-summary.md](../templates/wiki/source-summary.md);
-   - `/wiki:add` / `/wiki:increment` nas páginas afetadas;
-   - sinalizar contradições.
-5. Atualizar `wiki/index.md` (seção Fontes + páginas novas).
-6. Append em `wiki/log.md`:
+## Steps
+1. **Check for duplicates**: search `wiki/index.md` (Sources section) and `raw/`. If something equivalent already exists → offer `/raw-source:increment`.
+2. **Save the source** to `raw/YYYY-MM-DD-<slug>.<ext>`:
+   - Text/markdown: preserve the content **literally**, in its original language; add the [raw-source-meta.md](../templates/raw/raw-source-meta.md) frontmatter at the top.
+   - URL: save the content converted to markdown (not just the link) + `origin_url`.
+   - Binary (PDF, image): copy the file and create `raw/YYYY-MM-DD-<slug>.meta.md` next to it.
+   - Referenced images: download to `raw/assets/` when possible.
+3. **From here on the file is immutable.**
+4. **Ingest** according to [lifecycle.md](../core/lifecycle.md#ingest):
+   - discuss takeaways with the user (except in batch mode);
+   - create `wiki/sources/src-<slug>.md` with [source-summary.md](../templates/wiki/source-summary.md);
+   - `/wiki:add` / `/wiki:increment` on the affected pages;
+   - flag contradictions.
+5. Update `wiki/index.md` (Sources section + new pages).
+6. Append to `wiki/log.md`:
    ```
-   ## [AAAA-MM-DD] raw-source:add | <título>
-   - Arquivo: raw/AAAA-MM-DD-<slug>.md
-   - Páginas criadas: [[...]]
-   - Páginas atualizadas: [[...]]
+   ## [YYYY-MM-DD] raw-source:add | <title>
+   - File: raw/YYYY-MM-DD-<slug>.md
+   - Pages created: [[...]]
+   - Pages updated: [[...]]
    ```
 
-## Modo batch
-`/raw-source:add --batch <pasta>`: processa várias fontes sem discutir uma a uma; ao final apresenta um relatório consolidado.
+## Batch mode
+`/raw-source:add --batch <folder>`: processes several sources without discussing them one by one; at the end it presents a consolidated report.

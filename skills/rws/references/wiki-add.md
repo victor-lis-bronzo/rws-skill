@@ -1,17 +1,17 @@
 # /wiki:add
 
-## Passos
-1. **Checar existência**: buscar no `wiki/index.md` e por nome/sinônimos em `wiki/`. Se existe → `/wiki:increment`.
-2. **Escolher o tipo** e o template ([conventions.md](../core/conventions.md#tipos-de-página-da-wiki)):
-   `entity`, `concept`, `decision`, `ui-spec`, `synthesis`, `source-summary` (ou tipos extras do `schema/schema.md`).
-3. **Criar** `wiki/<pasta-do-tipo>/<slug>.md` com frontmatter completo (`title`, `type`, `status`, `tags`, `sources`, `related`, `created`, `updated`).
-4. **Escrever o conteúdo**:
-   - começar com um resumo de 1-3 frases;
-   - toda afirmação não trivial com citação (`raw/...`, `[[pagina]]`, `arquivo:linha`);
-   - usar mermaid quando um diagrama explicar melhor.
-5. **Conectar (bidirecional)**:
-   - adicionar `[[novo-slug]]` nas páginas relacionadas (`related:` e/ou no corpo) — via `/wiki:increment` leve;
-   - garantir que a nova página tenha pelo menos 1 link de entrada.
-6. **Indexar**: adicionar linha em `wiki/index.md` na seção do tipo (`- [[slug]] — resumo de uma linha · fontes: N`). Se estava listada em *Lacunas*, remover de lá.
-7. **Logar**: append em `wiki/log.md` → `## [AAAA-MM-DD] wiki:add | <título>` com a lista de páginas tocadas.
-8. Se `wiki/overview.md` ficou desatualizado com a nova página, atualizá-lo.
+## Steps
+1. **Check existence**: search `wiki/index.md` and by name/synonyms in `wiki/`. If it exists → `/wiki:increment`.
+2. **Choose the type** and the template ([conventions.md](../core/conventions.md#wiki-page-types)):
+   `entity`, `concept`, `decision`, `ui-spec`, `synthesis`, `source-summary` (or extra types from `schema/schema.md`).
+3. **Create** `wiki/<type-folder>/<slug>.md` with complete frontmatter (`title`, `type`, `status`, `tags`, `sources`, `related`, `created`, `updated`).
+4. **Write the content**:
+   - start with a 1-3 sentence summary;
+   - every non-trivial claim with a citation (`raw/...`, `[[page]]`, `file:line`);
+   - use mermaid when a diagram explains it better.
+5. **Connect (bidirectional)**:
+   - add `[[new-slug]]` to the related pages (`related:` and/or in the body) — via a light `/wiki:increment`;
+   - make sure the new page has at least 1 inbound link.
+6. **Index**: add a line to `wiki/index.md` in the type's section (`- [[slug]] — one-line summary · sources: N`). If it was listed under *Gaps*, remove it from there.
+7. **Log**: append to `wiki/log.md` → `## [YYYY-MM-DD] wiki:add | <title>` with the list of pages touched.
+8. If the new page made `wiki/overview.md` outdated, update it.

@@ -5,5 +5,5 @@ type: log
 
 # Log
 
-> Append-only. Nunca edite entradas antigas. Formato do cabeçalho: `## [AAAA-MM-DD] <operação> | <título>`
-> Últimas entradas: `grep "^## \[" wiki/log.md | tail -5`
+> Append-only. Never edit old entries. Header format: `## [YYYY-MM-DD] <operation> | <title>`
+> Latest entries: `grep "^## \[" wiki/log.md | tail -5`

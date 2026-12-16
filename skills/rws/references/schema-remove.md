@@ -1,14 +1,14 @@
 # /schema:remove
 
-> Ação destrutiva sobre governança: **aprovação explícita obrigatória**.
+> Destructive action on governance: **explicit approval is mandatory**.
 
-## Passos
-1. Localizar a regra (por ID ou título) em `schema/`.
-2. Análise de impacto: templates, tipos de página e páginas da wiki que dependem dela.
-3. Propor estratégia:
-   - **Depreciar** (recomendado se houve uso real): manter com `~~riscado~~` + `**Deprecated em AAAA-MM-DD:** <motivo> → substituída por <ID>`.
-   - **Remover**: apagar o bloco (o histórico fica no git e no log).
-4. Aguardar aprovação.
-5. Aplicar; ajustar templates afetados.
-6. Se a regra originou uma decisão na wiki, `/wiki:increment` nela marcando como revogada.
-7. Append em `wiki/log.md`: `## [AAAA-MM-DD] schema:remove | <ID> — <título>` com motivo.
+## Steps
+1. Locate the rule (by ID or title) in `schema/`.
+2. Impact analysis: templates, page types and wiki pages that depend on it.
+3. Propose a strategy:
+   - **Deprecate** (recommended if it was really used): keep it with `~~strikethrough~~` + `**Deprecated on YYYY-MM-DD:** <reason> → replaced by <ID>`.
+   - **Remove**: delete the block (history stays in git and in the log).
+4. Wait for approval.
+5. Apply; adjust affected templates.
+6. If the rule originated a decision in the wiki, `/wiki:increment` it, marking it as revoked.
+7. Append to `wiki/log.md`: `## [YYYY-MM-DD] schema:remove | <ID> — <title>` with the reason.

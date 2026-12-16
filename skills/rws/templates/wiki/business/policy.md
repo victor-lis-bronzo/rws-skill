@@ -1,29 +1,29 @@
 ---
-title: "<Nome da política>"
+title: "<Policy name>"
 type: policy
 status: active
-tags: [negocio]
-sources:                 # o texto da lei/contrato/regimento deve estar em raw/
-  - raw/AAAA-MM-DD-<slug>.md
-related: ["[[catalogo]]"]
-created: AAAA-MM-DD
-updated: AAAA-MM-DD
+tags: [business]
+sources:                 # the text of the law/contract/bylaws must be in raw/
+  - raw/YYYY-MM-DD-<slug>.md
+related: ["[[catalog]]"]
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# <Nome da política>
+# <Policy name>
 
-<Resumo de 1-2 frases do que esta política estabelece.>
+<1-2 sentence summary of what this policy establishes.>
 
-## Origem
-<!-- Tipo de origem e identificação: lei, norma, contrato, regimento interno, política da empresa -->
-| Tipo | Identificação | Vigência | Fonte |
+## Origin
+<!-- Type of origin and identification: law, standard, contract, bylaws, company policy -->
+| Type | Identification | In force | Source |
 |---|---|---|---|
-| <lei / contrato / regimento> | <nº, cláusula, artigo> | <desde AAAA-MM-DD> | `raw/AAAA-MM-DD-<slug>.md#<secao>` |
+| <law / contract / bylaws> | <number, clause, article> | <since YYYY-MM-DD> | `raw/YYYY-MM-DD-<slug>.md#<section>` |
 
-## O que determina
-<!-- Paráfrase fiel, em linguagem de negócio. Cite trechos literais quando a redação importa. -->
-- <Determinação>
+## What it determines
+<!-- Faithful paraphrase, in business language. Quote literal passages when the wording matters. -->
+- <Determination>
 
-## Regras derivadas
-<!-- Regras de negócio que existem por causa desta política -->
-- [[br-001-<slug>]] — <regra em uma frase>
+## Derived rules
+<!-- Business rules that exist because of this policy -->
+- [[br-001-<slug>]] — <rule in one sentence>

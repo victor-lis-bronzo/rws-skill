@@ -1,154 +1,154 @@
 # /grill-business
 
-**Objetivo:** desenvolver **regras de negócio, requisitos e processos** sem falar de implementação,
-e registrá-los em `wiki/business/` em **linguagem 100% de negócio** — documentos que um
-stakeholder não técnico (gestor, jurídico, operação, cliente) consegue ler, validar e assinar embaixo.
+**Goal:** develop **business rules, requirements and processes** without talking about implementation,
+and record them in `wiki/business/` in **100% business language** — documents that a
+non-technical stakeholder (manager, legal, operations, customer) can read, validate and sign off on.
 
-> O `/grill-business` responde **"o que deve ser verdade no negócio"**. O **"como o sistema faz"**
-> fica para o [/grill](./grill.md) e o **"como o usuário vê"** para o [/grill-design](./grill-design.md).
+> `/grill-business` answers **"what must be true in the business"**. **"How the system does it"**
+> belongs to [/grill](./grill.md) and **"how the user sees it"** to [/grill-design](./grill-design.md).
 
-## Preparação (silenciosa)
-1. Ler `schema/business-rules.md`. Se não existir, anotar para **propor no gate** a criação a partir do
-   template [business-rules.md](../templates/schema/business-rules.md).
-2. Ler `wiki/business/catalogo.md`, `wiki/business/glossario.md` e as páginas já existentes em
-   `wiki/business/` (atores, processos, regras, requisitos, políticas) ligadas ao tema.
-3. Ler as fontes relevantes em `raw/`: atas, transcrições de entrevistas, contratos, regimentos,
-   leis/normas, planilhas e e-mails do negócio.
-4. **Não ler código.** Regra de negócio nasce do negócio, não da implementação atual — se o código
-   divergir da regra, isso é uma pendência técnica, não uma fonte.
-5. Levantar o próximo ID livre de cada série (`BR-###`, `REQ-###`): **maior ID existente + 1**,
-   incluindo páginas `deprecated`. IDs nunca são reutilizados.
+## Preparation (silent)
+1. Read `schema/business-rules.md`. If it does not exist, make a note to **propose at the gate** creating it from the
+   [business-rules.md](../templates/schema/business-rules.md) template.
+2. Read `wiki/business/catalog.md`, `wiki/business/glossary.md` and the pages that already exist in
+   `wiki/business/` (actors, processes, rules, requirements, policies) related to the topic.
+3. Read the relevant sources in `raw/`: minutes, interview transcripts, contracts, bylaws,
+   laws/standards, business spreadsheets and emails.
+4. **Do not read code.** A business rule is born from the business, not from the current implementation — if the code
+   diverges from the rule, that is a technical follow-up, not a source.
+5. Find the next free ID in each series (`BR-###`, `REQ-###`): **highest existing ID + 1**,
+   including `deprecated` pages. IDs are never reused.
 
-## Regras de condução
-1. **Uma pergunta por vez.** Nunca despeje um questionário.
-2. **Toda pergunta traz sua recomendação** e o porquê. Ofereça 2-4 opções (use a ferramenta de
-   pergunta múltipla escolha se o agente tiver), **com a recomendada primeiro**.
-3. **Proibido falar de código, arquitetura, banco de dados, API ou telas.** Se o assunto surgir
-   (do usuário ou do agente), registre em **"Pendências técnicas"** e volte ao negócio; essas
-   pendências alimentam um `/grill` ou `/grill-design` posterior.
-4. **Exemplos concretos primeiro** (*Specification by Example*): peça casos reais
-   (*"me conte a última vez que isso aconteceu"*), derive a regra a partir deles e **confirme o
-   enunciado** com o usuário. Cada regra sai com ao menos um exemplo Dado/Quando/Então.
-5. **Vigie o vocabulário.** Todo termo novo ou ambíguo vai para o glossário. Aponte sinônimos
-   conflitantes (*"você disse 'cliente' e 'morador' — são a mesma pessoa?"*) e feche um termo canônico.
-6. **Separe política de regra.** Política = diretriz ampla (*"priorizamos a segurança do condômino"*);
-   regra = atômica e verificável (*"visitante só entra com autorização do morador"*). Uma política
-   costuma originar várias regras.
-7. **Uma regra = uma afirmação.** Se o enunciado tem "e"/"ou" escondendo duas regras, divida.
-8. **Se a resposta está na wiki ou em `raw/`, não pergunte** — apenas confirme (*"A ata de 12/03 diz X; ainda vale?"*).
-9. Aponte contradições entre regras, com a wiki ou com fontes (contratos, leis) — com educação.
-10. Mantenha visível um **mapa de decisões** (resolvidas ✅ / pendentes ⏳) a cada ~5 perguntas.
-11. Pare de perguntar quando novas respostas não mudarem mais as regras.
+## Conduct rules
+1. **One question at a time.** Never dump a questionnaire.
+2. **Every question comes with your recommendation** and the reason. Offer 2-4 options (use the
+   multiple-choice question tool if the agent has one), **with the recommended one first**.
+3. **Talking about code, architecture, databases, APIs or screens is forbidden.** If the subject comes up
+   (from the user or the agent), record it under **"Technical follow-ups"** and return to the business; those
+   follow-ups feed a later `/grill` or `/grill-design`.
+4. **Concrete examples first** (*Specification by Example*): ask for real cases
+   (*"tell me about the last time this happened"*), derive the rule from them and **confirm the
+   statement** with the user. Every rule comes out with at least one Given/When/Then example.
+5. **Watch the vocabulary.** Every new or ambiguous term goes into the glossary. Point out conflicting
+   synonyms (*"you said 'customer' and 'resident' — are they the same person?"*) and settle on one canonical term.
+6. **Separate policy from rule.** Policy = broad guideline (*"we prioritize residents' safety"*);
+   rule = atomic and verifiable (*"a visitor only enters with the resident's authorization"*). One policy
+   usually gives rise to several rules.
+7. **One rule = one statement.** If the statement has an "and"/"or" hiding two rules, split it.
+8. **If the answer is in the wiki or in `raw/`, do not ask** — just confirm (*"The March 12 minutes say X; does it still hold?"*).
+9. Point out contradictions between rules, with the wiki or with sources (contracts, laws) — politely.
+10. Keep a **decision map** visible (resolved ✅ / pending ⏳) every ~5 questions.
+11. Stop asking when new answers no longer change the rules.
 
-## Árvore de decisão (percorrer o que for relevante, nesta ordem)
+## Decision tree (walk through what is relevant, in this order)
 
-| Ramo | Perguntas típicas |
+| Branch | Typical questions |
 |---|---|
-| **Objetivo do negócio** | Que resultado o negócio quer? Qual dor resolve? Como saber que deu certo? |
-| **Atores** | Quem participa (pessoas, papéis, áreas, parceiros)? Quem decide, quem executa, quem é afetado? |
-| **Glossário** | O que significa exatamente cada termo? Há sinônimos? Algum termo muda de sentido por área? |
-| **Processos** | Como é feito hoje (passo a passo)? Como deve passar a ser? O que dispara e o que encerra o processo? |
-| **Regras por processo** | O que é obrigatório, proibido ou permitido em cada passo? Quem pode fazer o quê? |
-| **Exceções e casos de borda** | E quando falta informação? E fora do horário? E se duas coisas acontecem ao mesmo tempo? Quem aprova a exceção? |
-| **Cálculos, prazos e limites** | Como se calcula (valores, multas, descontos)? Quais prazos? Quais limites mínimos/máximos? Arredondamento? |
-| **Políticas e conformidade** | LGPD, contratos, regimentos, normas do setor: o que exigem? Por quanto tempo guardar? Quem pode ver? |
-| **Requisitos e critérios de aceite** | O que o negócio precisa que exista? Prioridade (must/should/could/wont)? Como o stakeholder aceita? |
-| **Fora de escopo** | O que, explicitamente, não será tratado agora? |
+| **Business goal** | What outcome does the business want? What pain does it solve? How will we know it worked? |
+| **Actors** | Who takes part (people, roles, departments, partners)? Who decides, who executes, who is affected? |
+| **Glossary** | What exactly does each term mean? Are there synonyms? Does any term change meaning between departments? |
+| **Processes** | How is it done today (step by step)? How should it be done? What starts and what ends the process? |
+| **Rules per process** | What is mandatory, forbidden or allowed at each step? Who can do what? |
+| **Exceptions and edge cases** | What if information is missing? Outside business hours? If two things happen at once? Who approves the exception? |
+| **Calculations, deadlines and limits** | How is it calculated (amounts, penalties, discounts)? Which deadlines? Which minimum/maximum limits? Rounding? |
+| **Policies and compliance** | Privacy law (GDPR, LGPD), contracts, bylaws, industry standards: what do they require? How long must it be kept? Who can see it? |
+| **Requirements and acceptance criteria** | What does the business need to exist? Priority (must/should/could/wont)? How does the stakeholder accept it? |
+| **Out of scope** | What, explicitly, will not be addressed now? |
 
-## Classificando regras (`rule_type`)
+## Classifying rules (`rule_type`)
 
-| Tipo | Quando usar | Exemplo |
+| Type | When to use | Example |
 |---|---|---|
-| `restricao` | Obriga ou proíbe algo | "Visitante só entra com autorização do morador." |
-| `calculo` | Produz um valor por fórmula | "A multa por atraso é 2% do valor mais 1% ao mês." |
-| `derivacao` | Deduz um fato/estado de outros fatos | "Unidade com 3 boletos em aberto é considerada inadimplente." |
-| `habilitacao` | Libera (ou dispara) uma ação quando a condição é verdadeira | "Morador adimplente pode reservar o salão de festas." |
-| `inferencia` | Conclui uma classificação/decisão a partir de critérios | "Encomenda não retirada em 30 dias é considerada abandonada." |
+| `constraint` | Requires or forbids something | "A visitor only enters with the resident's authorization." |
+| `calculation` | Produces a value by formula | "The late penalty is 2% of the amount plus 1% per month." |
+| `derivation` | Deduces a fact/state from other facts | "A unit with 3 unpaid bills is considered delinquent." |
+| `enablement` | Allows (or triggers) an action when the condition is true | "A resident in good standing may book the party room." |
+| `inference` | Concludes a classification/decision from criteria | "A package not picked up within 30 days is considered abandoned." |
 
-Regras com muitas combinações de condições viram **tabela de decisão** (condições × resultado).
+Rules with many combinations of conditions become a **decision table** (conditions × result).
 
-## Síntese
-Ao final, apresente:
+## Synthesis
+At the end, present:
 
 ```markdown
-# Síntese do grill-business: <tema>
+# Grill-business synthesis: <topic>
 
-## Objetivo do negócio
+## Business goal
 
-## Atores
-| Ator | Papel | Página |
+## Actors
+| Actor | Role | Page |
 |---|---|---|
 
-## Glossário (novos / alterados)
-| Termo | Definição | Sinônimos a evitar | Ação |
+## Glossary (new / changed)
+| Term | Definition | Synonyms to avoid | Action |
 |---|---|---|---|
 
-## Processos
-<!-- como é hoje → como deve ser; mermaid flowchart em linguagem de negócio, se ajudar -->
+## Processes
+<!-- how it is today → how it should be; mermaid flowchart in business language, if it helps -->
 
-## Regras
-| ID | Enunciado | Tipo | Origem | Exemplos |
+## Rules
+| ID | Statement | Type | Origin | Examples |
 |---|---|---|---|---|
-| BR-012 | <afirmação atômica e verificável> | restricao | raw/AAAA-MM-DD-ata-x.md | Dado/Quando/Então (resumo) |
+| BR-012 | <atomic, verifiable statement> | constraint | raw/YYYY-MM-DD-minutes-x.md | Given/When/Then (summary) |
 
-## Tabelas de decisão
-| Condição A | Condição B | Resultado |
+## Decision tables
+| Condition A | Condition B | Result |
 |---|---|---|
 
-## Requisitos
-| ID | Necessidade | Prioridade | Regras |
+## Requirements
+| ID | Need | Priority | Rules |
 |---|---|---|---|
-| REQ-004 | <o que o negócio precisa> | must | BR-012, BR-013 |
+| REQ-004 | <what the business needs> | must | BR-012, BR-013 |
 
-## Políticas
-## Fora de escopo
-## Perguntas em aberto
-## Pendências técnicas (para /grill ou /grill-design)
+## Policies
+## Out of scope
+## Open questions
+## Technical follow-ups (for /grill or /grill-design)
 
-## O que será gravado
-| Destino | Arquivo | Ação |
+## What will be written
+| Destination | File | Action |
 |---|---|---|
 | wiki | wiki/business/rules/br-012-<slug>.md | /wiki:add |
 | wiki | wiki/business/requirements/req-004-<slug>.md | /wiki:add |
-| wiki | wiki/business/processes/<slug>.md | /wiki:add ou /wiki:increment |
-| wiki | wiki/business/actors/<slug>.md | /wiki:add ou /wiki:increment |
+| wiki | wiki/business/processes/<slug>.md | /wiki:add or /wiki:increment |
+| wiki | wiki/business/actors/<slug>.md | /wiki:add or /wiki:increment |
 | wiki | wiki/business/policies/<slug>.md | /wiki:add |
-| wiki | wiki/business/catalogo.md · glossario.md | /wiki:increment |
-| schema | schema/business-rules.md | /schema:add (1ª vez) ou /schema:increment |
-| raw | raw/AAAA-MM-DD-grill-business-<slug>.md (opcional) | transcrição |
+| wiki | wiki/business/catalog.md · glossary.md | /wiki:increment |
+| schema | schema/business-rules.md | /schema:add (1st time) or /schema:increment |
+| raw | raw/YYYY-MM-DD-grill-business-<slug>.md (optional) | transcript |
 ```
 
-## Aprovação explícita (gate)
-Pergunte: **"Aprova a síntese e as gravações de regras, requisitos e glossário? (sim / ajustar)"**.
-Só aceite como aprovação respostas inequívocas ("sim", "aprovado", "1", "pode gravar").
-Sem aprovação → **não grave nada**; continue ajustando.
+## Explicit approval (gate)
+Ask: **"Do you approve the synthesis and writing the rules, requirements and glossary? (yes / adjust)"**.
+Only accept unambiguous answers as approval ("yes", "approved", "1", "go ahead", or the equivalent in the user's language).
+Without approval → **write nothing**; keep adjusting.
 
-> O `/grill-business` **não cria tasks nem issues**. Levar regras à solução técnica é papel do `/grill`.
+> `/grill-business` **does not create tasks or issues**. Taking rules to a technical solution is the job of `/grill`.
 
-## Formalização (após aprovação)
-1. Se aprovado, criar `schema/business-rules.md` a partir do template
-   [business-rules.md](../templates/schema/business-rules.md) via [/schema:add](./schema-add.md)
-   (ou ajustar via [/schema:increment](./schema-increment.md)).
-2. Opcional: salvar a transcrição resumida como `raw/AAAA-MM-DD-grill-business-<slug>.md` —
-   **as respostas do usuário são fonte primária** e as regras podem citá-la em `sources`.
-3. Executar [/wiki:add](./wiki-add.md) para cada página nova, a partir dos templates em
+## Formalization (after approval)
+1. If approved, create `schema/business-rules.md` from the
+   [business-rules.md](../templates/schema/business-rules.md) template via [/schema:add](./schema-add.md)
+   (or adjust it via [/schema:increment](./schema-increment.md)).
+2. Optional: save the summarized transcript as `raw/YYYY-MM-DD-grill-business-<slug>.md` —
+   **the user's answers are a primary source** and rules can cite it in `sources`.
+3. Run [/wiki:add](./wiki-add.md) for each new page, from the templates in
    `templates/wiki/business/` ([actor](../templates/wiki/business/actor.md),
    [process](../templates/wiki/business/process.md),
    [business-rule](../templates/wiki/business/business-rule.md),
    [requirement](../templates/wiki/business/requirement.md),
    [policy](../templates/wiki/business/policy.md)):
-   - regra → `wiki/business/rules/br-###-<slug>.md`, `id: BR-###` igual ao nome do arquivo,
-     `rule_type`, `sources` apontando para `raw/` (obrigatório) e seção `## Exemplos` (Dado/Quando/Então);
-   - requisito → `wiki/business/requirements/req-###-<slug>.md`, `id: REQ-###`, `priority`,
-     `rules: ["[[br-...]]"]` e seção `## Critérios de aceite`.
-   - IDs alocados como **maior existente + 1**; nunca reutilizar.
-4. Executar [/wiki:increment](./wiki-increment.md) nas páginas existentes afetadas. Regra que mudou
-   de sentido **não é apagada**: marcar `status: deprecated` com `superseded_by` apontando para a nova.
-5. Atualizar `wiki/business/catalogo.md` (todas as regras/requisitos com ID, enunciado e status) e
-   `wiki/business/glossario.md` (termos novos/alterados). Se não existirem, criar a partir dos templates
-   [catalogo](../templates/wiki/business/catalogo.md) e [glossario](../templates/wiki/business/glossario.md).
-6. Atualizar `wiki/index.md`, seção `## Negócio`.
-7. Append em `wiki/log.md`: `## [AAAA-MM-DD] grill-business | <tema>` listando os arquivos tocados
-   e os IDs criados/alterados.
-8. Sugerir próximo passo: `/grill` (levar as regras à solução técnica e às tasks, com `implements: [BR-..., REQ-...]`
-   — começando pelas *Pendências técnicas*), `/grill-design` (se houver jornada de usuário relevante), `/rws:lint`.
+   - rule → `wiki/business/rules/br-###-<slug>.md`, `id: BR-###` matching the file name,
+     `rule_type`, `sources` pointing to `raw/` (mandatory) and an `## Examples` section (Given/When/Then);
+   - requirement → `wiki/business/requirements/req-###-<slug>.md`, `id: REQ-###`, `priority`,
+     `rules: ["[[br-...]]"]` and an `## Acceptance criteria` section.
+   - IDs allocated as **highest existing + 1**; never reuse.
+4. Run [/wiki:increment](./wiki-increment.md) on the affected existing pages. A rule whose meaning
+   changed **is not deleted**: mark it `status: deprecated` with `superseded_by` pointing to the new one.
+5. Update `wiki/business/catalog.md` (all rules/requirements with ID, statement and status) and
+   `wiki/business/glossary.md` (new/changed terms). If they do not exist, create them from the
+   [catalog](../templates/wiki/business/catalog.md) and [glossary](../templates/wiki/business/glossary.md) templates.
+6. Update `wiki/index.md`, `## Business` section.
+7. Append to `wiki/log.md`: `## [YYYY-MM-DD] grill-business | <topic>` listing the files touched
+   and the IDs created/changed.
+8. Suggest a next step: `/grill` (take the rules to a technical solution and tasks, with `implements: [BR-..., REQ-...]`
+   — starting with the *Technical follow-ups*), `/grill-design` (if there is a relevant user journey), `/rws:lint`.
