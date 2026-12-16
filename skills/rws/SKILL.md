@@ -1,77 +1,77 @@
 ---
 name: rws
 description: >-
-  RWS (Raw Sources, Wiki & Schema) — arquitetura de base de conhecimento persistente
-  mantida por LLM, baseada no padrão "LLM Wiki" de Andrej Karpathy. Use SEMPRE que o
-  projeto contiver as pastas raw/, wiki/ ou schema/, ou quando o usuário pedir para
-  auditar uma codebase, registrar conhecimento, planejar features (grill), planejar
-  UI/UX (grill-design), desenvolver regras de negócio/requisitos sem falar de código
-  (grill-business) ou executar comandos no formato /<escopo>:<ação>
-  (raw-source, wiki, schema × add, remove, increment).
-argument-hint: "<comando> [args], ex.: grill | grill-design | grill-business | ticket:new | wiki:add | implement | rws:lint"
+  RWS (Raw Sources, Wiki & Schema): a persistent, LLM-maintained knowledge base
+  architecture based on Andrej Karpathy's "LLM Wiki" pattern. ALWAYS use it when the
+  project contains raw/, wiki/ or schema/ folders, or when the user asks to audit a
+  codebase, record knowledge, plan features (grill), plan UI/UX (grill-design), develop
+  business rules/requirements without talking about code (grill-business), or run commands
+  in the /<scope>:<action> format (raw-source, wiki, schema × add, remove, increment).
+argument-hint: "<command> [args], e.g. grill | grill-design | grill-business | ticket:new | wiki:add | implement | rws:lint"
 ---
 
 # RWS — Raw Sources, Wiki & Schema
 
-> Instrução geral. Se esta skill está ativa, **leia este arquivo inteiro antes de qualquer ação**
-> e consulte o [Router do Agente](./core/agent-router.md) sempre que precisar decidir o que fazer.
+> General instruction. If this skill is active, **read this whole file before any action**
+> and consult the [Agent Router](./core/agent-router.md) whenever you need to decide what to do.
 
-## 1. O modelo em 30 segundos
+## 1. The model in 30 seconds
 
-| Camada | Pasta (no projeto do usuário) | Dono | Regra de ouro |
+| Layer | Folder (in the user's project) | Owner | Golden rule |
 |---|---|---|---|
-| **Raw Sources** | `raw/` | Usuário | **Imutável.** O agente lê e cita, nunca edita. |
-| **Wiki** | `wiki/` | Agente | O agente escreve, conecta e mantém tudo consistente. `wiki/business/` guarda regras e requisitos em linguagem de negócio (sem código). |
-| **Schema** | `schema/` | Usuário + Agente | Convenções e workflows. Co-evolui com aprovação do usuário. |
+| **Raw Sources** | `raw/` | User | **Immutable.** The agent reads and cites, never edits. |
+| **Wiki** | `wiki/` | Agent | The agent writes, connects and keeps everything consistent. `wiki/business/` holds rules and requirements in business language (no code). |
+| **Schema** | `schema/` | User + Agent | Conventions and workflows. Co-evolves with user approval. |
 
-Detalhes completos: [core/architecture.md](./core/architecture.md).
+Full details: [core/architecture.md](./core/architecture.md).
 
-## 2. Protocolo obrigatório (toda sessão)
+## 2. Mandatory protocol (every session)
 
-1. **Detectar o estado** do projeto:
-   - Não existe `raw/`, `wiki/`, `schema/` → sugerir `/setup-green-space` (projeto novo) ou `/setup-brown-space` (codebase existente).
-   - Existe → ler `schema/schema.md`, depois `wiki/index.md`, depois as últimas 5 entradas de `wiki/log.md`.
-2. **Rotear a intenção** do usuário com o [agent-router.md](./core/agent-router.md).
-3. **Responder perguntas a partir da wiki primeiro** (index → páginas → raw para confirmar). Citar páginas com `[[wikilinks]]` e fontes com `raw/<arquivo>#<seção>`.
-4. **Toda mudança na wiki** atualiza `wiki/index.md` e adiciona uma entrada em `wiki/log.md`.
-5. **Toda mudança no schema** exige aprovação explícita do usuário.
-6. **Boas respostas viram páginas**: análises, comparações e sínteses relevantes são oferecidas para `/wiki:add`.
+1. **Detect the state** of the project:
+   - No `raw/`, `wiki/`, `schema/` → suggest `/setup-green-space` (new project) or `/setup-brown-space` (existing codebase).
+   - They exist → read `schema/schema.md`, then `wiki/index.md`, then the last 5 entries of `wiki/log.md`.
+2. **Route the user's intent** with [agent-router.md](./core/agent-router.md).
+3. **Answer questions from the wiki first** (index → pages → raw to confirm). Cite pages with `[[wikilinks]]` and sources with `raw/<file>#<section>`.
+4. **Every wiki change** updates `wiki/index.md` and adds an entry to `wiki/log.md`.
+5. **Every schema change** requires explicit user approval.
+6. **Good answers become pages**: relevant analyses, comparisons and syntheses are offered for `/wiki:add`.
+7. **Output in English**: pages, questions, reports, issues and commits are written in English, even when the user writes in another language, unless `schema/schema.md` declares another one ([conventions](./core/conventions.md#language)).
 
-## 3. Comandos
+## 3. Commands
 
-**Como invocar:** `/rws <comando> [args]`, por exemplo `/rws grill`, `/rws ticket:new`, `/rws wiki:add pagamentos` (no plugin do Claude Code: `/rws:rws grill`). A forma `/ticket-new` (com hífen) e a menção textual também valem. Os argumentos recebidos após `/rws` são o comando: abra o workflow correspondente da tabela abaixo. Sem argumentos, rode o protocolo da seção 2 e ofereça o menu do [router](./core/agent-router.md).
+**How to invoke:** `/rws <command> [args]`, for example `/rws grill`, `/rws ticket:new`, `/rws wiki:add payments` (in the Claude Code plugin: `/rws:rws grill`). The `/ticket-new` form (hyphenated) and plain-text mentions also work. The arguments received after `/rws` are the command: open the matching workflow from the table below. With no arguments, run the protocol in section 2 and offer the [router](./core/agent-router.md) menu.
 
-Gramática: `/<escopo>:<ação>` — escopos `raw-source | wiki | schema | ticket`, ações `add | remove | increment | new | tdd | code | review`.
+Grammar: `/<scope>:<action>` — scopes `raw-source | wiki | schema | ticket`, actions `add | remove | increment | new | tdd | code | review`.
 
-| Comando | Workflow |
+| Command | Workflow |
 |---|---|
-| `/rws:summary` | [core/agent-router.md](./core/agent-router.md) — qual skill usar em cada situação |
+| `/rws:summary` | [core/agent-router.md](./core/agent-router.md) — which workflow to use in each situation |
 | `/setup-brown-space` | [setup-brown-space](./references/setup-brown-space.md) |
 | `/setup-green-space` | [setup-green-space](./references/setup-green-space.md) |
 | `/grill` (`/grill-me`) | [grill](./references/grill.md) |
 | `/grill-design` | [grill-design](./references/grill-design.md) |
-| `/grill-business` | [grill-business](./references/grill-business.md) — regras de negócio e requisitos, sem tickets |
+| `/grill-business` | [grill-business](./references/grill-business.md) — business rules and requirements, no tickets |
 | `/ticket:new` · `:add` | [new](./references/ticket-new.md) · [add](./references/ticket-add.md) |
 | `/ticket:tdd` · `:code` · `:review` | [tdd](./references/ticket-tdd.md) · [code](./references/ticket-code.md) · [review](./references/ticket-review.md) |
-| `/implement` | [implement](./references/implement.md) — orquestrador de implementação / roadmap |
+| `/implement` | [implement](./references/implement.md) — implementation / roadmap orchestrator |
 | `/raw-source:add` · `:remove` · `:increment` | [add](./references/raw-source-add.md) · [remove](./references/raw-source-remove.md) · [increment](./references/raw-source-increment.md) |
 | `/wiki:add` · `:remove` · `:increment` | [add](./references/wiki-add.md) · [remove](./references/wiki-remove.md) · [increment](./references/wiki-increment.md) |
 | `/schema:add` · `:remove` · `:increment` | [add](./references/schema-add.md) · [remove](./references/schema-remove.md) · [increment](./references/schema-increment.md) |
-| `/rws:lint` | `node <skill>/bin/lint-rws.js <raiz-do-projeto>` + [core/lifecycle.md](./core/lifecycle.md#lint) |
+| `/rws:lint` | `node <skill>/bin/lint-rws.js <project-root>` + [core/lifecycle.md](./core/lifecycle.md#lint) |
 
-## 4. Referências
+## 4. References
 
-- [core/architecture.md](./core/architecture.md) — as três camadas e por que funcionam
-- [core/agent-router.md](./core/agent-router.md) — sumário de decisão
-- [core/conventions.md](./core/conventions.md) — nomes, frontmatter, wikilinks
-- [core/index-and-log.md](./core/index-and-log.md) — formato de `index.md` e `log.md`
+- [core/architecture.md](./core/architecture.md) — the three layers and why they work
+- [core/agent-router.md](./core/agent-router.md) — decision summary
+- [core/conventions.md](./core/conventions.md) — names, frontmatter, wikilinks
+- [core/index-and-log.md](./core/index-and-log.md) — format of `index.md` and `log.md`
 - [core/lifecycle.md](./core/lifecycle.md) — Ingest, Query, Lint, Compounding
-- [core/ui-patterns-catalog.md](./core/ui-patterns-catalog.md) — patterns de UI × apps de referência
-- [templates/](./templates/) — modelos de página (camada de negócio: [templates/wiki/business/](./templates/wiki/business/) + [templates/schema/business-rules.md](./templates/schema/business-rules.md))
+- [core/ui-patterns-catalog.md](./core/ui-patterns-catalog.md) — UI patterns × reference apps
+- [templates/](./templates/) — page templates (business layer: [templates/wiki/business/](./templates/wiki/business/) + [templates/schema/business-rules.md](./templates/schema/business-rules.md))
 
-## 5. Proibições
+## 5. Prohibitions
 
-- ❌ Editar ou apagar arquivos em `raw/` (exceto mover para `raw/_archive/` via `/raw-source:remove` com aprovação).
-- ❌ Criar página na wiki sem registrar em `index.md` e `log.md`.
-- ❌ Alterar `schema/` sem aprovação explícita.
-- ❌ Afirmar fatos sem fonte: toda afirmação não trivial da wiki aponta para `raw/` ou outra página.
+- ❌ Editing or deleting files in `raw/` (except moving them to `raw/_archive/` via `/raw-source:remove` with approval).
+- ❌ Creating a wiki page without recording it in `index.md` and `log.md`.
+- ❌ Changing `schema/` without explicit approval.
+- ❌ Stating facts without a source: every non-trivial claim in the wiki points to `raw/` or another page.

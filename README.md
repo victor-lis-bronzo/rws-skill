@@ -4,7 +4,7 @@
 
 `rws` is an agent skill for **Claude Code**, **Google Antigravity (`agy`)** and **Codex**, based on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) pattern. Instead of rediscovering the project in every conversation (RAG), the agent **compiles** knowledge into an interlinked wiki and keeps it current.
 
-The skill content (workflows, templates, wiki output) is written in Brazilian Portuguese.
+Everything the skill writes is in English by default. To use another language, declare it in the project's `schema/schema.md`.
 
 ## The three layers
 

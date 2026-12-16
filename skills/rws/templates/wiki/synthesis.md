@@ -1,24 +1,24 @@
 ---
-title: "<Pergunta ou tema da síntese>"
+title: "<Question or topic of the synthesis>"
 type: synthesis
 status: active
 tags: []
 sources: []
 related: []
-created: AAAA-MM-DD
-updated: AAAA-MM-DD
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# <Tema>
+# <Topic>
 
-> Origem: consulta de AAAA-MM-DD — "<pergunta original do usuário>"
+> Origin: query of YYYY-MM-DD — "<the user's original question>"
 
-## Resposta curta
+## Short answer
 
-## Análise
-<!-- tabelas comparativas, diagramas, argumentos com citações -->
+## Analysis
+<!-- comparison tables, diagrams, arguments with citations -->
 
-## Conclusões / recomendações
+## Conclusions / recommendations
 
-## Limitações
-<!-- o que não foi possível verificar -->
+## Limitations
+<!-- what could not be verified -->

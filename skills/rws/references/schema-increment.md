@@ -1,10 +1,10 @@
 # /schema:increment
 
-## Passos
-1. Ler a regra atual e sua origem.
-2. Mostrar ao usuário um **diff** (antes → depois) e o motivo da mudança.
-3. Aguardar aprovação (exceto se já aprovado num gate de `/grill` ou `/grill-design`).
-4. Aplicar a mudança, adicionando ao bloco: `- **Revisado:** AAAA-MM-DD — <resumo>`.
-5. Atualizar templates afetados.
-6. Se páginas existentes deixaram de obedecer à regra, listar e oferecer `/wiki:increment` em lote.
-7. Append em `wiki/log.md`: `## [AAAA-MM-DD] schema:increment | <ID> — <resumo>`.
+## Steps
+1. Read the current rule and its origin.
+2. Show the user a **diff** (before → after) and the reason for the change.
+3. Wait for approval (unless already approved at a `/grill` or `/grill-design` gate).
+4. Apply the change, adding to the block: `- **Revised:** YYYY-MM-DD — <summary>`.
+5. Update affected templates.
+6. If existing pages no longer comply with the rule, list them and offer a batch `/wiki:increment`.
+7. Append to `wiki/log.md`: `## [YYYY-MM-DD] schema:increment | <ID> — <summary>`.

@@ -1,85 +1,85 @@
 # /setup-brown-space
 
-**Objetivo:** transformar o conhecimento implícito de uma codebase em uma base RWS explícita,
-validada pelo usuário. O agente **nunca** escreve nada antes da Fase 3.
+**Goal:** turn the implicit knowledge of a codebase into an explicit RWS base,
+validated by the user. The agent **never** writes anything before Phase 3.
 
-## Fase 0 — Pré-checagem
-- Se `raw/`, `wiki/` ou `schema/` já existirem: avise e pergunte se é para **complementar** (modo incremental) ou abortar.
-- Pergunte (uma vez, com recomendação) se a base deve ficar na raiz ou em subpasta (ex.: `docs/rws/`). Padrão recomendado: raiz.
+## Phase 0 — Pre-check
+- If `raw/`, `wiki/` or `schema/` already exist: say so and ask whether to **complement** them (incremental mode) or abort.
+- Ask (once, with a recommendation) whether the base should live at the root or in a subfolder (e.g. `docs/rws/`). Recommended default: root.
 
-## Fase 1 — Descoberta (somente leitura)
-Explore em largura antes de profundidade:
+## Phase 1 — Discovery (read-only)
+Explore breadth before depth:
 
-| Alvo | O que procurar |
+| Target | What to look for |
 |---|---|
-| Raiz | README, LICENSE, CONTRIBUTING, `.env.example`, docs existentes, CLAUDE.md/AGENTS.md |
+| Root | README, LICENSE, CONTRIBUTING, `.env.example`, existing docs, CLAUDE.md/AGENTS.md |
 | Manifests | `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `pom.xml`, `*.csproj`, lockfiles |
-| Infra | Dockerfile, docker-compose, CI (`.github/workflows`), IaC (Terraform), scripts de deploy |
-| Dados | migrations, schemas ORM (Prisma, TypeORM, SQLAlchemy), seeds |
-| Entrypoints | `main`, `index`, `app`, rotas/controllers, CLIs, workers, cron jobs |
-| Domínio | nomes de pastas/módulos, entidades, serviços, regras de negócio em código |
-| Integrações | SDKs externos, chamadas HTTP, filas, webhooks |
-| Qualidade | testes (tipo e cobertura aparente), lint, tipagem, padrões repetidos |
-| Histórico | `git log --oneline -n 30`, contribuidores, branches (se disponível) |
+| Infra | Dockerfile, docker-compose, CI (`.github/workflows`), IaC (Terraform), deploy scripts |
+| Data | migrations, ORM schemas (Prisma, TypeORM, SQLAlchemy), seeds |
+| Entrypoints | `main`, `index`, `app`, routes/controllers, CLIs, workers, cron jobs |
+| Domain | folder/module names, entities, services, business rules in code |
+| Integrations | external SDKs, HTTP calls, queues, webhooks |
+| Quality | tests (type and apparent coverage), lint, typing, repeated patterns |
+| History | `git log --oneline -n 30`, contributors, branches (if available) |
 
-Para repositórios grandes: use subagentes/pesquisa paralela por área, se o agente suportar.
+For large repositories: use subagents/parallel research per area, if the agent supports it.
 
-## Fase 2 — Devolutiva ao usuário (obrigatória)
-Apresente um relatório **antes de gravar qualquer arquivo**, neste formato:
+## Phase 2 — Report back to the user (mandatory)
+Present a report **before writing any file**, in this format:
 
 ```markdown
-# O que eu entendi de <projeto>
+# What I understood about <project>
 
-## Em uma frase
-<propósito do sistema>
+## In one sentence
+<purpose of the system>
 
 ## Stack
-| Camada | Tecnologia | Evidência |
+| Layer | Technology | Evidence |
 |---|---|---|
 
-## Mapa de módulos / domínios
-| Módulo | Responsabilidade | Arquivos-chave |
+## Map of modules / domains
+| Module | Responsibility | Key files |
 |---|---|---|
 
-## Fluxos principais
-1. <fluxo> — `arquivo:linha` → `arquivo:linha`
+## Main flows
+1. <flow> — `file:line` → `file:line`
 
-## Integrações externas
-## Convenções observadas (candidatas a schema)
-## Riscos, dívidas e lacunas
-## O que NÃO consegui inferir (perguntas para você)
+## External integrations
+## Observed conventions (schema candidates)
+## Risks, debt and gaps
+## What I could NOT infer (questions for you)
 
-## Proposta de classificação
-| Interpretação | Destino | Página/arquivo |
+## Proposed classification
+| Interpretation | Destination | Page/file |
 |---|---|---|
-| Snapshot da auditoria | raw | raw/AAAA-MM-DD-codebase-audit.md |
-| Arquitetura geral | wiki | wiki/overview.md |
-| Módulo X | wiki/entity | wiki/entities/x.md |
-| Regra de negócio Y | wiki/concept | wiki/concepts/y.md |
-| "Usar camelCase em DTOs" | schema | schema/schema.md#convencoes-de-codigo |
+| Audit snapshot | raw | raw/YYYY-MM-DD-codebase-audit.md |
+| General architecture | wiki | wiki/overview.md |
+| Module X | wiki/entity | wiki/entities/x.md |
+| Business rule Y | wiki/concept | wiki/concepts/y.md |
+| "Use camelCase in DTOs" | schema | schema/schema.md#5-code-and-architecture-conventions |
 ```
 
-Regra de classificação de cada interpretação:
-- **raw** → fatos literais extraídos (snapshot da auditoria, lista de dependências, árvore de pastas, docs existentes copiados). Imutável.
-- **wiki** → interpretação/síntese do agente (o que o módulo faz, como os fluxos se conectam).
-- **schema** → regras/convenções que devem guiar trabalho futuro.
+How to classify each interpretation:
+- **raw** → literal extracted facts (audit snapshot, dependency list, folder tree, copied existing docs). Immutable.
+- **wiki** → the agent's interpretation/synthesis (what the module does, how the flows connect).
+- **schema** → rules/conventions that should guide future work.
 
-Peça ao usuário para **corrigir, completar e aprovar**. Responda às perguntas pendentes. Itere até aprovação explícita.
+Ask the user to **correct, complete and approve**. Resolve the pending questions. Iterate until explicit approval.
 
-## Fase 3 — Semeadura (após aprovação)
-1. Criar estrutura: `raw/`, `raw/_archive/`, `wiki/{entities,concepts,decisions,ui-specs,syntheses,sources}/`, `schema/`.
-2. `raw/AAAA-MM-DD-codebase-audit.md` — snapshot factual da Fase 1 (com frontmatter de [raw-source-meta](../templates/raw/raw-source-meta.md)). Docs pré-existentes relevantes podem ser referenciados como raw (sem mover os originais).
-3. `schema/schema.md` a partir de [schema-rules.md](../templates/schema/schema-rules.md), preenchido com convenções observadas e aprovadas.
-4. `wiki/overview.md`, páginas de entidades/conceitos aprovadas (via procedimento de [/wiki:add](./wiki-add.md)).
-5. `wiki/index.md` e `wiki/log.md` a partir dos templates; primeira entrada de log: `## [AAAA-MM-DD] setup | Auditoria inicial da codebase`.
-6. Criar/atualizar o arquivo de agente do projeto (`CLAUDE.md` / `AGENTS.md` / `GEMINI.md`, conforme o usuário usa) com o bloco:
+## Phase 3 — Seeding (after approval)
+1. Create the structure: `raw/`, `raw/_archive/`, `wiki/{entities,concepts,decisions,ui-specs,syntheses,sources}/`, `schema/`.
+2. `raw/YYYY-MM-DD-codebase-audit.md` — factual snapshot of Phase 1 (with [raw-source-meta](../templates/raw/raw-source-meta.md) frontmatter). Relevant pre-existing docs can be referenced as raw (without moving the originals).
+3. `schema/schema.md` from [schema-rules.md](../templates/schema/schema-rules.md), filled in with the observed and approved conventions.
+4. `wiki/overview.md`, approved entity/concept pages (via the [/wiki:add](./wiki-add.md) procedure).
+5. `wiki/index.md` and `wiki/log.md` from the templates; first log entry: `## [YYYY-MM-DD] setup | Initial codebase audit`.
+6. Create/update the project's agent file (`CLAUDE.md` / `AGENTS.md` / `GEMINI.md`, depending on what the user uses) with the block:
    ```markdown
-   ## Base de conhecimento (RWS)
-   Este projeto usa a skill RWS. Antes de qualquer tarefa leia `schema/schema.md` e `wiki/index.md`.
-   Siga os comandos /<escopo>:<ação> e consulte o router da skill em caso de dúvida.
+   ## Knowledge base (RWS)
+   This project uses the RWS skill. Before any task read `schema/schema.md` and `wiki/index.md`.
+   Follow the /<scope>:<action> commands and consult the skill's router when in doubt.
    ```
-7. Rodar `/rws:lint` e reportar o resultado.
+7. Run `/rws:lint` and report the result.
 
-## Fase 4 — Encerramento
-- Liste o que foi criado (links).
-- Sugira próximos passos: lacunas a preencher com `/grill`, telas sem spec → `/grill-design`, fontes externas a ingerir → `/raw-source:add`.
+## Phase 4 — Wrap-up
+- List what was created (links).
+- Suggest next steps: gaps to fill with `/grill`, screens without a spec → `/grill-design`, external sources to ingest → `/raw-source:add`.

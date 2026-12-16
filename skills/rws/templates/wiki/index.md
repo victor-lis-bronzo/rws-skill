@@ -1,38 +1,38 @@
 ---
-title: Índice
+title: Index
 type: index
-updated: AAAA-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# Índice
+# Index
 
-> Última atualização: AAAA-MM-DD · 0 páginas · 0 fontes
-> Leia este arquivo primeiro em toda consulta. Uma linha por página: `- [[slug]] — resumo · metadados`.
+> Last updated: YYYY-MM-DD · 0 pages · 0 sources
+> Read this file first on every query. One line per page: `- [[slug]] — summary · metadata`.
 
-## Visão geral
+## Overview
 
-## Negócio
-<!-- Camada de negócio (wiki/business/). Linguagem 100% de negócio. Exemplos:
-- [[catalogo]] — porta de entrada do negócio: objetivo, escopo, atores, processos, regras e requisitos
-- [[glossario]] — termos oficiais do negócio
-- [[br-001-<slug>]] — <regra em uma frase> · BR-001 · status: active
-- [[req-001-<slug>]] — <necessidade em uma frase> · REQ-001 · priority: must · status: active
+## Business
+<!-- Business layer (wiki/business/). 100% business language. Examples:
+- [[catalog]] — business entry point: goal, scope, actors, processes, rules and requirements
+- [[glossary]] — official business terms
+- [[br-001-<slug>]] — <rule in one sentence> · BR-001 · status: active
+- [[req-001-<slug>]] — <need in one sentence> · REQ-001 · priority: must · status: active
 -->
 
-## Entidades
+## Entities
 
-## Conceitos
+## Concepts
 
-## Decisões
+## Decisions
 
 ## UI Specs
 
-## Tasks de Implementação
-<!-- - [[slug-da-task]] — Resumo da task · vertical: <v> · status: <s\> · issue: #<id> -->
+## Implementation Tasks
+<!-- - [[task-slug]] — Task summary · vertical: <v> · status: <s\> · issue: #<id> -->
 
-## Sínteses
+## Syntheses
 
-## Fontes
+## Sources
 
-## Lacunas
-<!-- Assuntos mencionados que ainda não têm página -->
+## Gaps
+<!-- Subjects mentioned that do not have a page yet -->

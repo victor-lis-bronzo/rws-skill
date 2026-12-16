@@ -1,28 +1,28 @@
 ---
-title: "<Nome do conceito>"
+title: "<Concept name>"
 type: concept
 status: active
 tags: []
 sources: []
 related: []
-created: AAAA-MM-DD
-updated: AAAA-MM-DD
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# <Nome do conceito>
+# <Concept name>
 
-<Resumo de 1-3 frases.>
+<1-3 sentence summary.>
 
-## Definição
+## Definition
 
-## Como funciona no projeto
-<!-- fluxo, regras, diagrama mermaid -->
+## How it works in the project
+<!-- flow, rules, mermaid diagram -->
 
-## Regras de negócio e casos de borda
-| Caso | Comportamento esperado | Fonte |
+## Business rules and edge cases
+| Case | Expected behavior | Source |
 |---|---|---|
 
-## Relação com outros conceitos
+## Relation to other concepts
 
-## Contradições e incertezas
-<!-- use > [!CAUTION] Contradição -->
+## Contradictions and uncertainties
+<!-- use > [!CAUTION] Contradiction -->

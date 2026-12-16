@@ -1,39 +1,39 @@
 ---
-title: "<Tela ou fluxo>"
+title: "<Screen or flow>"
 type: ui-spec
 status: draft              # draft | active | implemented | deprecated
 tags: []
 sources: []
 related: []
-created: AAAA-MM-DD
-updated: AAAA-MM-DD
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# <Tela ou fluxo>
+# <Screen or flow>
 
-<Resumo: o que o usuário faz aqui e qual resultado obtém.>
+<Summary: what the user does here and what outcome they get.>
 
-## Público e contexto
-| Item | Valor |
+## Audience and context
+| Item | Value |
 |---|---|
 | Persona | |
-| Frequência de uso | |
-| Dispositivo principal | desktop / mobile / ambos |
-| Objetivo principal | |
+| Frequency of use | |
+| Main device | desktop / mobile / both |
+| Main goal | |
 
-## Jornada
+## Journey
 ```mermaid
 flowchart LR
-    A["Origem"] --> B["Esta tela"] --> C["Destino"]
+    A["Origin"] --> B["This screen"] --> C["Destination"]
 ```
 
-## Patterns adotados
-| Pattern | Onde | Referência | Motivo |
+## Adopted patterns
+| Pattern | Where | Reference | Reason |
 |---|---|---|---|
-| Data table + filtros facetados | Lista de pedidos | Stripe Dashboard | Público operacional compara valores |
+| Data table + faceted filters | Order list | Stripe Dashboard | Operational audience compares values |
 
-## Referências (apps correlatos)
-| App | O que copiar | O que evitar |
+## References (related apps)
+| App | What to copy | What to avoid |
 |---|---|---|
 
 ## Wireframe
@@ -41,34 +41,34 @@ flowchart LR
 ┌───────────────────────────────────────────┐
 │ Header                                    │
 ├──────────┬────────────────────────────────┤
-│ Sidebar  │ Conteúdo                       │
+│ Sidebar  │ Content                        │
 └──────────┴────────────────────────────────┘
 ```
 
-## Componentes
-| Componente | Biblioteca / origem | Variações | Observações |
+## Components
+| Component | Library / origin | Variants | Notes |
 |---|---|---|---|
 
-## Matriz de estados
-| Componente | Loading | Vazio | Erro | Sucesso | Sem permissão |
+## State matrix
+| Component | Loading | Empty | Error | Success | No permission |
 |---|---|---|---|---|---|
 
-## Interações e feedback
+## Interactions and feedback
 - 
 
-## Acessibilidade
-- [ ] Navegável por teclado, ordem de foco lógica
-- [ ] Contraste AA
-- [ ] Rótulos/ARIA em controles sem texto
-- [ ] Respeita `prefers-reduced-motion`
+## Accessibility
+- [ ] Keyboard navigable, logical focus order
+- [ ] AA contrast
+- [ ] Labels/ARIA on controls without text
+- [ ] Respects `prefers-reduced-motion`
 
 ## Microcopy
-| Local | Texto |
+| Location | Text |
 |---|---|
 
-## Responsividade
-| Breakpoint | Comportamento |
+## Responsiveness
+| Breakpoint | Behavior |
 |---|---|
 
-## Perguntas em aberto
+## Open questions
 - 

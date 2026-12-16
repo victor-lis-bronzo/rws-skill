@@ -1,62 +1,62 @@
 ---
-title: "<Regra em uma frase curta>"
+title: "<Rule in one short sentence>"
 type: business-rule
-id: BR-001               # BR-### (3+ dígitos, maiúsculo); igual ao prefixo do arquivo br-001-<slug>.md. Nunca reutilizar.
-rule_type: restricao     # restricao | calculo | derivacao | habilitacao | inferencia
+id: BR-001               # BR-### (3+ digits, uppercase); same as the file prefix br-001-<slug>.md. Never reuse.
+rule_type: constraint    # constraint | calculation | derivation | enablement | inference
 status: draft            # draft | active | deprecated
-tags: [negocio]
-sources:                 # OBRIGATÓRIO: pelo menos uma fonte em raw/
-  - raw/AAAA-MM-DD-<slug>.md
-related: ["[[catalogo]]"]
-# superseded_by: "[[br-002-<slug>]]"   # apenas quando status: deprecated
-created: AAAA-MM-DD
-updated: AAAA-MM-DD
+tags: [business]
+sources:                 # MANDATORY: at least one source in raw/
+  - raw/YYYY-MM-DD-<slug>.md
+related: ["[[catalog]]"]
+# superseded_by: "[[br-002-<slug>]]"   # only when status: deprecated
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# BR-001 — <Regra em uma frase curta>
+# BR-001 — <Rule in one short sentence>
 
-## Enunciado
-<!-- Uma regra = um enunciado. Formato: "<Sujeito> deve/não pode <ação> quando <condição>."
-     Use somente termos do glossário. Se precisar de "e" para juntar duas obrigações, são duas regras. -->
-**<Sujeito> deve/não pode <ação> quando <condição>.**
+## Statement
+<!-- One rule = one statement. Format: "<Subject> must/may not <action> when <condition>."
+     Use only glossary terms. If you need an "and" to join two obligations, they are two rules. -->
+**<Subject> must/may not <action> when <condition>.**
 
-## Motivo de negócio
-<Por que esta regra existe: risco evitado, valor gerado, obrigação cumprida.>
+## Business reason
+<Why this rule exists: risk avoided, value created, obligation met.>
 
-## Origem
-<!-- De onde a regra veio: reunião, contrato, lei, política. Cite a fonte. -->
-- <Descrição da origem> (`raw/AAAA-MM-DD-<slug>.md#<secao>`)
-- Política: [[<slug-da-politica>]] <!-- se aplicável -->
+## Origin
+<!-- Where the rule came from: meeting, contract, law, policy. Cite the source. -->
+- <Description of the origin> (`raw/YYYY-MM-DD-<slug>.md#<section>`)
+- Policy: [[<policy-slug>]] <!-- if applicable -->
 
-## Aplica-se a
-- **Atores:** [[<slug-do-ator>]]
-- **Processos:** [[<slug-do-processo>]]
+## Applies to
+- **Actors:** [[<actor-slug>]]
+- **Processes:** [[<process-slug>]]
 
-## Exceções
-<!-- Situações em que a regra não vale. "Nenhuma" se não houver. -->
-- <Exceção>
+## Exceptions
+<!-- Situations in which the rule does not hold. "None" if there are none. -->
+- <Exception>
 
-## Exemplos
-<!-- Obrigatório. Pelo menos um caminho feliz e um caso de borda, em Dado/Quando/Então,
-     com valores concretos do negócio. -->
+## Examples
+<!-- Mandatory. At least one happy path and one edge case, in Given/When/Then,
+     with concrete business values. -->
 
-### Exemplo 1 — <caminho feliz>
-- **Dado** <situação inicial com valores concretos>
-- **Quando** <acontecimento>
-- **Então** <resultado esperado>
+### Example 1 — <happy path>
+- **Given** <initial situation with concrete values>
+- **When** <event>
+- **Then** <expected result>
 
-### Exemplo 2 — <caso de borda>
-- **Dado** <situação no limite da condição>
-- **Quando** <acontecimento>
-- **Então** <resultado esperado>
+### Example 2 — <edge case>
+- **Given** <situation at the limit of the condition>
+- **When** <event>
+- **Then** <expected result>
 
-## Tabela de decisão
-<!-- Opcional. Use quando a regra combina várias condições. Remova a seção se não se aplicar. -->
-| <Condição 1> | <Condição 2> | Resultado |
+## Decision table
+<!-- Optional. Use when the rule combines several conditions. Remove the section if it does not apply. -->
+| <Condition 1> | <Condition 2> | Result |
 |---|---|---|
-| sim | sim | <resultado> |
-| sim | não | <resultado> |
-| não | — | <resultado> |
+| yes | yes | <result> |
+| yes | no | <result> |
+| no | — | <result> |
 
-## Contradições e incertezas
-<!-- use > [!CAUTION] Contradição e > [!WARNING] Não verificado -->
+## Contradictions and uncertainties
+<!-- use > [!CAUTION] Contradiction and > [!WARNING] Unverified -->

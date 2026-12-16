@@ -1,57 +1,57 @@
 ---
-title: "<Nome do processo>"
+title: "<Process name>"
 type: process
 status: active
-tags: [negocio]
+tags: [business]
 sources: []
-related: ["[[catalogo]]"]
-created: AAAA-MM-DD
-updated: AAAA-MM-DD
+related: ["[[catalog]]"]
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# <Nome do processo>
+# <Process name>
 
-<Resumo de 1-3 frases do processo, usando os termos do [[glossario]].>
+<1-3 sentence summary of the process, using the terms of the [[glossary]].>
 
-## Gatilho
-<O acontecimento de negócio que inicia o processo. Ex.: "O cliente solicita o cancelamento do contrato.">
+## Trigger
+<The business event that starts the process. E.g. "The customer requests cancellation of the contract.">
 
-## Resultado esperado
-<Como o negócio fica quando o processo termina bem.>
+## Expected result
+<How the business stands when the process ends well.>
 
-## Atores
-- [[<slug-do-ator>]] — <papel no processo>
+## Actors
+- [[<actor-slug>]] — <role in the process>
 
-## Como é hoje
-<!-- Somente passos de negócio: quem faz o quê. Nada de sistemas, apenas pessoas e decisões de negócio. -->
+## How it is today
+<!-- Business steps only: who does what. No systems, just people and business decisions. -->
 ```mermaid
 flowchart TD
-  A[<Gatilho>] --> B[<Ator> faz <passo>]
-  B --> C{<Decisão de negócio>?}
-  C -- Sim --> D[<Passo>]
-  C -- Não --> E[<Passo alternativo>]
-  D --> F[<Resultado>]
+  A[<Trigger>] --> B[<Actor> does <step>]
+  B --> C{<Business decision>?}
+  C -- Yes --> D[<Step>]
+  C -- No --> E[<Alternative step>]
+  D --> F[<Result>]
 ```
 
-## Como deve ser
-<!-- Mesmo formato. Destaque o que muda em relação a "Como é hoje". -->
+## How it should be
+<!-- Same format. Highlight what changes compared to "How it is today". -->
 ```mermaid
 flowchart TD
-  A[<Gatilho>] --> B[<Ator> faz <passo>]
-  B --> C{<Decisão de negócio>?}
-  C -- Sim --> D[<Passo>]
-  C -- Não --> E[<Passo alternativo>]
-  D --> F[<Resultado>]
+  A[<Trigger>] --> B[<Actor> does <step>]
+  B --> C{<Business decision>?}
+  C -- Yes --> D[<Step>]
+  C -- No --> E[<Alternative step>]
+  D --> F[<Result>]
 ```
 
-## Passos e regras aplicadas
-| # | Passo | Quem | Regras aplicadas |
+## Steps and applied rules
+| # | Step | Who | Applied rules |
 |---|---|---|---|
-| 1 | <Passo> | [[<slug-do-ator>]] | [[br-001-<slug>]] |
-| 2 | <Passo> | [[<slug-do-ator>]] | — |
+| 1 | <Step> | [[<actor-slug>]] | [[br-001-<slug>]] |
+| 2 | <Step> | [[<actor-slug>]] | — |
 
-## Exceções
-<!-- Desvios do caminho principal e como o negócio deve tratá-los -->
-| Situação | O que deve acontecer | Regra |
+## Exceptions
+<!-- Deviations from the main path and how the business should handle them -->
+| Situation | What should happen | Rule |
 |---|---|---|
-| <Situação excepcional> | <Tratamento esperado> | [[br-002-<slug>]] |
+| <Exceptional situation> | <Expected handling> | [[br-002-<slug>]] |

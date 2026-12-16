@@ -1,17 +1,17 @@
 # /raw-source:remove
 
-> Ação destrutiva: **exige confirmação explícita** do usuário.
+> Destructive action: **requires explicit confirmation** from the user.
 
-## Passos
-1. Identificar a fonte e o **motivo** (duplicada, incorreta, obsoleta, sensível/LGPD).
-2. **Análise de impacto**: listar todas as páginas da wiki com essa fonte em `sources:` ou citações no corpo.
-   Para cada uma, classificar:
-   - ainda sustentada por outras fontes → apenas remover a referência;
-   - sustentada **só** por essa fonte → marcar claims com `> [!WARNING] Fonte arquivada` ou propor `/wiki:remove`.
-3. Apresentar o impacto e pedir confirmação.
-4. Após confirmação:
-   - mover `raw/<arquivo>` → `raw/_archive/<arquivo>`;
-   - acrescentar ao frontmatter **da cópia arquivada** apenas: `archived: AAAA-MM-DD` e `archived_reason: <motivo>` (única edição permitida em raw);
-   - **exceção LGPD/segredo**: se o motivo for dado sensível, o usuário pode autorizar exclusão definitiva — registrar no log sem reproduzir o conteúdo.
-5. Atualizar páginas afetadas (`/wiki:increment`), mover `wiki/sources/src-<slug>.md` para `status: deprecated`.
-6. Atualizar `wiki/index.md` e append em `wiki/log.md`: `## [AAAA-MM-DD] raw-source:remove | <título>` com motivo e páginas afetadas.
+## Steps
+1. Identify the source and the **reason** (duplicate, incorrect, obsolete, sensitive/privacy).
+2. **Impact analysis**: list all wiki pages with this source in `sources:` or cited in the body.
+   For each one, classify:
+   - still supported by other sources → just remove the reference;
+   - supported **only** by this source → mark claims with `> [!WARNING] Archived source` or propose `/wiki:remove`.
+3. Present the impact and ask for confirmation.
+4. After confirmation:
+   - move `raw/<file>` → `raw/_archive/<file>`;
+   - add to the frontmatter **of the archived copy** only: `archived: YYYY-MM-DD` and `archived_reason: <reason>` (the only edit allowed in raw);
+   - **privacy/secret exception**: if the reason is sensitive data (GDPR, LGPD), the user can authorize permanent deletion — record it in the log without reproducing the content.
+5. Update affected pages (`/wiki:increment`), set `wiki/sources/src-<slug>.md` to `status: deprecated`.
+6. Update `wiki/index.md` and append to `wiki/log.md`: `## [YYYY-MM-DD] raw-source:remove | <title>` with the reason and affected pages.

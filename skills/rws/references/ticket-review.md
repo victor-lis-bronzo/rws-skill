@@ -1,46 +1,46 @@
 # /ticket:review
 
-**Objetivo:** finalizar o ciclo de entrega garantindo qualidade estática de código, conformidade com o schema, histórico Git padronizado via commits convencionais, persistência da nova realidade na wiki e encerramento da issue.
+**Goal:** finish the delivery cycle by ensuring static code quality, schema compliance, a standardized Git history via conventional commits, the new reality persisted in the wiki, and the issue closed.
 
-## Passos
+## Steps
 
-1. **Qualidade Estática e Refatoração (REFACTOR)**:
-   - Executar os comandos de lint e checagem de tipos do projeto (ex.: `npm run lint`, `tsc --noEmit`, `flake8`, `golangci-lint`).
-   - Refatorar duplicações de código, nomes confusos ou estruturas complexas introduzidas na fase de código, sem alterar comportamento.
-   - Reexecutar os testes para garantir que tudo permanece 100% verde após a refatoração.
+1. **Static Quality and Refactoring (REFACTOR)**:
+   - Run the project's lint and type-checking commands (e.g. `npm run lint`, `tsc --noEmit`, `flake8`, `golangci-lint`).
+   - Refactor code duplication, confusing names or complex structures introduced in the code phase, without changing behavior.
+   - Re-run the tests to ensure everything stays 100% green after refactoring.
 
-2. **Commit Convencional Estrito**:
-   - Respeitar a especificação [Conventional Commits](https://www.conventionalcommits.org/):
-     `<tipo>(<vertical>): <mensagem no imperativo> [referência à issue]`
-   - Tipos válidos: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `perf`.
-   - Exemplos:
-     - `feat(billing): implementar endpoint de webhook do stripe (#42)`
-     - `fix(auth): validar expiração de token jwt com fuso utc (#15)`
-   - Executar o commit:
+2. **Strict Conventional Commit**:
+   - Follow the [Conventional Commits](https://www.conventionalcommits.org/) specification:
+     `<type>(<vertical>): <imperative message> [issue reference]`
+   - Valid types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `perf`.
+   - Examples:
+     - `feat(billing): implement stripe webhook endpoint (#42)`
+     - `fix(auth): validate jwt token expiration in utc (#15)`
+   - Commit:
      ```bash
      git add .
-     git commit -m "<tipo>(<vertical>): <mensagem> (#<issue>)"
+     git commit -m "<type>(<vertical>): <message> (#<issue>)"
      ```
 
-3. **Atualizar a Wiki**:
-   - Alterar frontmatter de `wiki/tasks/<slug>.md`:
+3. **Update the Wiki**:
+   - Change the frontmatter of `wiki/tasks/<slug>.md`:
      `status: completed`
-     `updated: AAAA-MM-DD`
-   - Marcar todos os critérios de aceite concluídos na task (`- [x] ...`).
-   - Se a implementação alterou o comportamento real de entidades ou conceitos, executar [/wiki:increment](./wiki-increment.md) nas páginas correspondentes (ex.: adicionar endpoint em `wiki/entities/api-gateway.md`).
-   - Atualizar a linha correspondente em `wiki/index.md` marcando `status: completed`.
+     `updated: YYYY-MM-DD`
+   - Check off all the completed acceptance criteria in the task (`- [x] ...`).
+   - If the implementation changed the actual behavior of entities or concepts, run [/wiki:increment](./wiki-increment.md) on the corresponding pages (e.g. add an endpoint to `wiki/entities/api-gateway.md`).
+   - Update the matching line in `wiki/index.md`, marking `status: completed`.
 
-4. **Fechar a Issue no GitHub**:
-   - Se houver `github_issue` associado e o GitHub CLI estiver disponível:
+4. **Close the GitHub Issue**:
+   - If there is an associated `github_issue` and the GitHub CLI is available:
      ```bash
      gh issue edit <id> --add-label "status:done" --remove-label "status:in_progress"
-     gh issue close <id> --comment "Implementado e validado via /ticket:review. Testes 100% verdes e wiki atualizada."
+     gh issue close <id> --comment "Implemented and validated via /ticket:review. Tests 100% green and wiki updated."
      ```
 
-5. **Logar**:
-   - Append em `wiki/log.md`:
-     `## [AAAA-MM-DD] ticket:review | <slug>`
-     `- Task [[<slug>]] concluída. Commit convencional gerado, issue #<id> fechada e wiki sincronizada.`
+5. **Log**:
+   - Append to `wiki/log.md`:
+     `## [YYYY-MM-DD] ticket:review | <slug>`
+     `- Task [[<slug>]] completed. Conventional commit created, issue #<id> closed and wiki synced.`
 
-6. **Próximo passo sugerido**:
-   - Se houver outras tasks na vertical ou roadmap, sugerir [/implement](./implement.md) para a próxima. Caso contrário, rodar `/rws:lint`.
+6. **Suggested next step**:
+   - If there are other tasks in the vertical or roadmap, suggest [/implement](./implement.md) for the next one. Otherwise, run `/rws:lint`.
