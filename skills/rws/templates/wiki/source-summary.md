@@ -1,34 +1,34 @@
 ---
-title: "Fonte: <título>"
+title: "Source: <title>"
 type: source-summary
 status: active
 tags: []
 sources:
-  - raw/AAAA-MM-DD-<slug>.md
+  - raw/YYYY-MM-DD-<slug>.md
 related: []
-created: AAAA-MM-DD
-updated: AAAA-MM-DD
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# Fonte: <título>
+# Source: <title>
 
-| Campo | Valor |
+| Field | Value |
 |---|---|
-| Arquivo | `raw/AAAA-MM-DD-<slug>.md` |
-| Tipo | |
-| Origem | |
-| Capturada em | |
+| File | `raw/YYYY-MM-DD-<slug>.md` |
+| Type | |
+| Origin | |
+| Captured on | |
 
-## Resumo
+## Summary
 
-## Principais takeaways
+## Main takeaways
 1. 
 
-## Páginas impactadas
-- Criadas: 
-- Atualizadas: 
+## Impacted pages
+- Created: 
+- Updated: 
 
-## Contradições com a base
+## Contradictions with the base
 
-## Versões
-<!-- preenchido por /raw-source:increment -->
+## Versions
+<!-- filled in by /raw-source:increment -->

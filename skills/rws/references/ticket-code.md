@@ -1,31 +1,31 @@
 # /ticket:code
 
-**Objetivo:** construir o código de produção que satisfaz os testes criados na fase de TDD, alcançando o estado 100% GREEN de maneira incremental e focada.
+**Goal:** build the production code that satisfies the tests created in the TDD phase, reaching a 100% GREEN state incrementally and with focus.
 
-## Passos
+## Steps
 
-1. **Inspecionar Testes e Contratos**:
-   - Ler os arquivos de teste criados ou modificados durante o `/ticket:tdd`.
-   - Ler `wiki/tasks/<slug>.md` e o `schema/schema.md` (padrões de arquitetura, injeção de dependências, tratamento de erros, lint).
-   - Verificar os arquivos de código de produção indicados na seção `Arquivos Impactados Previstos`.
+1. **Inspect Tests and Contracts**:
+   - Read the test files created or modified during `/ticket:tdd`.
+   - Read `wiki/tasks/<slug>.md` and `schema/schema.md` (architecture patterns, dependency injection, error handling, lint).
+   - Check the production code files listed in the `Expected Impacted Files` section.
 
-2. **Implementar a Lógica de Produção**:
-   - Escrever a menor quantidade de código limpo necessária para transformar as falhas de teste em aprovações.
-   - Respeitar estritamente as convenções de design da codebase e do `schema/`.
-   - Evitar "over-engineering" ou adicionar comportamentos não cobertos por testes ou critérios de aceite.
+2. **Implement the Production Logic**:
+   - Write the smallest amount of clean code needed to turn the test failures into passes.
+   - Strictly respect the design conventions of the codebase and of `schema/`.
+   - Avoid over-engineering or adding behavior not covered by tests or acceptance criteria.
 
-3. **Executar os Testes e Alcançar o Estado GREEN**:
-   - Rodar o runner de testes para os testes específicos da task.
-   - Ajustar a implementação até que todos os novos testes passem com sucesso (**GREEN**).
+3. **Run the Tests and Reach GREEN**:
+   - Run the test runner for the task's specific tests.
+   - Adjust the implementation until all the new tests pass (**GREEN**).
 
-4. **Verificação de Não-Regressão**:
-   - Executar a suíte de testes completa do módulo ou do projeto.
-   - Se algum teste preexistente quebrou, diagnosticar se a alteração foi intencional (ex.: mudança de contrato documentada) ou efeito colateral indesejado, corrigindo o código de produção.
+4. **Non-Regression Check**:
+   - Run the full test suite of the module or project.
+   - If a pre-existing test broke, diagnose whether the change was intentional (e.g. a documented contract change) or an unwanted side effect, fixing the production code.
 
-5. **Logar**:
-   - Append em `wiki/log.md`:
-     `## [AAAA-MM-DD] ticket:code | <slug>`
-     `- Código de produção implementado para [[<slug>]]. Todos os testes passando (GREEN).`
+5. **Log**:
+   - Append to `wiki/log.md`:
+     `## [YYYY-MM-DD] ticket:code | <slug>`
+     `- Production code implemented for [[<slug>]]. All tests passing (GREEN).`
 
-6. **Próximo passo sugerido**:
-   - Executar [/ticket:review](./ticket-review.md) para refatoração, linters, conventional commit e fechamento do ciclo.
+6. **Suggested next step**:
+   - Run [/ticket:review](./ticket-review.md) for refactoring, linters, conventional commit and closing the cycle.

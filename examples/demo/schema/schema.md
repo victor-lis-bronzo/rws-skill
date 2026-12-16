@@ -4,26 +4,26 @@ type: schema
 updated: 2026-10-16
 ---
 
-# Schema do projeto Clube do Café
+# Coffee Club project schema
 
-> Lido pelo agente no início de toda sessão. Mudanças só com aprovação (`/schema:*`).
+> Read by the agent at the start of every session. Changes only with approval (`/schema:*`).
 
-## 1. Localização e idioma
-| Item | Valor |
+## 1. Location and language
+| Item | Value |
 |---|---|
-| Raiz da base | `./` |
-| Idioma da wiki | pt-BR |
+| Base root | `./` |
+| Wiki language | en |
 
-## 2. Tipos de página
-Padrão da skill RWS.
+## 2. Page types
+RWS skill defaults.
 
-## 5. Convenções de código e arquitetura
+## 5. Code and architecture conventions
 
-### PAY-1 — Toda lógica de cobrança passa pelo módulo billing
-- **Regra:** Nenhum outro módulo chama a API do Stripe diretamente.
-- **Motivo:** Centralizar retentativas e webhooks.
-- **Exemplo:** ✅ `billing.charge(subscription)` / ❌ `stripe.charges.create()` em `orders/`
-- **Origem:** [[2026-10-16-adotar-stripe]] · 2026-10-16
+### PAY-1 — All charging logic goes through the billing module
+- **Rule:** No other module calls the Stripe API directly.
+- **Reason:** Centralize retries and webhooks.
+- **Example:** ✅ `billing.charge(subscription)` / ❌ `stripe.charges.create()` in `orders/`
+- **Origin:** [[2026-10-16-adopt-stripe]] · 2026-10-16
 
-## 6. Outras regras
+## 6. Other rules
 - Design system: `schema/design-system.md`

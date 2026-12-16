@@ -5,25 +5,25 @@ type: log
 
 # Log
 
-> Append-only. Formato: `## [AAAA-MM-DD] <operação> | <título>`
+> Append-only. Format: `## [YYYY-MM-DD] <operation> | <title>`
 
-## [2026-10-16] raw-source:add | Reunião de kickoff
-- Arquivo: raw/2026-10-16-reuniao-kickoff.md
-- Páginas criadas: [[src-2026-10-16-reuniao-kickoff]], [[overview]], [[assinatura]], [[cobranca-recorrente]]
+## [2026-10-16] raw-source:add | Kickoff meeting
+- File: raw/2026-10-16-kickoff-meeting.md
+- Pages created: [[src-2026-10-16-kickoff-meeting]], [[overview]], [[subscription]], [[recurring-billing]]
 
-## [2026-10-16] grill | Gateway de pagamento
-- Criado: [[2026-10-16-adotar-stripe]]
-- Schema: PAY-1 em schema/schema.md
+## [2026-10-16] grill | Payment gateway
+- Created: [[2026-10-16-adopt-stripe]]
+- Schema: PAY-1 in schema/schema.md
 
-## [2026-10-16] grill-design | Painel do assinante
-- Criado: [[painel-do-assinante]]
+## [2026-10-16] grill-design | Subscriber dashboard
+- Created: [[subscriber-dashboard]]
 - Schema: schema/design-system.md
 
-## [2026-10-16] ticket:new | Implementar Cobrança Recorrente via Stripe
-- Criado: [[implementar-cobranca-stripe]] (issue #1, vertical: billing)
+## [2026-10-16] ticket:new | Implement Recurring Billing via Stripe
+- Created: [[implement-stripe-billing]] (issue #1, vertical: billing)
 
-## [2026-11-10] grill-business | Cobrança mensal da assinatura
-- Fonte: raw/2026-10-16-reuniao-kickoff.md
-- Criado: [[catalogo]], [[glossario]], [[assinante]], [[cobranca-mensal]], [[br-001-cobranca-no-dia-5]], [[br-002-novas-tentativas-de-cobranca]], [[req-001-cobranca-automatica-da-mensalidade]]
-- Atualizado: [[implementar-cobranca-stripe]] (implements: BR-001, BR-002, REQ-001)
-- Pergunta em aberto: destino da assinatura após a 3ª nova tentativa recusada
+## [2026-11-10] grill-business | Monthly subscription billing
+- Source: raw/2026-10-16-kickoff-meeting.md
+- Created: [[catalog]], [[glossary]], [[subscriber]], [[monthly-billing]], [[br-001-charge-on-day-5]], [[br-002-charge-retries]], [[req-001-automatic-monthly-fee-charge]]
+- Updated: [[implement-stripe-billing]] (implements: BR-001, BR-002, REQ-001)
+- Open question: what happens to the subscription after the 3rd declined retry

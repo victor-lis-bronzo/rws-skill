@@ -1,79 +1,79 @@
 # /grill-design
 
-**Objetivo:** definir como a aplicação deve **parecer e se comportar** para o usuário final,
-apoiado em patterns consolidados e em produtos reais, e registrar isso de forma persistente.
+**Goal:** define how the application should **look and behave** for the end user,
+grounded in established patterns and real products, and record it persistently.
 
-## Preparação (silenciosa)
-1. Ler `wiki/index.md`, `wiki/overview.md`, specs relacionadas em `wiki/ui-specs/` e `schema/design-system.md` (se existir).
-2. Inspecionar a UI existente no código (biblioteca de componentes, tokens, Tailwind config, telas parecidas).
-3. Ler o [catálogo de patterns](../core/ui-patterns-catalog.md).
-4. Se a feature não tem `/grill` prévio e as regras de negócio são incertas, sugerir rodar `/grill` antes.
+## Preparation (silent)
+1. Read `wiki/index.md`, `wiki/overview.md`, related specs in `wiki/ui-specs/` and `schema/design-system.md` (if it exists).
+2. Inspect the existing UI in the code (component library, tokens, Tailwind config, similar screens).
+3. Read the [pattern catalog](../core/ui-patterns-catalog.md).
+4. If the feature has no prior `/grill` and the business rules are uncertain, suggest running `/grill` first.
 
-## Regras de condução
-1. **Uma pergunta por vez**, com **recomendação** justificada.
-2. **Toda pergunta de design vem com sugestões concretas**, no formato:
+## Conduct rules
+1. **One question at a time**, with a justified **recommendation**.
+2. **Every design question comes with concrete suggestions**, in this format:
 
    ```markdown
-   **Pergunta:** Como o usuário deve navegar pelos 2.000 pedidos?
+   **Question:** How should the user navigate the 2,000 orders?
 
-   | Opção | Pattern | Referências (o que copiar) | Prós | Contras |
+   | Option | Pattern | References (what to copy) | Pros | Cons |
    |---|---|---|---|---|
-   | A ⭐ | Data table + filtros facetados + saved views | **Stripe Dashboard** (chips de filtro acima da tabela), **Linear** (views salvas na sidebar) | Escala, power users | Pior no mobile |
-   | B | Master-Detail | **Gmail** (lista + leitura lado a lado) | Contexto preservado | Exige tela larga |
-   | C | Cards grid | **Airbnb** (cards com foto) | Visual | Difícil comparar |
+   | A ⭐ | Data table + faceted filters + saved views | **Stripe Dashboard** (filter chips above the table), **Linear** (saved views in the sidebar) | Scales, power users | Worse on mobile |
+   | B | Master-Detail | **Gmail** (list + reading pane side by side) | Context preserved | Needs a wide screen |
+   | C | Cards grid | **Airbnb** (cards with photo) | Visual | Hard to compare |
 
-   **Recomendo A** porque o público é operacional, desktop, e compara status/valores.
+   **I recommend A** because the audience is operational, on desktop, and compares statuses/amounts.
    ```
-3. Referências devem ser **apps reais e correlatos ao domínio** do projeto (fintech → Nubank, Stripe, Mercury; produtividade → Linear, Notion; marketplace → Airbnb, Mercado Livre; etc.). Diga **o que exatamente** copiar (um detalhe específico), não só o nome.
-4. Se o agente tiver busca web, pode pesquisar exemplos (Mobbin, Page Flows, Dribbble) para enriquecer.
-5. Sempre que possível, mostre um **wireframe ASCII** da opção recomendada.
-6. Respeite o design system existente; só proponha mudanças nele explicitamente.
+3. References must be **real apps related to the project's domain** (fintech → Nubank, Stripe, Mercury; productivity → Linear, Notion; marketplace → Airbnb, Mercado Livre; etc.). Say **exactly what** to copy (a specific detail), not just the name.
+4. If the agent has web search, it can research examples (Mobbin, Page Flows, Dribbble) to enrich the options.
+5. Whenever possible, show an **ASCII wireframe** of the recommended option.
+6. Respect the existing design system; only propose changes to it explicitly.
 
-## Dimensões (percorrer o que for relevante, nesta ordem)
+## Dimensions (walk through what is relevant, in this order)
 
-| # | Dimensão | Perguntas típicas | Patterns comuns a sugerir |
+| # | Dimension | Typical questions | Common patterns to suggest |
 |---|---|---|---|
-| 1 | **Público e contexto** | Quem é? Frequência de uso? Desktop/mobile? Nível técnico? | — (define o resto) |
-| 2 | **Jornada / user flow** | De onde vem, qual objetivo, para onde vai? Passos? | Wizard, hub-and-spoke, linear flow |
-| 3 | **Arquitetura de informação** | Quais telas? Hierarquia? Navegação? | Sidebar, tabs, bottom bar, ⌘K, breadcrumbs |
-| 4 | **Layout e hierarquia visual** | Ponto focal? Densidade? Grid? Responsividade? | Master-detail, dashboard de KPI, split view |
-| 5 | **Exibição de dados** | Lista, tabela, cards, gráfico? Busca/filtro/ordenação? | Data table, kanban, facetas, saved views |
-| 6 | **Criação e edição** | Como cria/edita? Validação? Salvamento? | Modal, drawer, inline edit, autosave, stepper |
-| 7 | **Estados** | Loading, vazio, erro, sucesso, parcial, sem permissão, offline | Skeleton, empty state educativo, undo toast, optimistic UI |
-| 8 | **Feedback e micro-interações** | Confirmações, transições, hover, atalhos | Toast, inline validation, keyboard shortcuts |
-| 9 | **Design system e tokens** | Biblioteca (shadcn, Radix, MUI…)? Cores semânticas, tipografia, espaçamento, dark mode | Tokens semânticos, escala 4/8px |
-| 10 | **Acessibilidade** | Teclado, foco, contraste AA, leitor de tela, `prefers-reduced-motion` | Skip links, focus ring, ARIA patterns |
-| 11 | **Conteúdo e tom** | Microcopy, idioma, tom de voz, mensagens de erro | — |
-| 12 | **Onboarding e ativação** | Primeiro uso? Dados de exemplo? | Checklist, template gallery, sample data |
+| 1 | **Audience and context** | Who are they? How often do they use it? Desktop/mobile? Technical level? | — (defines the rest) |
+| 2 | **Journey / user flow** | Where do they come from, what is the goal, where do they go? Steps? | Wizard, hub-and-spoke, linear flow |
+| 3 | **Information architecture** | Which screens? Hierarchy? Navigation? | Sidebar, tabs, bottom bar, ⌘K, breadcrumbs |
+| 4 | **Layout and visual hierarchy** | Focal point? Density? Grid? Responsiveness? | Master-detail, KPI dashboard, split view |
+| 5 | **Data display** | List, table, cards, chart? Search/filter/sort? | Data table, kanban, facets, saved views |
+| 6 | **Creation and editing** | How do they create/edit? Validation? Saving? | Modal, drawer, inline edit, autosave, stepper |
+| 7 | **States** | Loading, empty, error, success, partial, no permission, offline | Skeleton, educational empty state, undo toast, optimistic UI |
+| 8 | **Feedback and micro-interactions** | Confirmations, transitions, hover, shortcuts | Toast, inline validation, keyboard shortcuts |
+| 9 | **Design system and tokens** | Library (shadcn, Radix, MUI…)? Semantic colors, typography, spacing, dark mode | Semantic tokens, 4/8px scale |
+| 10 | **Accessibility** | Keyboard, focus, AA contrast, screen reader, `prefers-reduced-motion` | Skip links, focus ring, ARIA patterns |
+| 11 | **Content and tone** | Microcopy, language, tone of voice, error messages | — |
+| 12 | **Onboarding and activation** | First use? Sample data? | Checklist, template gallery, sample data |
 
-## Síntese
-Apresente a spec preenchendo o template [ui-ux-spec.md](../templates/wiki/ui-ux-spec.md), incluindo:
-- tabela **Patterns adotados** (pattern → onde → referência → motivo);
-- tabela **Referências** (app → o que copiar → o que evitar);
-- wireframes ASCII das telas principais;
-- matriz de estados por componente;
-- tokens/regras novas propostas para o design system.
+## Synthesis
+Present the spec by filling in the [ui-ux-spec.md](../templates/wiki/ui-ux-spec.md) template, including:
+- **Adopted patterns** table (pattern → where → reference → reason);
+- **References** table (app → what to copy → what to avoid);
+- ASCII wireframes of the main screens;
+- state matrix per component;
+- new tokens/rules proposed for the design system.
 
-E a tabela de gravações:
+And the table of writes:
 
-| Destino | Arquivo | Ação |
+| Destination | File | Action |
 |---|---|---|
-| wiki | `wiki/ui-specs/<tela-ou-fluxo>.md` | /wiki:add |
-| wiki | `wiki/concepts/<feature>.md` (link para a spec) | /wiki:increment |
-| schema | `schema/design-system.md` | /schema:add (1ª vez) ou /schema:increment |
+| wiki | `wiki/ui-specs/<screen-or-flow>.md` | /wiki:add |
+| wiki | `wiki/concepts/<feature>.md` (link to the spec) | /wiki:increment |
+| schema | `schema/design-system.md` | /schema:add (1st time) or /schema:increment |
 
-## Plano de Implementação de UI (Tasks / Tickets)
-| Task | Vertical | Depende de | Prioridade | Ação |
+## UI Implementation Plan (Tasks / Tickets)
+| Task | Vertical | Depends on | Priority | Action |
 |---|---|---|---|---|
-| `wiki/tasks/<slug-da-tela>.md` | `ui` | - | `medium` | /ticket:new (wiki + issue) |
+| `wiki/tasks/<screen-slug>.md` | `ui` | - | `medium` | /ticket:new (wiki + issue) |
 
-## Aprovação explícita (gate)
-**"Aprova a spec de UI/UX, as gravações no design system e a criação das tasks (+ issues no GitHub)? (sim / ajustar)"** — sem aprovação inequívoca, não grave nada.
+## Explicit approval (gate)
+**"Do you approve the UI/UX spec, the design system writes and the creation of the tasks (+ GitHub issues)? (yes / adjust)"** — without unambiguous approval, write nothing.
 
-## Formalização (após aprovação)
+## Formalization (after approval)
 1. [/wiki:add](./wiki-add.md) → `wiki/ui-specs/<slug>.md` (`type: ui-spec`).
-2. [/wiki:increment](./wiki-increment.md) nas páginas de feature/entidade relacionadas.
-3. [/schema:add](./schema-add.md) ou [/schema:increment](./schema-increment.md) → `schema/design-system.md` (template [design-system-rules.md](../templates/schema/design-system-rules.md)).
-4. Execute [/ticket:new](./ticket-new.md) para cada task de UI planejada (componentes, telas, interações), com as labels `vertical:ui` (ou vertical da feature) e `status:planned`.
-5. Append em `wiki/log.md`: `## [AAAA-MM-DD] grill-design | <tela/fluxo>` com as páginas e tasks criadas.
-6. Sugerir próximos passos: `/implement <task-de-ui>`, protótipo, telas vizinhas sem spec.
+2. [/wiki:increment](./wiki-increment.md) on the related feature/entity pages.
+3. [/schema:add](./schema-add.md) or [/schema:increment](./schema-increment.md) → `schema/design-system.md` ([design-system-rules.md](../templates/schema/design-system-rules.md) template).
+4. Run [/ticket:new](./ticket-new.md) for each planned UI task (components, screens, interactions), with the labels `vertical:ui` (or the feature's vertical) and `status:planned`.
+5. Append to `wiki/log.md`: `## [YYYY-MM-DD] grill-design | <screen/flow>` with the pages and tasks created.
+6. Suggest next steps: `/implement <ui-task>`, a prototype, neighboring screens without a spec.

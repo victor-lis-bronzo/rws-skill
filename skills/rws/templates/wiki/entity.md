@@ -1,40 +1,40 @@
 ---
-title: "<Nome da entidade>"
+title: "<Entity name>"
 type: entity
 status: active
 tags: []
 sources: []
 related: []
-created: AAAA-MM-DD
-updated: AAAA-MM-DD
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# <Nome da entidade>
+# <Entity name>
 
-<Resumo de 1-3 frases: o que é e por que importa.>
+<1-3 sentence summary: what it is and why it matters.>
 
-## Responsabilidades
+## Responsibilities
 - 
 
-## Onde vive
-| Item | Local |
+## Where it lives
+| Item | Location |
 |---|---|
-| Código | `src/...` |
-| Dados | tabela / coleção |
-| Owner | time / pessoa |
+| Code | `src/...` |
+| Data | table / collection |
+| Owner | team / person |
 
-## Interfaces e dependências
-- Depende de: 
-- É usado por: 
+## Interfaces and dependencies
+- Depends on: 
+- Used by: 
 
-## Estados / ciclo de vida
-<!-- mermaid stateDiagram-v2, se aplicável -->
+## States / lifecycle
+<!-- mermaid stateDiagram-v2, if applicable -->
 
-## Regras e invariantes
+## Rules and invariants
 - 
 
-## Histórico relevante
-- AAAA-MM-DD — 
+## Relevant history
+- YYYY-MM-DD — 
 
-## Perguntas em aberto
+## Open questions
 - 

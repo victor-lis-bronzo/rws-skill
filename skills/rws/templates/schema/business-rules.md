@@ -1,116 +1,116 @@
 ---
-title: Regras da Camada de Negócio
+title: Business Layer Rules
 type: schema
-updated: AAAA-MM-DD
+updated: YYYY-MM-DD
 ---
 
-# Regras da Camada de Negócio — <projeto>
+# Business Layer Rules — <project>
 
-> Regras para tudo em `wiki/business/`. Gerado/evoluído por `/grill-business` via `/schema:add|increment`.
-> Público-alvo: pessoas do negócio, sem conhecimento técnico. Se um stakeholder não entende a frase, ela está errada.
+> Rules for everything in `wiki/business/`. Generated/evolved by `/grill-business` via `/schema:add|increment`.
+> Audience: business people without technical knowledge. If a stakeholder does not understand the sentence, the sentence is wrong.
 
-## 1. Estrutura
-| Página | Caminho | `type` | Template |
+## 1. Structure
+| Page | Path | `type` | Template |
 |---|---|---|---|
-| Catálogo (porta de entrada) | `wiki/business/catalogo.md` | `business-catalog` | `templates/wiki/business/catalogo.md` |
-| Glossário | `wiki/business/glossario.md` | `glossary` | `templates/wiki/business/glossario.md` |
-| Ator | `wiki/business/actors/<slug>.md` | `actor` | `templates/wiki/business/actor.md` |
-| Processo | `wiki/business/processes/<slug>.md` | `process` | `templates/wiki/business/process.md` |
-| Regra de negócio | `wiki/business/rules/br-###-<slug>.md` | `business-rule` | `templates/wiki/business/business-rule.md` |
-| Requisito | `wiki/business/requirements/req-###-<slug>.md` | `requirement` | `templates/wiki/business/requirement.md` |
-| Política | `wiki/business/policies/<slug>.md` | `policy` | `templates/wiki/business/policy.md` |
+| Catalog (entry point) | `wiki/business/catalog.md` | `business-catalog` | `templates/wiki/business/catalog.md` |
+| Glossary | `wiki/business/glossary.md` | `glossary` | `templates/wiki/business/glossary.md` |
+| Actor | `wiki/business/actors/<slug>.md` | `actor` | `templates/wiki/business/actor.md` |
+| Process | `wiki/business/processes/<slug>.md` | `process` | `templates/wiki/business/process.md` |
+| Business rule | `wiki/business/rules/br-###-<slug>.md` | `business-rule` | `templates/wiki/business/business-rule.md` |
+| Requirement | `wiki/business/requirements/req-###-<slug>.md` | `requirement` | `templates/wiki/business/requirement.md` |
+| Policy | `wiki/business/policies/<slug>.md` | `policy` | `templates/wiki/business/policy.md` |
 
-Toda página de negócio é listada em `wiki/index.md` → seção `## Negócio`, e toda regra/requisito aparece nas tabelas do [[catalogo]]. Operações são registradas em `wiki/log.md` com o nome `grill-business`.
+Every business page is listed in `wiki/index.md` → `## Business` section, and every rule/requirement appears in the tables of the [[catalog]]. Operations are recorded in `wiki/log.md` under the name `grill-business`.
 
-## 2. Linguagem
+## 2. Language
 
-### NEG-L1 — Linguagem 100% de negócio
-- **Regra:** páginas em `wiki/business/` descrevem **o quê** e **por quê** do negócio, nunca **como** um sistema faz.
-- **Motivo:** a camada precisa ser lida e validada por quem não é técnico.
-- **Exemplo:** ✅ "O síndico não pode liberar a entrada de um visitante sem identificação." ❌ "O endpoint `/visitas` retorna 403 se o campo `documento` for nulo."
+### BIZ-L1 — 100% business language
+- **Rule:** pages in `wiki/business/` describe the **what** and the **why** of the business, never **how** a system does it.
+- **Reason:** the layer must be read and validated by non-technical people.
+- **Example:** ✅ "The building manager may not let in a visitor without identification." ❌ "The `/visits` endpoint returns 403 if the `document` field is null."
 
-### NEG-L2 — Termos proibidos
-Não usar (nem em exemplos ou tabelas):
+### BIZ-L2 — Forbidden terms
+Do not use (not even in examples or tables):
 
-| Categoria | Termos proibidos |
+| Category | Forbidden terms |
 |---|---|
-| Integração | endpoint, API, request, response, payload, JSON, XML, webhook, HTTP, status code |
-| Dados | banco de dados, tabela (no sentido de armazenamento de dados), coluna, campo (no sentido técnico), registro (no sentido técnico), query, SQL, chave estrangeira, ID técnico |
-| Arquitetura | microserviço, serviço (no sentido técnico), backend, frontend, servidor, fila, cache, cron, job |
-| Interface | componente, tela, botão, modal, formulário (no sentido de UI), front |
-| Entrega | deploy, build, pipeline, ambiente (dev/staging/prod), versão do sistema, branch |
-| Código | função, método, classe, variável, booleano, null, flag, script |
+| Integration | endpoint, API, request, response, payload, JSON, XML, webhook, HTTP, status code |
+| Data | database, table (in the data storage sense), column, field (in the technical sense), record (in the technical sense), query, SQL, foreign key, technical ID |
+| Architecture | microservice, service (in the technical sense), backend, frontend, server, queue, cache, cron, job |
+| Interface | component, screen, button, modal, form (in the UI sense), front end |
+| Delivery | deploy, build, pipeline, environment (dev/staging/prod), system version, branch |
+| Code | function, method, class, variable, boolean, null, flag, script |
 
-**Permitidos:** "tabela de decisão" (formato de regra), "tabela" como quadro de valores do negócio (ex.: tabela de preços), "formulário" e "registro" quando forem documentos do negócio (ex.: "registro de ocorrência em livro").
+**Allowed:** "decision table" (rule format), "table" as a chart of business values (e.g. price table), "form" and "record" when they are business documents (e.g. "incident record in the logbook").
 
-Em caso de dúvida, troque o termo pela ação de negócio equivalente: "salvar no banco" → "registrar"; "a API valida" → "a regra exige".
+When in doubt, replace the term with the equivalent business action: "save to the database" → "record"; "the API validates" → "the rule requires".
 
-### NEG-L3 — Sempre os termos do glossário
-- **Regra:** todo substantivo de negócio usado em uma regra, requisito ou processo existe em [[glossario]], com a mesma grafia. Sinônimos listados como proibidos no glossário não são usados.
-- **Motivo:** uma palavra, um significado; evita regras ambíguas.
-- **Exemplo:** ✅ "morador" (termo do glossário) ❌ "condômino", "usuário", "cliente" para a mesma pessoa.
-- Termo novo → entra primeiro no glossário, depois na regra.
+### BIZ-L3 — Always the glossary terms
+- **Rule:** every business noun used in a rule, requirement or process exists in the [[glossary]], with the same spelling. Synonyms listed as forbidden in the glossary are not used.
+- **Reason:** one word, one meaning; avoids ambiguous rules.
+- **Example:** ✅ "resident" (glossary term) ❌ "tenant", "user", "customer" for the same person.
+- New term → goes into the glossary first, then into the rule.
 
-## 3. Identificadores
+## 3. Identifiers
 
-### NEG-I1 — Formato
-- Regras: `BR-###`; requisitos: `REQ-###`. Mínimo de 3 dígitos, maiúsculo, com zeros à esquerda (`BR-007`, `BR-1024`).
-- O `id` do frontmatter casa com o prefixo do arquivo: `id: BR-012` ↔ `rules/br-012-<slug>.md`; `id: REQ-004` ↔ `requirements/req-004-<slug>.md`.
+### BIZ-I1 — Format
+- Rules: `BR-###`; requirements: `REQ-###`. At least 3 digits, uppercase, zero-padded (`BR-007`, `BR-1024`).
+- The frontmatter `id` matches the file prefix: `id: BR-012` ↔ `rules/br-012-<slug>.md`; `id: REQ-004` ↔ `requirements/req-004-<slug>.md`.
 
-### NEG-I2 — Numeração
-- Próximo número = **maior número existente + 1** (considerando também as páginas `deprecated`).
-- **IDs nunca são reutilizados**, nem após remoção ou depreciação.
-- Renomear o slug é permitido; o ID permanece.
+### BIZ-I2 — Numbering
+- Next number = **highest existing number + 1** (also counting `deprecated` pages).
+- **IDs are never reused**, not even after removal or deprecation.
+- Renaming the slug is allowed; the ID stays.
 
-## 4. Conteúdo obrigatório
+## 4. Mandatory content
 
-### NEG-C1 — Fonte obrigatória
-- **Regra:** toda `business-rule` tem pelo menos uma fonte em `raw/` no campo `sources`. Política deve ter o texto original (lei, contrato, regimento) em `raw/`.
-- **Motivo:** regra sem origem não pode ser validada nem defendida.
-- Sem fonte ainda → registrar a conversa como raw (`/raw-source:add`) antes de criar a regra.
+### BIZ-C1 — Mandatory source
+- **Rule:** every `business-rule` has at least one source in `raw/` in the `sources` field. A policy must have its original text (law, contract, bylaws) in `raw/`.
+- **Reason:** a rule without an origin can be neither validated nor defended.
+- No source yet → record the conversation as raw (`/raw-source:add`) before creating the rule.
 
-### NEG-C2 — Exemplos obrigatórios
-- **Regra:** toda `business-rule` tem a seção `## Exemplos` com pelo menos um caminho feliz e um caso de borda, no formato **Dado / Quando / Então**, com valores concretos.
-- `## Tabela de decisão` é opcional; use quando a regra combina duas ou mais condições.
-- Todo `requirement` tem `## Critérios de aceite` no formato **Dado / Quando / Então**.
+### BIZ-C2 — Mandatory examples
+- **Rule:** every `business-rule` has an `## Examples` section with at least one happy path and one edge case, in **Given / When / Then** format, with concrete values.
+- `## Decision table` is optional; use it when the rule combines two or more conditions.
+- Every `requirement` has `## Acceptance criteria` in **Given / When / Then** format.
 
-### NEG-C3 — Uma regra = um enunciado
-- **Regra:** o enunciado é uma única frase no formato "<Sujeito> deve/não pode <ação> quando <condição>."
-- **Motivo:** regras compostas escondem decisões e dificultam a rastreabilidade.
-- **Exemplo:** ✅ "O morador não pode reservar o salão de festas quando tiver taxa condominial em atraso." ❌ "O morador não pode reservar o salão em atraso **e** deve pagar caução de 10%." (duas regras)
+### BIZ-C3 — One rule = one statement
+- **Rule:** the statement is a single sentence in the format "<Subject> must/may not <action> when <condition>."
+- **Reason:** compound rules hide decisions and make traceability harder.
+- **Example:** ✅ "A resident may not book the party room when they have an overdue condo fee." ❌ "A resident may not book the party room when overdue **and** must pay a 10% deposit." (two rules)
 
-### NEG-C4 — Tipo da regra (`rule_type`)
-| Valor | Quando usar | Exemplo |
+### BIZ-C4 — Rule type (`rule_type`)
+| Value | When to use | Example |
 |---|---|---|
-| `restricao` | Proíbe ou obriga algo | "O visitante não pode entrar sem autorização do morador." |
-| `calculo` | Define como um valor é obtido | "A multa por atraso é 2% do valor da taxa mais 1% ao mês." |
-| `derivacao` | Uma informação decorre de outras | "O morador é considerado inadimplente quando tiver duas taxas em atraso." |
-| `habilitacao` | Um fato libera ou bloqueia uma ação | "A reserva só é confirmada quando a caução for paga." |
-| `inferencia` | Uma conclusão é tirada a partir de fatos | "Se a encomenda não for retirada em 7 dias, considera-se abandonada." |
+| `constraint` | Forbids or requires something | "A visitor may not enter without the resident's authorization." |
+| `calculation` | Defines how a value is obtained | "The late penalty is 2% of the fee plus 1% per month." |
+| `derivation` | One piece of information follows from others | "A resident is considered delinquent when they have two overdue fees." |
+| `enablement` | A fact allows or blocks an action | "The booking is only confirmed when the deposit is paid." |
+| `inference` | A conclusion is drawn from facts | "If the package is not picked up within 7 days, it is considered abandoned." |
 
-## 5. Ciclo de vida
+## 5. Lifecycle
 
-### NEG-V1 — Depreciação, nunca exclusão
-- Regra ou requisito que deixa de valer recebe `status: deprecated` e `superseded_by: "[[br-...]]"` (ou `"[[req-...]]"`) apontando para quem o substituiu, quando houver.
-- A página **permanece** na wiki e no [[catalogo]] (com status `deprecated`) para preservar o histórico.
-- Mudança de significado = nova regra com novo ID + depreciação da antiga. Ajustes de redação sem mudar o significado = `/wiki:increment` na mesma regra.
+### BIZ-V1 — Deprecation, never deletion
+- A rule or requirement that no longer holds gets `status: deprecated` and `superseded_by: "[[br-...]]"` (or `"[[req-...]]"`) pointing to its replacement, when there is one.
+- The page **stays** in the wiki and in the [[catalog]] (with status `deprecated`) to preserve history.
+- Change of meaning = new rule with a new ID + deprecation of the old one. Wording adjustments that keep the meaning = `/wiki:increment` on the same rule.
 
-### NEG-V2 — Contradições
-- Fontes conflitantes nunca são resolvidas em silêncio: registrar com `> [!CAUTION] Contradição` na regra e uma pergunta em *Perguntas em aberto* no [[catalogo]].
+### BIZ-V2 — Contradictions
+- Conflicting sources are never resolved silently: record them with `> [!CAUTION] Contradiction` in the rule and a question under *Open questions* in the [[catalog]].
 
-## 6. Rastreabilidade com a parte técnica
+## 6. Traceability to the technical side
 
-### NEG-T1 — Tasks referenciam regras via `implements`
-- **Regra:** toda task (`wiki/tasks/`) que implementa ou altera comportamento de negócio declara no frontmatter `implements: [BR-012, REQ-004]` com os IDs atendidos.
-- **Motivo:** permite saber quais regras já têm implementação e o que é afetado quando uma regra muda.
-- A ligação é **unidirecional**: a task aponta para a regra; páginas de negócio nunca citam tasks, código ou arquivos técnicos.
-- Quando uma regra é depreciada, as tasks que a implementam devem ser revisadas (`/ticket:new` para o ajuste).
+### BIZ-T1 — Tasks reference rules via `implements`
+- **Rule:** every task (`wiki/tasks/`) that implements or changes business behavior declares `implements: [BR-012, REQ-004]` in its frontmatter with the IDs fulfilled.
+- **Reason:** shows which rules already have an implementation and what is affected when a rule changes.
+- The link is **one-way**: the task points to the rule; business pages never cite tasks, code or technical files.
+- When a rule is deprecated, the tasks that implement it must be reviewed (`/ticket:new` for the adjustment).
 
-## 7. Regras do projeto
-<!-- Regras adicionais específicas do projeto, no formato:
-### NEG-X<n> — <título>
-- **Regra:**
-- **Motivo:**
-- **Exemplo:** ✅ / ❌
-- **Origem:** [[pagina]] · AAAA-MM-DD
+## 7. Project rules
+<!-- Additional project-specific rules, in the format:
+### BIZ-X<n> — <title>
+- **Rule:**
+- **Reason:**
+- **Example:** ✅ / ❌
+- **Origin:** [[page]] · YYYY-MM-DD
 -->

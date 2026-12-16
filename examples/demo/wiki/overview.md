@@ -1,19 +1,19 @@
 ---
-title: Clube do Café — Visão geral
+title: Coffee Club — Overview
 type: overview
 status: active
 tags: []
 sources:
-  - raw/2026-10-16-reuniao-kickoff.md
-related: ["[[assinatura]]", "[[cobranca-recorrente]]"]
+  - raw/2026-10-16-kickoff-meeting.md
+related: ["[[subscription]]", "[[recurring-billing]]"]
 created: 2026-10-16
 updated: 2026-10-16
 ---
 
-# Clube do Café
+# Coffee Club
 
-App de assinatura mensal: o cliente escolhe um plano e recebe grãos em casa.
+Monthly subscription app: the customer chooses a plan and receives beans at home.
 
-- Núcleo do domínio: [[assinatura]] e [[cobranca-recorrente]].
-- Pagamentos: [[2026-10-16-adotar-stripe]].
-- Interface principal: [[painel-do-assinante]].
+- Domain core: [[subscription]] and [[recurring-billing]].
+- Payments: [[2026-10-16-adopt-stripe]].
+- Main interface: [[subscriber-dashboard]].

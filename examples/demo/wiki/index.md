@@ -1,44 +1,44 @@
 ---
-title: Índice
+title: Index
 type: index
 updated: 2026-11-10
 ---
 
-# Índice
+# Index
 
-> Última atualização: 2026-11-10 · 13 páginas · 1 fonte
+> Last updated: 2026-11-10 · 14 pages · 1 source
 
-## Visão geral
-- [[overview]] — App de assinatura mensal de café (Clube do Café).
+## Overview
+- [[overview]] — Monthly coffee subscription app (Coffee Club).
 
-## Negócio
-- [[catalogo]] — Catálogo de negócio do Clube do Café: atores, processos, regras e requisitos.
-- [[glossario]] — Termos do negócio (assinante, cobrança, mensalidade, nova tentativa…).
-- [[assinante]] — Ator: cliente com assinatura que recebe café todo mês.
-- [[cobranca-mensal]] — Processo: dia 5 → mensalidade recebida.
-- [[br-001-cobranca-no-dia-5]] — BR-001: mensalidade cobrada no dia 5. · restricao · status: active
-- [[br-002-novas-tentativas-de-cobranca]] — BR-002: até 3 novas tentativas a cada 2 dias. · restricao · status: active
-- [[req-001-cobranca-automatica-da-mensalidade]] — REQ-001: cobrança automática da mensalidade. · must · status: active
+## Business
+- [[catalog]] — Coffee Club business catalog: actors, processes, rules and requirements.
+- [[glossary]] — Business terms (subscriber, charge, monthly fee, retry…).
+- [[subscriber]] — Actor: customer with a subscription who receives coffee every month.
+- [[monthly-billing]] — Process: the 5th → monthly fee received.
+- [[br-001-charge-on-day-5]] — BR-001: monthly fee charged on the 5th. · constraint · status: active
+- [[br-002-charge-retries]] — BR-002: up to 3 retries every 2 days. · constraint · status: active
+- [[req-001-automatic-monthly-fee-charge]] — REQ-001: automatic monthly fee charge. · must · status: active
 
-## Entidades
-- [[assinatura]] — Vínculo do cliente com um plano; estados ativa/pausada/cancelada. · fontes: 1
+## Entities
+- [[subscription]] — Link between the customer and a plan; states active/paused/cancelled. · sources: 1
 
-## Conceitos
-- [[cobranca-recorrente]] — Cobrança no dia 5 com 3 retentativas a cada 2 dias. · fontes: 1
+## Concepts
+- [[recurring-billing]] — Charge on the 5th with 3 retries every 2 days. · sources: 1
 
-## Decisões
-- [[2026-10-16-adotar-stripe]] — Stripe como gateway de pagamento. · status: active
+## Decisions
+- [[2026-10-16-adopt-stripe]] — Stripe as the payment gateway. · status: active
 
 ## UI Specs
-- [[painel-do-assinante]] — Próxima entrega, trocar café, pausar assinatura. · status: draft
+- [[subscriber-dashboard]] — Next delivery, swap coffee, pause subscription. · status: draft
 
-## Tasks de Implementação
-- [[implementar-cobranca-stripe]] — Cobrança recorrente no dia 5 via Stripe API. · vertical: billing · status: planned · issue: #1
+## Implementation Tasks
+- [[implement-stripe-billing]] — Recurring charge on the 5th via the Stripe API. · vertical: billing · status: planned · issue: #1
 
-## Sínteses
+## Syntheses
 
-## Fontes
-- [[src-2026-10-16-reuniao-kickoff]] — Kickoff com a PO.
+## Sources
+- [[src-2026-10-16-kickoff-meeting]] — Kickoff with the PO.
 
-## Lacunas
-- `[[catalogo-de-cafes]]` — citado no painel, sem página própria.
+## Gaps
+- `[[coffee-catalog]]` — mentioned in the dashboard, no page of its own.

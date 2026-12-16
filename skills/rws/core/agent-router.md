@@ -1,82 +1,82 @@
 ---
 name: rws-summary
 description: >-
-  Sumário de decisão da RWS (/rws:summary). Consulte sempre que estiver em dúvida
-  sobre qual skill/comando RWS usar para a situação atual.
+  RWS decision summary (/rws:summary). Consult it whenever you are unsure which
+  RWS workflow/command to use for the current situation.
 ---
 
-# Router do Agente — "Qual skill eu uso?"
+# Agent Router — "Which workflow do I use?"
 
-Leia de cima para baixo e **pare na primeira linha que casar**.
+Read from top to bottom and **stop at the first line that matches**.
 
-## 1. Árvore de decisão rápida
+## 1. Quick decision tree
 
 ```mermaid
 flowchart TD
-    A["Nova mensagem do usuário"] --> B{"Existe raw/, wiki/, schema/?"}
-    B -- Não --> C{"Há código/projeto existente?"}
-    C -- Sim --> SBS["/setup-brown-space"]
-    C -- Não --> SGS["/setup-green-space"]
-    B -- Sim --> D{"Qual a intenção?"}
-    D -- "Ideia/feature vaga" --> G["/grill"]
-    D -- "Tela, layout, UX" --> GD["/grill-design"]
-    D -- "Regras de negócio / requisitos (sem código)" --> GB["/grill-business"]
-    D -- "Criar task + issue" --> TN["/ticket:new"]
-    D -- "Construir código / TDD" --> IMP["/implement"]
-    D -- "Material externo novo" --> RA["/raw-source:add"]
-    D -- "Pergunta sobre o projeto" --> Q["Query: index.md → páginas → raw"]
-    D -- "Fato novo sobre algo documentado" --> WI["/wiki:increment"]
-    D -- "Nova regra/convenção" --> SA["/schema:add"]
-    D -- "Saúde da base" --> L["/rws:lint"]
+    A["New user message"] --> B{"Do raw/, wiki/, schema/ exist?"}
+    B -- No --> C{"Is there existing code/project?"}
+    C -- Yes --> SBS["/setup-brown-space"]
+    C -- No --> SGS["/setup-green-space"]
+    B -- Yes --> D{"What is the intent?"}
+    D -- "Vague idea/feature" --> G["/grill"]
+    D -- "Screen, layout, UX" --> GD["/grill-design"]
+    D -- "Business rules / requirements (no code)" --> GB["/grill-business"]
+    D -- "Create task + issue" --> TN["/ticket:new"]
+    D -- "Build code / TDD" --> IMP["/implement"]
+    D -- "New external material" --> RA["/raw-source:add"]
+    D -- "Question about the project" --> Q["Query: index.md → pages → raw"]
+    D -- "New fact about something documented" --> WI["/wiki:increment"]
+    D -- "New rule/convention" --> SA["/schema:add"]
+    D -- "Health of the base" --> L["/rws:lint"]
 ```
 
-## 2. Tabela de roteamento
+## 2. Routing table
 
-| Situação / Sintoma | Use |
+| Situation / Symptom | Use |
 |---|---|
-| Repositório existente sem `wiki/`; "entenda este código", "audite o repo" | `/setup-brown-space` |
-| Projeto novo do zero (greenfield); definir a arquitetura RWS limpa | `/setup-green-space` |
-| Ideia nova, feature vaga, regra de negócio confusa, "me ajuda a pensar" | `/grill` |
-| Telas, layout, fluxo de navegação, componentes, design system, "como deveria parecer" | `/grill-design` |
-| Regras de negócio, requisitos, processos, políticas; "o que o negócio exige", conversa com stakeholder sem falar de código (sem tickets) | `/grill-business` |
-| Formalizar task na wiki e abrir issue sincronizada no GitHub | `/ticket:new` |
-| Exportar/sincronizar issue no GitHub a partir de task já existente na wiki | `/ticket:add` |
-| Escrever testes automatizados antes do código (Fase RED) | `/ticket:tdd` |
-| Implementar código de produção para passar os testes (Fase GREEN) | `/ticket:code` |
-| Lint, checagem de tipos, conventional commit, fechar issue e atualizar wiki | `/ticket:review` |
-| Implementar feature completa por ticket, verticalidade ou roadmap (orquestrador) | `/implement` |
-| Usuário colou/anexou artigo, PDF, transcrição, print, dump, issue, thread | `/raw-source:add` |
-| Nova versão/adendo de uma fonte já existente | `/raw-source:increment` |
-| Fonte errada, duplicada ou não mais válida | `/raw-source:remove` |
-| Conceito/entidade/decisão nova sem página | `/wiki:add` |
-| Informação nova sobre página existente, contradição encontrada | `/wiki:increment` |
-| Página obsoleta, duplicada ou fundida com outra | `/wiki:remove` |
-| Nova convenção, categoria de página, regra de arquitetura ou design | `/schema:add` |
-| Ajuste em convenção existente | `/schema:increment` |
-| Convenção abandonada | `/schema:remove` |
-| Pergunta sobre o projeto | **Query** ([lifecycle.md](./lifecycle.md#query)); se a resposta for valiosa, ofereça `/wiki:add` |
-| Links quebrados, órfãos, index desatualizado, revisão periódica | `/rws:lint` |
+| Existing repository without `wiki/`; "understand this code", "audit the repo" | `/setup-brown-space` |
+| Brand-new project (greenfield); define a clean RWS architecture | `/setup-green-space` |
+| New idea, vague feature, confusing business rule, "help me think" | `/grill` |
+| Screens, layout, navigation flow, components, design system, "what should it look like" | `/grill-design` |
+| Business rules, requirements, processes, policies; "what the business demands", stakeholder conversation without talking about code (no tickets) | `/grill-business` |
+| Formalize a task in the wiki and open a synced GitHub issue | `/ticket:new` |
+| Export/sync a GitHub issue from a task that already exists in the wiki | `/ticket:add` |
+| Write automated tests before the code (RED phase) | `/ticket:tdd` |
+| Implement production code to make the tests pass (GREEN phase) | `/ticket:code` |
+| Lint, type checking, conventional commit, close issue and update wiki | `/ticket:review` |
+| Implement a complete feature by ticket, vertical or roadmap (orchestrator) | `/implement` |
+| User pasted/attached an article, PDF, transcript, screenshot, dump, issue, thread | `/raw-source:add` |
+| New version of/addendum to an existing source | `/raw-source:increment` |
+| Wrong, duplicate or no longer valid source | `/raw-source:remove` |
+| New concept/entity/decision without a page | `/wiki:add` |
+| New information about an existing page, contradiction found | `/wiki:increment` |
+| Obsolete, duplicate or merged page | `/wiki:remove` |
+| New convention, page category, architecture or design rule | `/schema:add` |
+| Adjustment to an existing convention | `/schema:increment` |
+| Abandoned convention | `/schema:remove` |
+| Question about the project | **Query** ([lifecycle.md](./lifecycle.md#query)); if the answer is valuable, offer `/wiki:add` |
+| Broken links, orphans, outdated index, periodic review | `/rws:lint` |
 
-## 3. Regras de desempate
+## 3. Tie-breaking rules
 
-1. **Na dúvida entre `add` e `increment`** → procure no `index.md`. Existe página/fonte sobre o assunto? `increment`. Senão, `add`.
-2. **Na dúvida entre `wiki` e `schema`** → *descreve o projeto* (o quê) = wiki; *descreve como manter a base ou como construir* (regra) = schema.
-3. **Na dúvida entre `raw-source` e `wiki`** → veio de fora e deve ser preservado literalmente = raw; é interpretação/síntese do agente = wiki.
-4. **Na dúvida entre `/grill` e `/grill-design`** → comportamento/dados/regras = `/grill`; aparência/interação/fluxo visual = `/grill-design`. Features grandes: `/grill` primeiro, depois `/grill-design`.
-5. **Na dúvida entre `/grill-business`, `/grill` e `/grill-design`** → *o que o negócio exige* (regra, requisito, política, em linguagem de stakeholder) = `/grill-business`; *como o sistema faz* = `/grill`; *como parece* = `/grill-design`. Feature com negócio ainda nebuloso: `/grill-business` → `/grill` → `/grill-design`.
-6. **Na dúvida entre `/ticket:new` e `/implement`** → `/ticket:new` apenas planeja/registra a tarefa (wiki + issue); `/implement` coloca a mão na massa no código com TDD.
-7. **Ação destrutiva (`remove`)** → sempre confirmar com o usuário antes.
-8. **Ainda em dúvida** → pergunte ao usuário oferecendo as 2 opções mais prováveis com sua recomendação.
+1. **Unsure between `add` and `increment`** → search `index.md`. Is there a page/source on the subject? `increment`. Otherwise, `add`.
+2. **Unsure between `wiki` and `schema`** → *describes the project* (what) = wiki; *describes how to maintain the base or how to build* (rule) = schema.
+3. **Unsure between `raw-source` and `wiki`** → came from outside and must be preserved literally = raw; is the agent's interpretation/synthesis = wiki.
+4. **Unsure between `/grill` and `/grill-design`** → behavior/data/rules = `/grill`; appearance/interaction/visual flow = `/grill-design`. Large features: `/grill` first, then `/grill-design`.
+5. **Unsure between `/grill-business`, `/grill` and `/grill-design`** → *what the business demands* (rule, requirement, policy, in stakeholder language) = `/grill-business`; *how the system does it* = `/grill`; *how it looks* = `/grill-design`. Feature whose business side is still hazy: `/grill-business` → `/grill` → `/grill-design`.
+6. **Unsure between `/ticket:new` and `/implement`** → `/ticket:new` only plans/records the task (wiki + issue); `/implement` gets hands-on with the code using TDD.
+7. **Destructive action (`remove`)** → always confirm with the user first.
+8. **Still unsure** → ask the user, offering the 2 most likely options with your recommendation.
 
-## 4. Encadeamentos comuns
+## 4. Common chains
 
-| Fluxo | Sequência |
+| Flow | Sequence |
 |---|---|
-| Inicialização em projeto novo | `/setup-green-space` → `/grill` ou `/raw-source:add` |
-| Onboarding em projeto legado | `/setup-brown-space` → (`/raw-source:add` + `/wiki:add`)× N → `/schema:add` |
-| Descoberta de negócio | `/raw-source:add` (atas/contratos) → `/grill-business` → aprovação → `/wiki:add` (regras/requisitos) → `/grill` |
-| Nova feature (ponta a ponta) | `/grill` → aprovação → `/wiki:add` + `/ticket:new` → `/implement` |
-| Nova tela (UI ponta a ponta) | `/grill-design` → aprovação → `/wiki:add` (ui-spec) + `/ticket:new` (ui) → `/implement` |
-| Execução passo a passo | `/ticket:tdd` → `/ticket:code` → `/ticket:review` |
-| Ingestão de material | `/raw-source:add` → `/wiki:add` / `/wiki:increment` em cascata |
-| Manutenção | `/rws:lint` → `/wiki:increment` / `/wiki:remove` para cada achado |
+| Starting a new project | `/setup-green-space` → `/grill` or `/raw-source:add` |
+| Onboarding a legacy project | `/setup-brown-space` → (`/raw-source:add` + `/wiki:add`)× N → `/schema:add` |
+| Business discovery | `/raw-source:add` (minutes/contracts) → `/grill-business` → approval → `/wiki:add` (rules/requirements) → `/grill` |
+| New feature (end to end) | `/grill` → approval → `/wiki:add` + `/ticket:new` → `/implement` |
+| New screen (UI end to end) | `/grill-design` → approval → `/wiki:add` (ui-spec) + `/ticket:new` (ui) → `/implement` |
+| Step-by-step execution | `/ticket:tdd` → `/ticket:code` → `/ticket:review` |
+| Material ingestion | `/raw-source:add` → cascading `/wiki:add` / `/wiki:increment` |
+| Maintenance | `/rws:lint` → `/wiki:increment` / `/wiki:remove` for each finding |
