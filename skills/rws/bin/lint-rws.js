@@ -28,6 +28,17 @@
  *   WARN    business-rule without "## Examples" / requirement without "## Acceptance criteria"
  *   WARN    task with "implements" pointing to a nonexistent id
  *
+ * Expected tests (core/conventions.md#expected-tests):
+ *   ERROR   task row with invalid state, or "n/a" without a note
+ *   ERROR   task row red/green whose test file is empty or does not exist
+ *   ERROR   completed task with a row that is not green/n/a
+ *   ERROR   completed task with a traceability table that leaves a test of an "implements" id in no task
+ *   WARN    completed task without a "## Test Traceability" table
+ *   WARN    task row whose test id is declared nowhere
+ *   WARN    declared tests not listed in any task
+ *   WARN    active entity/concept/ui-spec with "## Expected tests" missing or empty
+ * The linter checks declaration and file existence; it does not run the tests.
+ *
  * Bases written in Portuguese before the skill moved to English stay valid: the old
  * rule_type values and section headings are still accepted.
  *
@@ -275,6 +286,129 @@ for (const [slug, page] of pages) {
   }
 }
 
+// ---------- expected tests ----------
+const TEST_STATES = new Set(['pending', 'red', 'green', 'n/a']);
+const DONE_STATES = new Set(['green', 'n/a']);
+const BEHAVIOR_TYPES = new Set(['entity', 'concept', 'ui-spec']);
+
+// unlike stripCode, keeps inline code: ids and file paths are usually backticked
+const prose = (text) => text.replace(/^(```|~~~)[\s\S]*?^\1/gm, '').replace(/<!--[\s\S]*?-->/g, '');
+
+function section(text, heading) {
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex((l) => heading.test(l));
+  if (start < 0) return null;
+  const end = lines.findIndex((l, i) => i > start && /^##\s/.test(l));
+  return lines.slice(start + 1, end < 0 ? undefined : end);
+}
+
+// test files live in the code repository, which may sit above the RWS root (e.g. docs/rws/)
+function codeFileExists(rel) {
+  for (let dir = root; ; dir = path.dirname(dir)) {
+    if (fs.existsSync(path.join(dir, rel))) return true;
+    if (fs.existsSync(path.join(dir, '.git')) || path.dirname(dir) === dir) return false;
+  }
+}
+
+const known = new Set(); // every declared id, drafts and deprecated included
+const declared = new Map(); // ids in force (not draft/deprecated): id -> declaring file
+const declaredBy = new Map(); // slug or business id -> [test ids], deprecated excluded
+function declare(owner, id, file, status) {
+  known.add(id);
+  if (status === 'deprecated') return;
+  if (status !== 'draft') declared.set(id, file);
+  if (!declaredBy.has(owner)) declaredBy.set(owner, []);
+  declaredBy.get(owner).push(id);
+}
+
+for (const [slug, page] of pages) {
+  const type = page.fm?.type;
+  if (!type) continue;
+  const status = page.fm.status;
+  const text = prose(page.text);
+  if (BUSINESS_ID[type]) {
+    const id = String(page.fm.id || '').trim();
+    const rule = type === 'business-rule';
+    const lines = section(text, rule ? EXAMPLES_HEADING : ACCEPTANCE_HEADING) || [];
+    const heading = rule ? /^###\s+(?:Example|Exemplo)\s+(\d+)/i : /^###\s+(?:Criterion|Crit[ée]rio)\s+(\d+)/i;
+    for (const line of lines) {
+      const m = line.match(heading);
+      if (m && id) declare(id, `${id}/${rule ? 'E' : 'C'}${m[1]}`, page.file, status);
+    }
+  } else if (BEHAVIOR_TYPES.has(type)) {
+    const lines = section(text, /^##\s+(Expected tests|Testes esperados)\s*$/i);
+    if (!lines) {
+      if (status === 'active') add('warning', page.file, `${type} without "## Expected tests" (or "Not testable: <reason>")`);
+      continue;
+    }
+    for (const line of lines) {
+      const m = line.match(/^\s*-\s+(?:\*\*)?(T\d+)\b/);
+      if (m) declare(slug, `${slug}/${m[1]}`, page.file, status);
+    }
+    const filled = lines.some((l) => /^\s*-\s+(\*\*)?T\d+\b|Not testable:\s*[^\s<]|N[ãa]o test[áa]vel:\s*[^\s<]/i.test(l));
+    if (status === 'active' && !filled) add('warning', page.file, '"## Expected tests" has no "- T1:" line nor "Not testable: <reason>"');
+  }
+}
+
+for (const file of walk(schemaDir, (f) => f.toLowerCase().endsWith('.md'))) {
+  let rule = null;
+  let n = 0;
+  for (const line of prose(fs.readFileSync(file, 'utf8')).split(/\r?\n/)) {
+    const head = line.match(/^###\s+([A-Za-z][\w-]*)\s+[—–-]\s/);
+    if (head) [rule, n] = [head[1], 0];
+    else if (/^##/.test(line)) rule = null;
+    const test = line.match(/^\s*-\s+\*\*(?:Expected test|Teste esperado):\*\*\s*(.*)$/i);
+    if (rule && test && test[1].trim() && !/^(n\/a|not testable|<)/i.test(test[1].trim())) declare(rule, `${rule}/T${++n}`, file);
+  }
+}
+
+const rows = new Map(); // test id -> [state] across non-cancelled tasks
+const completed = [];
+for (const [, page] of pages) {
+  if (page.fm?.type !== 'task' || page.fm.status === 'cancelled') continue;
+  const done = page.fm.status === 'completed';
+  const lines = section(prose(page.text), /^##\s+(Test Traceability|Rastreabilidade de testes)\s*$/i);
+  if (done) {
+    if (lines) completed.push(page);
+    else add('warning', page.file, 'completed task without a "## Test Traceability" table');
+  }
+  const table = (lines || []).filter((l) => l.trim().startsWith('|')).slice(2); // drop header and separator
+  for (const line of table) {
+    const [id, file = '', state = '', note = ''] = line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.replace(/`/g, '').trim());
+    if (!id) continue;
+    const s = state.toLowerCase();
+    if (!rows.has(id)) rows.set(id, []);
+    rows.get(id).push(s);
+    if (!known.has(id) && /^((BR|REQ)-\d+\/[EC]\d+|[\w-]+\/T\d+)$/.test(id))
+      add('warning', page.file, `Traceability: "${id}" is not declared by any page or schema rule`);
+    if (!TEST_STATES.has(s)) add('error', page.file, `${id}: invalid state "${state}" (${[...TEST_STATES].join(' | ')})`);
+    else if (s === 'n/a' && !note) add('error', page.file, `${id}: "n/a" needs a reason in the Note column`);
+    else if (s === 'red' || s === 'green') {
+      const rel = file.split('::')[0].split('#')[0].trim();
+      if (!rel) add('error', page.file, `${id}: state "${s}" without a test file`);
+      else if (!codeFileExists(rel)) add('error', page.file, `${id}: test file "${rel}" does not exist`);
+    }
+    if (done && s !== 'green' && s !== 'n/a') add('error', page.file, `completed task with ${id} in state "${state || 'empty'}"`);
+  }
+}
+
+for (const page of completed) {
+  for (const ref of asList(page.fm.implements)) {
+    const missing = (declaredBy.get(ref.trim().toUpperCase()) || []).filter((id) => !rows.has(id));
+    if (missing.length) add('error', page.file, `completed task, but no task lists the test(s): ${missing.join(', ')}`);
+  }
+}
+
+const uncovered = new Map(); // file -> [ids]
+for (const [id, file] of declared) {
+  if (rows.has(id)) continue;
+  if (!uncovered.has(file)) uncovered.set(file, []);
+  uncovered.get(file).push(id);
+}
+for (const [file, ids] of uncovered) add('warning', file, `Expected tests not listed in any task: ${ids.join(', ')}`);
+
+const testsDone = [...declared.keys()].filter((id) => rows.get(id)?.every((s) => DONE_STATES.has(s))).length;
+
 // ---------- log ----------
 if (fs.existsSync(logPath)) {
   const lines = stripCode(fs.readFileSync(logPath, 'utf8')).split(/\r?\n/);
@@ -312,13 +446,15 @@ const summary = {
   pages: [...pages.keys()].filter((s) => !SPECIAL.has(s)).length,
   errors: errors.length,
   warnings: warnings.length,
+  tests: { declared: declared.size, done: testsDone },
 };
 
 if (asJson) {
   console.log(JSON.stringify({ summary, issues }, null, 2));
 } else {
   console.log(`RWS lint — ${root}`);
-  console.log(`${summary.pages} pages · ${summary.errors} error(s) · ${summary.warnings} warning(s)\n`);
+  console.log(`${summary.pages} pages · ${summary.errors} error(s) · ${summary.warnings} warning(s)`);
+  console.log(`Expected tests: ${testsDone}/${declared.size} done\n`);
   for (const i of [...errors, ...warnings]) {
     const tag = i.level === 'error' ? 'ERROR' : 'WARN ';
     console.log(`${tag}  ${i.file ? i.file + ': ' : ''}${i.message}`);

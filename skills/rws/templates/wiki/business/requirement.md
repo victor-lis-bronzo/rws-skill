@@ -22,7 +22,8 @@ updated: YYYY-MM-DD
 - [[br-001-<slug>]] — <rule in one sentence>
 
 ## Acceptance criteria
-<!-- Mandatory. In Given/When/Then, business language, concrete values. -->
+<!-- Mandatory. In Given/When/Then, business language, concrete values.
+     Each criterion is an expected test (REQ-001/C1, /C2…): never renumber them; append new ones at the end. -->
 
 ### Criterion 1 — <main path>
 - **Given** <initial situation>

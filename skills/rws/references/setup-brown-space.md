@@ -19,7 +19,7 @@ Explore breadth before depth:
 | Entrypoints | `main`, `index`, `app`, routes/controllers, CLIs, workers, cron jobs |
 | Domain | folder/module names, entities, services, business rules in code |
 | Integrations | external SDKs, HTTP calls, queues, webhooks |
-| Quality | tests (type and apparent coverage), lint, typing, repeated patterns |
+| Quality | tests (type, run command, which behaviors they cover), lint, typing, repeated patterns |
 | History | `git log --oneline -n 30`, contributors, branches (if available) |
 
 For large repositories: use subagents/parallel research per area, if the agent supports it.
@@ -70,13 +70,14 @@ Ask the user to **correct, complete and approve**. Resolve the pending questions
 1. Create the structure: `raw/`, `raw/_archive/`, `wiki/{entities,concepts,decisions,ui-specs,syntheses,sources}/`, `schema/`.
 2. `raw/YYYY-MM-DD-codebase-audit.md` — factual snapshot of Phase 1 (with [raw-source-meta](../templates/raw/raw-source-meta.md) frontmatter). Relevant pre-existing docs can be referenced as raw (without moving the originals).
 3. `schema/schema.md` from [schema-rules.md](../templates/schema/schema-rules.md), filled in with the observed and approved conventions.
-4. `wiki/overview.md`, approved entity/concept pages (via the [/wiki:add](./wiki-add.md) procedure).
+4. `wiki/overview.md`, approved entity/concept pages (via the [/wiki:add](./wiki-add.md) procedure), with their [expected tests](../core/conventions.md#expected-tests). Do not invent completed tasks for existing behavior: untested behaviors stay as lint warnings and are listed as gaps.
 5. `wiki/index.md` and `wiki/log.md` from the templates; first log entry: `## [YYYY-MM-DD] setup | Initial codebase audit`.
 6. Create/update the project's agent file (`CLAUDE.md` / `AGENTS.md` / `GEMINI.md`, depending on what the user uses) with the block:
    ```markdown
    ## Knowledge base (RWS)
    This project uses the RWS skill. Before any task read `schema/schema.md` and `wiki/index.md`.
    Follow the /<scope>:<action> commands and consult the skill's router when in doubt.
+   - Any request that adds or changes behavior follows the skill's `/implement` flow (test first), even without the command; it is only done with its expected tests passing.
    ```
 7. Run `/rws:lint` and report the result.
 

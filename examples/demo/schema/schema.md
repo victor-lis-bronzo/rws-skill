@@ -1,7 +1,7 @@
 ---
 title: Schema
 type: schema
-updated: 2026-10-16
+updated: 2026-12-22
 ---
 
 # Coffee Club project schema
@@ -23,6 +23,7 @@ RWS skill defaults.
 - **Rule:** No other module calls the Stripe API directly.
 - **Reason:** Centralize retries and webhooks.
 - **Example:** ✅ `billing.charge(subscription)` / ❌ `stripe.charges.create()` in `orders/`
+- **Expected test:** no file outside `src/billing/` imports the Stripe SDK
 - **Origin:** [[2026-10-16-adopt-stripe]] · 2026-10-16
 
 ## 6. Other rules

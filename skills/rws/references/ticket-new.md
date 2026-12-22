@@ -16,6 +16,7 @@
    - Create `wiki/tasks/<slug>.md` from the [task.md](../templates/wiki/task.md) template.
    - Fill in the initial frontmatter with `status: planned`.
    - Detail acceptance criteria as an actionable checklist, expected contracts, edge cases and expected impacted files.
+   - Fill `## Test Traceability` with the [expected tests](../core/conventions.md#expected-tests) this task delivers, all `pending`: from the `implements` rules/requirements, the linked entity/concept/ui-spec pages and the applicable schema rules. If an implemented page is split across tasks, each ID goes to one of them.
 
 3. **Open the GitHub Issue**:
    - Check that the GitHub CLI is available (`gh auth status`).

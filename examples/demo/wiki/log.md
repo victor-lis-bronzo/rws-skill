@@ -27,3 +27,7 @@ type: log
 - Created: [[catalog]], [[glossary]], [[subscriber]], [[monthly-billing]], [[br-001-charge-on-day-5]], [[br-002-charge-retries]], [[req-001-automatic-monthly-fee-charge]]
 - Updated: [[implement-stripe-billing]] (implements: BR-001, BR-002, REQ-001)
 - Open question: what happens to the subscription after the 3rd declined retry
+
+## [2026-12-22] wiki:increment | Expected tests
+- Declared expected tests on [[subscription]], [[recurring-billing]], [[subscriber-dashboard]] and schema rule PAY-1
+- [[implement-stripe-billing]]: added the test traceability table (all pending)

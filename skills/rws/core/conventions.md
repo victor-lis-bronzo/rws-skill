@@ -88,6 +88,36 @@ updated: 2026-10-16
 ---
 ```
 
+## Expected tests
+Knowledge that describes **behavior** declares the tests that prove it. A behavior counts as **done** only when those tests are implemented and passing, following TDD (RED → GREEN).
+
+### Where they are declared
+
+| Source | Declared as | Test ID |
+|---|---|---|
+| `business-rule` | each `### Example N` under `## Examples` | `BR-001/E1` |
+| `requirement` | each `### Criterion N` under `## Acceptance criteria` | `REQ-001/C1` |
+| `entity`, `concept`, `ui-spec` | `- T1: Given … When … Then …` lines under `## Expected tests` | `<slug>/T1` |
+| schema rule | `- **Expected test:** …` line inside the `### <ID> — <title>` block | `PAY-1/T1` |
+
+- Numbers are stable: never renumber or reuse them; new tests go at the end.
+- Nothing to test (pure vocabulary, context) → write `Not testable: <reason>` in the section, or `n/a — <reason>` on the rule line. Never invent a test just to fill the section.
+- `decision`, `synthesis`, `source-summary`, `overview` and the other business types declare no tests.
+- Pages in `wiki/business/` stay free of code: they never cite test files. The link lives only in the task.
+
+### How they are tracked
+The task that delivers a behavior keeps one row per test in `## Test Traceability`:
+
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `BR-001/E1` | `tests/billing/charge.test.ts` | pending | |
+
+- **State:** `pending` → `red` (test written and failing) → `green` (passing) · `n/a` (the reason goes in *Note*).
+- The test name in the code contains the test ID, so it can be searched.
+- A test ID is **done** when it appears in at least one task and every non-cancelled task that lists it has it `green` (or `n/a`).
+- When a behavior changes after delivery, do not edit the completed task: create a new one (`/ticket:new`) listing the affected IDs as `pending`.
+- The page `status` is unrelated: `active` means the knowledge is valid, not that it is implemented.
+
 ## Wikilinks
 - Use `[[file-name]]` (no `.md`, no folder). Alias: `[[file-name|displayed text]]`.
 - Every page has **at least 1 inbound link** (otherwise it is an orphan) and lists related pages in `related`.

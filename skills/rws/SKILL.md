@@ -31,11 +31,13 @@ Full details: [core/architecture.md](./core/architecture.md).
    - No `raw/`, `wiki/`, `schema/` → suggest `/setup-green-space` (new project) or `/setup-brown-space` (existing codebase).
    - They exist → read `schema/schema.md`, then `wiki/index.md`, then the last 5 entries of `wiki/log.md`.
 2. **Route the user's intent** with [agent-router.md](./core/agent-router.md).
+   - **No command needed for TDD**: any request that adds or changes behavior ("implement X", "fix Y") follows [/implement](./references/implement.md). With no task yet, create it first with [/ticket:new](./references/ticket-new.md), asking before opening the GitHub issue. Changes that alter no behavior (docs, formatting, renames) are exempt.
 3. **Answer questions from the wiki first** (index → pages → raw to confirm). Cite pages with `[[wikilinks]]` and sources with `raw/<file>#<section>`.
 4. **Every wiki change** updates `wiki/index.md` and adds an entry to `wiki/log.md`.
 5. **Every schema change** requires explicit user approval.
 6. **Good answers become pages**: relevant analyses, comparisons and syntheses are offered for `/wiki:add`.
-7. **Output in English**: pages, questions, reports, issues and commits are written in English, even when the user writes in another language, unless `schema/schema.md` declares another one ([conventions](./core/conventions.md#language)).
+7. **Behavior is done only with passing tests**: pages and schema rules declare [expected tests](./core/conventions.md#expected-tests); tasks implement them test-first and are only completed with all of them green.
+8. **Output in English**: pages, questions, reports, issues and commits are written in English, even when the user writes in another language, unless `schema/schema.md` declares another one ([conventions](./core/conventions.md#language)).
 
 ## 3. Commands
 

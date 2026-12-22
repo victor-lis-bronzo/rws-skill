@@ -17,6 +17,7 @@
 3. **Run the Tests and Reach GREEN**:
    - Run the test runner for the task's specific tests.
    - Adjust the implementation until all the new tests pass (**GREEN**).
+   - Set a row of `## Test Traceability` to `green` only after seeing its test pass. Never weaken or delete a test to get there; if the expectation is wrong, go back to the wiki page with the user.
 
 4. **Non-Regression Check**:
    - Run the full test suite of the module or project.
