@@ -45,6 +45,7 @@ flowchart TD
 | Implement production code to make the tests pass (GREEN phase) | `/ticket:code` |
 | Lint, type checking, conventional commit, close issue and update wiki | `/ticket:review` |
 | Implement a complete feature by ticket, vertical or roadmap (orchestrator) | `/implement` |
+| Plain request to build or fix behavior, no command ("implement X", "fix Y") | `/implement` (create the task first if there is none) |
 | User pasted/attached an article, PDF, transcript, screenshot, dump, issue, thread | `/raw-source:add` |
 | New version of/addendum to an existing source | `/raw-source:increment` |
 | Wrong, duplicate or no longer valid source | `/raw-source:remove` |
@@ -65,8 +66,9 @@ flowchart TD
 4. **Unsure between `/grill` and `/grill-design`** → behavior/data/rules = `/grill`; appearance/interaction/visual flow = `/grill-design`. Large features: `/grill` first, then `/grill-design`.
 5. **Unsure between `/grill-business`, `/grill` and `/grill-design`** → *what the business demands* (rule, requirement, policy, in stakeholder language) = `/grill-business`; *how the system does it* = `/grill`; *how it looks* = `/grill-design`. Feature whose business side is still hazy: `/grill-business` → `/grill` → `/grill-design`.
 6. **Unsure between `/ticket:new` and `/implement`** → `/ticket:new` only plans/records the task (wiki + issue); `/implement` gets hands-on with the code using TDD.
-7. **Destructive action (`remove`)** → always confirm with the user first.
-8. **Still unsure** → ask the user, offering the 2 most likely options with your recommendation.
+7. **"Is this wiki page / rule implemented?"** → check its [expected tests](./conventions.md#expected-tests) with `/rws:lint`, not the page `status`.
+8. **Destructive action (`remove`)** → always confirm with the user first.
+9. **Still unsure** → ask the user, offering the 2 most likely options with your recommendation.
 
 ## 4. Common chains
 

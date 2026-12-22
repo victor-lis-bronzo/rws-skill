@@ -145,6 +145,7 @@ This project is governed by the **RWS (Raw Sources, Wiki & Schema)** architectur
 - Before any task, always read `schema/schema.md` and consult `wiki/index.md`.
 - Follow the commands in the `/<scope>:<action>` format and consult the skill's router (`/rws:summary`) to decide on actions.
 - `raw/` is immutable. Every wiki change updates `wiki/index.md` and `wiki/log.md`.
+- Any request that adds or changes behavior follows the skill's `/implement` flow (test first), even without the command; it is only done with its expected tests passing.
 ```
 *(Make sure `CLAUDE.md`, `AGENTS.md` or `GEMINI.md` is present).*
 

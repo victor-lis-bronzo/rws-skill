@@ -37,8 +37,12 @@ Skill defaults: `overview`, `entity`, `concept`, `decision`, `ui-spec`, `synthes
 - **Rule:**
 - **Reason:**
 - **Example:** ✅ / ❌
+- **Expected test:** <what an automated test asserts> | n/a — <reason>
 - **Origin:** [[page]] · YYYY-MM-DD
 -->
+
+### Test conventions
+<!-- framework, run command, where test files live, mock/fixture patterns -->
 
 ## 6. Other rules
 - Design system: `schema/design-system.md`

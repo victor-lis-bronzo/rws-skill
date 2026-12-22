@@ -7,7 +7,7 @@ sources:
   - raw/2026-10-16-kickoff-meeting.md
 related: ["[[subscription]]"]
 created: 2026-10-16
-updated: 2026-10-16
+updated: 2026-12-22
 ---
 
 # Subscriber dashboard
@@ -52,6 +52,9 @@ The subscriber sees the next delivery, swaps the coffee in the next shipment and
 |---|---|---|---|---|
 | Next delivery card | Skeleton | "Your subscription is paused" + Resume | Inline retry | — |
 | Swap coffee | Skeleton in the list | — | Error toast | "Coffee swapped" toast |
+
+## Expected tests
+- T1: Given a paused subscription When the dashboard opens Then the delivery card shows "Your subscription is paused" and a Resume action
 
 ## Open questions
 - Coffee catalog still has no page of its own (see Gaps in the index).
