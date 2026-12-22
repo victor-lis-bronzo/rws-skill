@@ -42,6 +42,9 @@ At the end, present:
 ## Domain model (mermaid erDiagram or classDiagram, if applicable)
 ## Flows (mermaid sequenceDiagram/flowchart, if applicable)
 ## Business rules and edge cases
+## Expected tests
+| Test ID | Declared in | Given / When / Then |
+|---|---|---|
 ## Out of scope
 ## Risks and open questions
 
@@ -65,12 +68,13 @@ At the end, present:
 Ask: **"Do you approve the synthesis, the knowledge writes and the creation of the tasks (+ GitHub issues)? (yes / adjust)"**.
 Only accept unambiguous answers as approval ("yes", "approved", "1", "go ahead", or the equivalent in the user's language).
 Without approval → **write nothing**; keep adjusting.
+The approval covers the [expected tests](../core/conventions.md#expected-tests): they define when each behavior is done.
 
 ## Formalization (after approval)
 1. Run [/wiki:add](./wiki-add.md) for each new concept/decision page (decisions use [decision.md](../templates/wiki/decision.md)).
-2. Run [/wiki:increment](./wiki-increment.md) for affected existing pages.
+2. Run [/wiki:increment](./wiki-increment.md) for affected existing pages. Every page or rule that describes behavior leaves with its expected tests declared.
 3. Run [/schema:add](./schema-add.md) for each new rule/convention (already approved at the gate).
-4. Run [/ticket:new](./ticket-new.md) for each task in the implementation plan: it creates the `.md` in `wiki/tasks/` with `status: planned` and opens the GitHub issue with the labels `vertical:<name>` and `status:planned`. If the task materializes rules/requirements from `wiki/business/`, fill in `implements: [BR-..., REQ-...]`.
+4. Run [/ticket:new](./ticket-new.md) for each task in the implementation plan: it creates the `.md` in `wiki/tasks/` with `status: planned` and opens the GitHub issue with the labels `vertical:<name>` and `status:planned`. If the task materializes rules/requirements from `wiki/business/`, fill in `implements: [BR-..., REQ-...]`. Every expected test of the synthesis goes to the `## Test Traceability` table of exactly one task, as `pending`.
 5. Optional: save the summarized grill transcript as `raw/YYYY-MM-DD-grill-<slug>.md` (the user's answers are a primary source).
 6. Append to `wiki/log.md`: `## [YYYY-MM-DD] grill | <topic>` listing the files touched and tickets created.
 7. Suggest a next step: `/implement vertical:<name>` (or `/implement <task>`), `/grill-design`, `/rws:lint`.

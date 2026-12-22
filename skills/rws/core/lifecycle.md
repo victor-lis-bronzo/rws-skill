@@ -32,11 +32,13 @@ Triggered by `/rws:lint` or periodically (suggest every ~10 ingestions).
    - missing/incomplete frontmatter, malformed log headers, sources pointing to a nonexistent raw file,
    - business layer — **ERROR**: duplicate `BR`/`REQ` ID, `business-rule` without `sources`, `id` different from the file prefix;
      **WARN**: `requirement` without `rules`, active `business-rule` not referenced by any requirement/process, rule without `## Examples`.
+   - [expected tests](./conventions.md#expected-tests): **ERROR** for a `completed` task with unfinished tests or a `red`/`green` row without a test file; **WARN** for declared tests no task lists. The report shows `done/declared`. It does not run the tests.
 2. Semantic checks (agent):
    - contradictions between pages;
    - claims superseded by newer sources;
    - concepts mentioned without a page of their own → *Gaps* section of the index;
    - missing cross-references;
+   - tests marked `green` that fail or do not assert the declared behavior (run the suite);
    - new questions worth investigating / sources worth finding;
    - business layer: rules that contradict each other, terms outside `glossary.md`, technical jargon in `wiki/business/` (see `schema/business-rules.md`).
 3. Present the report to the user, fix with `/wiki:increment` / `/wiki:remove` after approval.

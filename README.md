@@ -16,6 +16,10 @@ Everything the skill writes is in English by default. To use another language, d
 
 Details: [skills/rws/core/architecture.md](skills/rws/core/architecture.md).
 
+## Tests define "done" (TDD)
+
+Knowledge that describes behavior declares its **expected tests** (Given/When/Then): the examples of each business rule, the acceptance criteria of each requirement, an `## Expected tests` section on entities, concepts and UI specs, and an `Expected test` line on schema rules. Tasks map them to test files, implement them first (RED → GREEN) and are only completed with all of them passing. The linter reports `Expected tests: done/declared`. Format: [conventions](skills/rws/core/conventions.md#expected-tests).
+
 ## Install
 
 Pick one.
@@ -102,7 +106,7 @@ Grammar: `/<scope>:<action>` with scopes `raw-source · wiki · schema · ticket
 | `/raw-source:add` · `:remove` · `:increment` | Ingest, archive or version sources |
 | `/wiki:add` · `:remove` · `:increment` | Create, remove or enrich pages |
 | `/schema:add` · `:remove` · `:increment` | Create, remove or evolve rules |
-| `/rws lint` | Health check (links, orphans, index, log, frontmatter) |
+| `/rws lint` | Health check (links, orphans, index, log, frontmatter, expected tests) |
 
 ### Getting started
 

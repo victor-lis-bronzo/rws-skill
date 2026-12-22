@@ -33,6 +33,13 @@ updated: YYYY-MM-DD
 - [ ] Behavior when an external service / database fails.
 - [ ] Idempotency or concurrency, if applicable.
 
+## Test Traceability
+<!-- One row per expected test this task delivers: from implemented rules/requirements, linked pages and schema rules.
+     State: pending | red | green | n/a (reason in Note). The task is only completed with every row green or n/a. -->
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `BR-012/E1` | `tests/...` | pending | |
+
 ## Expected Impacted Files
 - `src/...`: <description of the change>
 - `tests/...`: <specification of the tests to be created>

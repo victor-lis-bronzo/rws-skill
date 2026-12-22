@@ -20,10 +20,12 @@ If it is a **description of the project** and not a **rule**, it goes in the wik
    - **Rule:** <clear, verifiable imperative>
    - **Reason:** <why>
    - **Example:** ✅ ... / ❌ ...
+   - **Expected test:** <what an automated test asserts> | n/a — <reason>
    - **Origin:** [[decision-or-page]] · YYYY-MM-DD
    ```
 3. Choose the file: the appropriate section of `schema/schema.md`, `schema/design-system.md`, or a new `schema/<topic>.md` (linked from `schema/schema.md`).
 4. Ask for approval (unless already approved at a grill gate).
 5. Write it; if the rule creates a new page type, also create the template in `schema/templates/`.
 6. Append to `wiki/log.md`: `## [YYYY-MM-DD] schema:add | <ID> — <title>`.
-7. If the rule requires adapting existing pages, list them and offer a batch `/wiki:increment`.
+7. If the rule has an [expected test](../core/conventions.md#expected-tests), offer [/ticket:new](./ticket-new.md) to implement it (test first).
+8. If the rule requires adapting existing pages, list them and offer a batch `/wiki:increment`.

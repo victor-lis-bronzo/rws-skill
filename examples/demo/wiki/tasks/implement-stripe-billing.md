@@ -11,7 +11,7 @@ sources:
   - wiki/decisions/2026-10-16-adopt-stripe.md
 related: ["[[recurring-billing]]", "[[2026-10-16-adopt-stripe]]", "[[subscription]]"]
 created: 2026-10-16
-updated: 2026-10-16
+updated: 2026-12-22
 ---
 
 # Implement Recurring Billing via Stripe
@@ -39,6 +39,19 @@ function processRecurringCharge(subscriptionId: string): Promise<ChargeResult>;
 - [ ] Network connection failure or Stripe API timeout.
 - [ ] Expired card or no available limit: trigger the retry flow.
 - [ ] Idempotency: duplicate requests for the same period must not create a duplicate charge.
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `BR-001/E1` | `tests/billing/stripe.test.ts` | pending | |
+| `BR-001/E2` | `tests/billing/stripe.test.ts` | pending | |
+| `BR-002/E1` | `tests/billing/stripe.test.ts` | pending | |
+| `BR-002/E2` | `tests/billing/stripe.test.ts` | pending | |
+| `REQ-001/C1` | `tests/billing/stripe.test.ts` | pending | |
+| `REQ-001/C2` | `tests/billing/stripe.test.ts` | pending | |
+| `recurring-billing/T1` | `tests/billing/stripe.test.ts` | pending | |
+| `subscription/T1` | `tests/billing/stripe.test.ts` | pending | |
+| `PAY-1/T1` | `tests/billing/stripe.test.ts` | pending | |
 
 ## Expected Impacted Files
 - `src/billing/stripe.ts`

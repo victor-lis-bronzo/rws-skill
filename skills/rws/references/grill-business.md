@@ -29,6 +29,8 @@ non-technical stakeholder (manager, legal, operations, customer) can read, valid
 4. **Concrete examples first** (*Specification by Example*): ask for real cases
    (*"tell me about the last time this happened"*), derive the rule from them and **confirm the
    statement** with the user. Every rule comes out with at least one Given/When/Then example.
+   Those examples (and the requirements' acceptance criteria) are the [expected tests](../core/conventions.md#expected-tests) the implementation
+   must pass; do not mention test files or code on business pages.
 5. **Watch the vocabulary.** Every new or ambiguous term goes into the glossary. Point out conflicting
    synonyms (*"you said 'customer' and 'resident' — are they the same person?"*) and settle on one canonical term.
 6. **Separate policy from rule.** Policy = broad guideline (*"we prioritize residents' safety"*);

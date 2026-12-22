@@ -50,7 +50,7 @@ flowchart LR
 
 1. **RED phase — [/ticket:tdd](./ticket-tdd.md)**:
    - Changes the status to `in_progress` (in the wiki and the GitHub issue).
-   - Writes the unit/integration tests covering acceptance criteria and edge cases.
+   - Writes the unit/integration tests covering acceptance criteria, edge cases and every [expected test](../core/conventions.md#expected-tests) from the wiki and schema.
    - Runs the test suite and validates that the new tests fail for the right reason.
 
 2. **GREEN phase — [/ticket:code](./ticket-code.md)**:
@@ -60,6 +60,7 @@ flowchart LR
 
 3. **REFACTOR & SYNC phase — [/ticket:review](./ticket-review.md)**:
    - Runs the project's linters and static checkers.
+   - **Test gate:** every row of `## Test Traceability` is `green` or `n/a`; otherwise the pipeline stops here, without commit or completion.
    - Refactors duplication and simplifies the implementation while keeping the tests green.
    - Creates the strictly conventional commit:
      `git commit -m "<type>(<vertical>): <description> (#<issue>)"`

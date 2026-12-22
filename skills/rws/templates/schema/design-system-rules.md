@@ -48,6 +48,7 @@ updated: YYYY-MM-DD
 - **Rule:**
 - **Reason:**
 - **Example:** ✅ / ❌
+- **Expected test:** <what an automated test asserts> | n/a — <reason>
 - **Origin:** [[ui-spec]] · YYYY-MM-DD
 -->
 

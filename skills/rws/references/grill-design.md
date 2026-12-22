@@ -52,6 +52,7 @@ Present the spec by filling in the [ui-ux-spec.md](../templates/wiki/ui-ux-spec.
 - **References** table (app → what to copy → what to avoid);
 - ASCII wireframes of the main screens;
 - state matrix per component;
+- expected tests (interactions, states, accessibility that can be automated);
 - new tokens/rules proposed for the design system.
 
 And the table of writes:
@@ -74,6 +75,6 @@ And the table of writes:
 1. [/wiki:add](./wiki-add.md) → `wiki/ui-specs/<slug>.md` (`type: ui-spec`).
 2. [/wiki:increment](./wiki-increment.md) on the related feature/entity pages.
 3. [/schema:add](./schema-add.md) or [/schema:increment](./schema-increment.md) → `schema/design-system.md` ([design-system-rules.md](../templates/schema/design-system-rules.md) template).
-4. Run [/ticket:new](./ticket-new.md) for each planned UI task (components, screens, interactions), with the labels `vertical:ui` (or the feature's vertical) and `status:planned`.
+4. Run [/ticket:new](./ticket-new.md) for each planned UI task (components, screens, interactions), listing its [expected tests](../core/conventions.md#expected-tests) as `pending` in `## Test Traceability`, with the labels `vertical:ui` (or the feature's vertical) and `status:planned`.
 5. Append to `wiki/log.md`: `## [YYYY-MM-DD] grill-design | <screen/flow>` with the pages and tasks created.
 6. Suggest next steps: `/implement <ui-task>`, a prototype, neighboring screens without a spec.

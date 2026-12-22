@@ -38,7 +38,8 @@ updated: YYYY-MM-DD
 
 ## Examples
 <!-- Mandatory. At least one happy path and one edge case, in Given/When/Then,
-     with concrete business values. -->
+     with concrete business values. Each example is an expected test (BR-001/E1, /E2…):
+     never renumber them; append new ones at the end. -->
 
 ### Example 1 — <happy path>
 - **Given** <initial situation with concrete values>
