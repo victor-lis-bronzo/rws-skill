@@ -40,11 +40,11 @@ UI/UX runs only when the interface changed **and** the app can run locally. With
 
 ## Closing an issue
 
-The Maestro completes the task, wiki and log **on the PR branch**, takes the PR out of draft, waits for the remote checks, merges and closes the GitHub issue. Code and knowledge reach the base branch together. Branch protection and required approvals are never bypassed.
+The Maestro completes the task, wiki and log **on the PR branch**, takes the PR out of draft, waits for the remote checks, merges exactly the commit that was checked and closes the GitHub issue. Code and knowledge reach the base branch together. Branch protection and required approvals are never bypassed.
 
 ## If the session dies
 
-Open a new session and run the same command. The state is in the repository: the branch `rws/<slug>`, the PR, and one hidden line in the PR body with the two counters. Work resumes at the CI Gate.
+Open a new session and run the same command. The state is in the repository: the branch `rws/<slug>`, the PR, and one hidden line in the PR body with the two counters. Work resumes at the CI Gate, after you confirm it. Only PRs from this repository opened by you are resumed, and issues already delivered are skipped.
 
 ## Editing the diagram
 

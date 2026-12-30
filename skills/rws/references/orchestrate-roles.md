@@ -20,7 +20,7 @@ Read by the subagents dispatched by [/orchestrate](./orchestrate.md). Read **Com
 2. Follow [/ticket:tdd](./ticket-tdd.md), then [/ticket:code](./ticket-code.md), then steps 1-3 of [/ticket:review](./ticket-review.md) (refactor, test gate, conventional commit). Skip their status, index, log and issue steps.
 3. Update the entity, concept or ui-spec pages whose behavior changed and list them in `wiki_delta`.
 4. Stage files by name, never `git add .`. Commit and push.
-5. Open a **draft** PR if there is none, with the task link, the acceptance criteria and the line `<!-- rws:orchestrate cycle=<n> ci_retries=<n> -->`, with the packet's counters. Open it as soon as there is a commit, even when returning `fail`.
+5. Open a **draft** PR if there is none, with the task link, the acceptance criteria and the line `<!-- rws:orchestrate cycle=<n> ci_retries=<n> -->`, with the packet's counters. Open it as soon as there is a commit, even when returning `fail`. If the repository does not support drafts, open a normal PR titled "do not merge: under review".
 
 **Status:** `pass` · `fail` (could not reach green) · `needs_human` (wrong or contradictory spec, a test row that would need `n/a`, missing credential or dependency).
 

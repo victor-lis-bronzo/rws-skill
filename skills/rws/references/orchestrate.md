@@ -53,22 +53,23 @@ flowchart TD
 ### 1. Preflight
 
 1. **Tools.** Check a clean working tree, `gh auth status` and the remote, and whether the host can spawn subagents. See [Fallbacks](#fallbacks).
-2. **Resume.** Look for open PRs and unmerged branches named `rws/*`. If any belong to this backlog, follow [Resuming](#resuming) instead of starting them again.
-3. **Normalize the backlog into tasks.** Match each item to a `wiki/tasks/<slug>.md`. List items without one as tasks to create. For an existing GitHub issue, the new task takes its number in `github_issue` and no second issue is created. An item too vague to have testable acceptance criteria goes back to the user (suggest `/grill`); do not guess.
+2. **Find work to resume.** List PRs and branches named `rws/*`. Accept a PR only if it comes from this repository and was opened by the current user (`gh pr list --state all --limit 200 --json number,state,headRefName,isCrossRepository,author`); report any other and never check it out, run it or merge it. A branch whose PR was merged is finished. Do not act yet: resumed work goes into the confirmation, then follows [Resuming](#resuming).
+3. **Normalize the backlog into tasks.** Match each item to a `wiki/tasks/<slug>.md`. List items without one as tasks to create. For an existing GitHub issue, the new task takes its number in `github_issue` and no second issue is created. Drop tasks already `completed` or `cancelled` and report them. An item too vague to have testable acceptance criteria goes back to the user (suggest `/grill`); do not guess.
 4. **Order** by resolved `depends_on`, then priority, then `created`, as in [/implement](./implement.md#1-target-resolution-and-roadmap-analysis). Report cycles and dependencies outside the backlog that are not `completed`.
 5. **Resolve commands** for lint, typecheck, unit tests and the full suite (integration/e2e included) from `schema/schema.md`, then the project manifests. A missing command is `na`: never invent one. With no test command at all, ask the user.
 6. **Baseline.** On the updated base branch, run all of them plus `node <skill>/bin/lint-rws.js <project-root> --json`. Tests that run and fail → stop and report. A suite that cannot start for lack of environment is `na`. Keep the existing lint and `lint-rws` errors: later, only new ones count as failures.
-7. **UI environment.** Check whether the app runs locally with mock/seed data.
+7. **UI environment and remote checks.** Check whether the app runs locally with mock/seed data, and whether the repository has PR checks (CI config files, or checks on recent PRs).
 8. **One confirmation.** Show, and wait for an explicit yes:
    - ordered issues, and the tasks and GitHub issues to be created (including any created later by a split);
-   - gate commands, and which are `na`;
+   - PRs and branches to be resumed, with their counters;
+   - gate commands, and which are `na`, and whether remote checks exist;
    - base branch, merge method, and that PRs are **merged automatically** once everything passes;
    - UI issues without an environment: merge with UI marked "not validated" (recommended) or leave the PR ready for the user;
    - breaker policy: a blocked issue stops itself and its dependents, and independent issues continue.
 
 After the yes, run unattended until the queue ends or stops.
 
-9. **Planning PR.** If tasks must be created, do it now with [/ticket:new](./ticket-new.md) on `rws/backlog-YYYY-MM-DD`, and merge that PR before the first issue, so every issue branch contains its task. If it cannot be merged, stop and ask the user to merge it.
+9. **Planning PR.** If tasks must be created, do it now with [/ticket:new](./ticket-new.md) on `rws/backlog-YYYY-MM-DD`, open its PR and merge it before the first issue, so every issue branch contains its task. Its diff must touch only `wiki/`; wait for the checks and pin the merge as in [Close](#6-close). If it cannot be merged, stop and ask the user to merge it.
 
 ### 2. Dispatch the Coder
 
@@ -90,7 +91,8 @@ A retry adds the `blockers` to fix or, after a Gate failure, the failed command 
 
 Check out the branch and run lint, typecheck, unit tests and `lint-rws`. Send output to files in the OS temp folder; read the exit code and, on failure, a short tail.
 
-- First set `wiki_delta` from `git diff --name-only <base>...HEAD -- wiki/`, leaving out `index.md`, `log.md` and `tasks/` (the Coder's list is only a hint). Then add, commit and push the index line of any new page in it: an unindexed page is a `lint-rws` error.
+- First require a clean working tree and `HEAD` equal to the pushed branch. Uncommitted files → do not discard them: treat it as a Coder `fail`, with those files as the blocker.
+- Then set `wiki_delta` from `git diff --name-only <base>...HEAD -- wiki/`, leaving out `index.md`, `log.md` and `tasks/` (the Coder's list is only a hint), and add, commit and push the index line of any new page in it: an unindexed page is a `lint-rws` error.
 - **PASS** → set `has_ui_diff` from `git diff --name-only <base>...HEAD` (the Coder's value is only a hint), then go to the Reviewer.
 - **FAIL** → straight to a fresh Coder; costs one `ci_retries`.
 
@@ -156,8 +158,8 @@ The wiki goes in **before** the merge, so code and knowledge reach the base bran
    `## [YYYY-MM-DD] orchestrate | <slug>`
    `- Delivered [[<slug>]] (PR <ref>, cycle <n>, ci_retries <n>). Wiki delta: [[page]], … UI: pass | na (<reason>).`
 4. Run `lint-rws`. If your own commit broke it, fix it once, at no cost to the counters; if it still fails, `needs_human`.
-5. Push, un-draft (`gh pr ready`), then wait for the remote checks; some only start after un-drafting. No checks configured → proceed. Red → Gate failure. Still pending after 30 minutes → `needs_human`.
-6. Merge with the confirmed method. If the repository requires an approval, leave the PR ready and use `needs_human`.
+5. Push, note the pushed SHA, un-draft (`gh pr ready`), then wait for the remote checks; some only start after un-drafting. If Preflight found no remote checks, proceed. If it found them, "no checks reported" means pending, not passed. Red → Gate failure. Still pending after 30 minutes → `needs_human`.
+6. Merge with the confirmed method and `--match-head-commit <pushed SHA>`. If the head moved, someone else pushed: do not merge, use `needs_human`. If the repository requires an approval, leave the PR ready and use `needs_human`.
 7. Close the GitHub issue as in step 5 of [/ticket:review](./ticket-review.md), update the base branch and take the next issue.
 
 If a check fails after step 3, set the task back to `in_progress` and the PR back to draft (`gh pr ready --undo`) before dispatching the Coder. On the next Close, update the unmerged log entry instead of adding another.
@@ -185,13 +187,16 @@ One table: issue, result (merged, needs-human, skipped), PR, cycles used, UI (pa
 
 State lives in the repository, not in the conversation:
 
+Only PRs accepted in Preflight and listed in the confirmation qualify.
+
 - **Open PR from `rws/<slug>`** → read the counters from its marker (missing or malformed → ask the user, never assume 0) and restart at the CI Gate, with a full review.
-- **Open planning PR (`rws/backlog-*`)** → merge it, or ask the user to, before the first issue.
+- **Open planning PR (`rws/backlog-*`)** → finish it as in Preflight step 9, before the first issue.
 - **Branch without a PR** → ask the user whether to continue it or start over.
 - **Merged PR with an open issue** → just close the issue.
 - **Issue labeled `needs-human`** → resume only when the user says the blocker is solved. Their explicit yes is the only thing that resets the counters; remove the label.
 
 ## Fallbacks
 
+- **Draft PRs not supported by the repository's plan:** open normal PRs, skip the draft and un-draft steps, and add "do not merge: under review" to the title until Close.
 - **No `gh` or no remote:** `pr_ref` is null and the Reviewer reads the branch diff. In the confirmation, ask whether to merge locally into the base branch or stop at "branch ready"; in the second case, dependents wait. Planning tasks are committed on the local base branch. Counters are not persisted. Skip every `gh` step; the log entry and the final report carry what would go in the PR.
 - **No subagents in the host:** play the roles yourself in sequence, reading only each role's section and producing its JSON. Say in the confirmation and in the final report that the review was not independent.
