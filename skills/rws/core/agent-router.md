@@ -68,7 +68,7 @@ flowchart TD
 4. **Unsure between `/grill` and `/grill-design`** → behavior/data/rules = `/grill`; appearance/interaction/visual flow = `/grill-design`. Large features: `/grill` first, then `/grill-design`.
 5. **Unsure between `/grill-business`, `/grill` and `/grill-design`** → *what the business demands* (rule, requirement, policy, in stakeholder language) = `/grill-business`; *how the system does it* = `/grill`; *how it looks* = `/grill-design`. Feature whose business side is still hazy: `/grill-business` → `/grill` → `/grill-design`.
 6. **Unsure between `/ticket:new` and `/implement`** → `/ticket:new` only plans/records the task (wiki + issue); `/implement` gets hands-on with the code using TDD.
-7. **Unsure between `/implement` and `/orchestrate`** → one task with the user following along = `/implement`; several tasks delivered unattended, with PRs merged after review = `/orchestrate`. Never start `/orchestrate` on your own: suggest it.
+7. **Unsure between `/implement` and `/orchestrate`** → one task with the user following along = `/implement`; several tasks delivered unattended, with PRs merged after review = `/orchestrate`. Start `/orchestrate` only when the user asks for it, by command or in words ("here is the backlog, deliver it"); otherwise just suggest it. Its confirmation is always required.
 8. **"Is this wiki page / rule implemented?"** → check its [expected tests](./conventions.md#expected-tests) with `/rws:lint`, not the page `status`.
 9. **Destructive action (`remove`)** → always confirm with the user first.
 10. **Still unsure** → ask the user, offering the 2 most likely options with your recommendation.

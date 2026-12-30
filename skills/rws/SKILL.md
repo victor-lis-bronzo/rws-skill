@@ -43,7 +43,7 @@ Full details: [core/architecture.md](./core/architecture.md).
 
 ## 3. Commands
 
-**How to invoke:** `/rws <command> [args]`, for example `/rws grill`, `/rws ticket:new`, `/rws wiki:add payments` (in the Claude Code plugin: `/rws:rws grill`). The `/ticket-new` form (hyphenated) and plain-text mentions also work. The arguments received after `/rws` are the command: open the matching workflow from the table below. With no arguments, run the protocol in section 2 and offer the [router](./core/agent-router.md) menu.
+**How to invoke:** `/rws <command> [args]`, for example `/rws grill`, `/rws ticket:new`, `/rws wiki:add payments` (in the Claude Code plugin, each command has its own entry: `/rws:grill`, `/rws:ticket:new`, `/rws:wiki:add payments`). The `/ticket-new` form (hyphenated) and plain-text mentions also work. The arguments received after `/rws` are the command: open the matching workflow from the table below. If they are a request in plain words instead of a command (`/rws I want to add discount coupons`), pick the workflow with the [router](./core/agent-router.md), say which one you chose and follow it; if two fit, ask. Choose `/orchestrate` only when they ask to deliver a backlog or several tasks; otherwise just suggest it. With no arguments, run the protocol in section 2 and offer the [router](./core/agent-router.md) menu.
 
 Grammar: `/<scope>:<action>` — scopes `raw-source | wiki | schema | ticket`, actions `add | remove | increment | new | tdd | code | review`.
 

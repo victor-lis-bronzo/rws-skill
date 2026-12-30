@@ -39,7 +39,7 @@ claude plugin marketplace add victor-lis-bronzo/rws-skill
 claude plugin install rws@rws-skill
 ```
 
-Plugin skills are namespaced: invoke as `/rws:rws`.
+Type `/rws:` to see every command in the menu, e.g. `/rws:grill`, `/rws:ticket:new` or `/rws:orchestrate`.
 
 ### 3. Antigravity plugin
 
@@ -88,7 +88,7 @@ Manual, script and `npx skills` installs invoke as plain `/rws <command>`.
 
 ## Commands
 
-Everything ships as **one skill** (`rws`), so there is a single install. Run workflows as arguments: `/rws grill`, `/rws ticket:new`, `/rws wiki:add payments` (Claude Code plugin: `/rws:rws grill`). Workflows live in `skills/rws/references/`, and the skill routes to the right one. Plain-text mentions such as "run ticket-new" work too. Individual commands do not appear as separate entries in the autocomplete menu.
+Everything ships as **one skill** (`rws`), so there is a single install. In the Claude Code plugin, each command is its own menu entry: type `/rws:` and pick one (`/rws:grill`, `/rws:ticket:new`, `/rws:wiki:add payments`). In every other install, run workflows as arguments: `/rws grill`, `/rws ticket:new`, `/rws wiki:add payments`. Workflows live in `skills/rws/references/`, and the skill routes to the right one. Plain-text mentions such as "run ticket-new" work too.
 
 Grammar: `/<scope>:<action>` with scopes `raw-source · wiki · schema · ticket` and actions `add · remove · increment · new · tdd · code · review`.
 
@@ -97,7 +97,7 @@ Grammar: `/<scope>:<action>` with scopes `raw-source · wiki · schema · ticket
 | `/rws summary` | Summary so the agent can decide which workflow to use |
 | `/setup-brown-space` | Audits an existing codebase, shows what it understood, seeds raw/wiki/schema |
 | `/setup-green-space` | Defines and initializes a clean RWS architecture in a new project |
-| `/grill` · `/grill-me` | Socratic brainstorm until it understands what you want → writes wiki, schema and tasks |
+| `/grill` (alias `/rws grill-me`) | Socratic brainstorm until it understands what you want → writes wiki, schema and tasks |
 | `/grill-design` | UI/UX brainstorm with named patterns and reference apps → `wiki/ui-specs/` + UI tasks |
 | `/grill-business` | Business-only interview (no code, no tickets) → rules, requirements and processes in `wiki/business/`, readable by non-technical stakeholders |
 | `/ticket:new` · `:add` | Create a wiki task + GitHub issue, or export an existing task to an issue |
@@ -111,6 +111,8 @@ Grammar: `/<scope>:<action>` with scopes `raw-source · wiki · schema · ticket
 
 ### Getting started
 
+No need to memorize commands: describe what you want (`/rws I want to add discount coupons`) and the skill picks the workflow.
+
 - **New project:** `/setup-green-space`, then `/grill` to shape the requirements.
 - **Existing project:** `/setup-brown-space` to audit the codebase and seed the base.
 - **New material arrived:** `/raw-source:add`
@@ -120,7 +122,7 @@ Grammar: `/<scope>:<action>` with scopes `raw-source · wiki · schema · ticket
 
 ### Orchestrating a backlog
 
-`/rws orchestrate #12 #15 #18` (or task slugs, `vertical:billing`, a file, pasted text) turns the session into the Maestro. It shows the plan, asks for **one** confirmation, and then takes one issue at a time:
+`/rws orchestrate #12 #15 #18` (plugin: `/rws:orchestrate #12 #15 #18`; or task slugs, `vertical:billing`, a file, pasted text) turns the session into the Maestro. It shows the plan, asks for **one** confirmation, and then takes one issue at a time:
 
 **Coder** (TDD + draft PR) → **CI Gate** (lint, typecheck, unit, `lint-rws`; no LLM) → **Reviewer** → **QA** → **UI/UX** (only for UI changes) → wiki update and **merge**.
 
@@ -134,6 +136,7 @@ Each issue gets at most 2 CI retries and 2 rework cycles. After that, or when a 
 rws-skill/
 ├── .claude-plugin/      # Claude Code plugin + marketplace manifests
 ├── plugin.json          # Antigravity plugin manifest
+├── claude/commands/     # menu entries of the Claude Code plugin; each one only calls the skill
 ├── scripts/             # install.sh, install.ps1, check-links.js
 ├── skills/rws/          # the skill: self-contained, this is what gets installed
 │   ├── SKILL.md
@@ -152,7 +155,7 @@ rws-skill/
 node skills/rws/bin/lint-rws.js <project-root>          # report
 node skills/rws/bin/lint-rws.js <project-root> --json   # machine-readable
 node skills/rws/bin/lint-rws.js examples/demo           # try it on the example
-node scripts/check-links.js                             # validate the skill's relative links
+node scripts/check-links.js                             # validate the skill's links and menu entries
 ```
 
 Exit code `1` on errors (useful in CI). An installed skill has the linter at `<skills-dir>/rws/bin/lint-rws.js`.
@@ -166,6 +169,8 @@ Exit code `1` on errors (useful in CI). An installed skill has the linter at `<s
 ## Releasing
 
 The version lives in both `plugin.json` (repo root, for agy) and `.claude-plugin/plugin.json` (Claude). Bump both.
+
+A new workflow in `skills/rws/references/` also needs its menu entry in `claude/commands/`; `scripts/check-links.js` fails if one is missing.
 
 ## License
 
