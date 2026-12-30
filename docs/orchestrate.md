@@ -14,7 +14,7 @@ Open a new session in the project and pass the backlog:
 /rws orchestrate #12 #15 #18
 ```
 
-In the Claude Code plugin, use `/rws:rws orchestrate …`. The backlog can also be task slugs, `vertical:<name>`, a file or pasted text. With no argument, it takes every planned task in the wiki.
+In the Claude Code plugin, use `/rws:orchestrate …`. The backlog can also be task slugs, `vertical:<name>`, a file or pasted text. With no argument, it takes every planned task in the wiki.
 
 The Maestro first checks the tools, the test baseline and the order of the issues, then shows the plan and asks for **one** confirmation. After that it runs on its own, so read the plan carefully: your yes covers the automatic merges.
 

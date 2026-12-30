@@ -6,7 +6,7 @@ This repository is the **RWS (Raw Sources, Wiki & Schema)** skill.
 - Decision router: [skills/rws/core/agent-router.md](./skills/rws/core/agent-router.md).
 - Workflows live in `skills/rws/references/<name>.md`; the `rws` skill is installed as a single self-contained folder (`agy plugin install <repo>` or `scripts/install.sh --agy`). In conversation text, `/ticket:new` and `/ticket-new` are equivalent.
 
-Invocation: `/rws <command>` (e.g. `/rws grill`); in the Claude Code plugin, `/rws:rws <command>`. The commands below work as an argument or a plain-text mention.
+Invocation: `/rws <command>` (e.g. `/rws grill`); in the Claude Code plugin, `/rws:<command>` (e.g. `/rws:grill`, `/rws:ticket:new`; the alias `grill-me` has no entry of its own). The commands below work as an argument or a plain-text mention.
 
 ## Rules
 1. `raw/` immutable · `wiki/` maintained by the agent (always update `index.md` + `log.md`) · `schema/` only with approval.

@@ -3,7 +3,7 @@
 This repository is the **RWS (Raw Sources, Wiki & Schema)** skill.
 The canonical instruction is in [skills/rws/SKILL.md](./skills/rws/SKILL.md): **read it in full before acting**.
 
-Invocation: `/rws <command>` (e.g. `/rws grill`); in the Claude Code plugin, `/rws:rws <command>`. The commands below work as an argument or a plain-text mention.
+Invocation: `/rws <command>` (e.g. `/rws grill`); in the Claude Code plugin, `/rws:<command>` (e.g. `/rws:grill`, `/rws:ticket:new`; the alias `grill-me` has no entry of its own). The commands below work as an argument or a plain-text mention.
 
 ## How Claude Code should operate
 1. At the start of the session, follow the *Mandatory protocol* in [skills/rws/SKILL.md](./skills/rws/SKILL.md#2-mandatory-protocol-every-session).

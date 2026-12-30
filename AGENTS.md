@@ -3,7 +3,7 @@
 This repository is the **RWS (Raw Sources, Wiki & Schema)** skill, based on
 [Andrej Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) pattern.
 
-Invocation: `/rws <command>` (e.g. `/rws grill`); in the Claude Code plugin, `/rws:rws <command>`. The commands below work as an argument or a plain-text mention.
+Invocation: `/rws <command>` (e.g. `/rws grill`); in the Claude Code plugin, `/rws:<command>` (e.g. `/rws:grill`, `/rws:ticket:new`; the alias `grill-me` has no entry of its own). The commands below work as an argument or a plain-text mention.
 
 ## Main instruction
 Before any task, read [skills/rws/SKILL.md](./skills/rws/SKILL.md) and follow the *Mandatory protocol*.
