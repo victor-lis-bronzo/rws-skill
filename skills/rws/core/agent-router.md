@@ -23,6 +23,7 @@ flowchart TD
     D -- "Business rules / requirements (no code)" --> GB["/grill-business"]
     D -- "Create task + issue" --> TN["/ticket:new"]
     D -- "Build code / TDD" --> IMP["/implement"]
+    D -- "Deliver a whole backlog" --> ORC["/orchestrate"]
     D -- "New external material" --> RA["/raw-source:add"]
     D -- "Question about the project" --> Q["Query: index.md → pages → raw"]
     D -- "New fact about something documented" --> WI["/wiki:increment"]
@@ -44,7 +45,8 @@ flowchart TD
 | Write automated tests before the code (RED phase) | `/ticket:tdd` |
 | Implement production code to make the tests pass (GREEN phase) | `/ticket:code` |
 | Lint, type checking, conventional commit, close issue and update wiki | `/ticket:review` |
-| Implement a complete feature by ticket, vertical or roadmap (orchestrator) | `/implement` |
+| Implement one task by ticket, or the next one of a vertical or roadmap | `/implement` |
+| Deliver a list of issues, a vertical or the whole roadmap with subagents and PRs; "here is the backlog" | `/orchestrate` |
 | Plain request to build or fix behavior, no command ("implement X", "fix Y") | `/implement` (create the task first if there is none) |
 | User pasted/attached an article, PDF, transcript, screenshot, dump, issue, thread | `/raw-source:add` |
 | New version of/addendum to an existing source | `/raw-source:increment` |
@@ -66,9 +68,10 @@ flowchart TD
 4. **Unsure between `/grill` and `/grill-design`** → behavior/data/rules = `/grill`; appearance/interaction/visual flow = `/grill-design`. Large features: `/grill` first, then `/grill-design`.
 5. **Unsure between `/grill-business`, `/grill` and `/grill-design`** → *what the business demands* (rule, requirement, policy, in stakeholder language) = `/grill-business`; *how the system does it* = `/grill`; *how it looks* = `/grill-design`. Feature whose business side is still hazy: `/grill-business` → `/grill` → `/grill-design`.
 6. **Unsure between `/ticket:new` and `/implement`** → `/ticket:new` only plans/records the task (wiki + issue); `/implement` gets hands-on with the code using TDD.
-7. **"Is this wiki page / rule implemented?"** → check its [expected tests](./conventions.md#expected-tests) with `/rws:lint`, not the page `status`.
-8. **Destructive action (`remove`)** → always confirm with the user first.
-9. **Still unsure** → ask the user, offering the 2 most likely options with your recommendation.
+7. **Unsure between `/implement` and `/orchestrate`** → one task with the user following along = `/implement`; several tasks delivered unattended, with PRs merged after review = `/orchestrate`. Never start `/orchestrate` on your own: suggest it.
+8. **"Is this wiki page / rule implemented?"** → check its [expected tests](./conventions.md#expected-tests) with `/rws:lint`, not the page `status`.
+9. **Destructive action (`remove`)** → always confirm with the user first.
+10. **Still unsure** → ask the user, offering the 2 most likely options with your recommendation.
 
 ## 4. Common chains
 
@@ -79,6 +82,7 @@ flowchart TD
 | Business discovery | `/raw-source:add` (minutes/contracts) → `/grill-business` → approval → `/wiki:add` (rules/requirements) → `/grill` |
 | New feature (end to end) | `/grill` → approval → `/wiki:add` + `/ticket:new` → `/implement` |
 | New screen (UI end to end) | `/grill-design` → approval → `/wiki:add` (ui-spec) + `/ticket:new` (ui) → `/implement` |
+| Backlog delivery (new session) | `/grill` → `/ticket:new` × N → `/orchestrate <backlog>` |
 | Step-by-step execution | `/ticket:tdd` → `/ticket:code` → `/ticket:review` |
 | Material ingestion | `/raw-source:add` → cascading `/wiki:add` / `/wiki:increment` |
 | Maintenance | `/rws:lint` → `/wiki:increment` / `/wiki:remove` for each finding |

@@ -22,6 +22,7 @@ Invocation: `/rws <command>` (e.g. `/rws grill`); in the Claude Code plugin, `/r
 | `/ticket:new` · `:add` | `skills/rws/references/ticket-<action>.md` |
 | `/ticket:tdd` · `:code` · `:review` | `skills/rws/references/ticket-<action>.md` |
 | `/implement` | `skills/rws/references/implement.md` |
+| `/orchestrate <backlog>` | `skills/rws/references/orchestrate.md` |
 | `/raw-source:add` · `:remove` · `:increment` | `skills/rws/references/raw-source-<action>.md` |
 | `/wiki:add` · `:remove` · `:increment` | `skills/rws/references/wiki-<action>.md` |
 | `/schema:add` · `:remove` · `:increment` | `skills/rws/references/schema-<action>.md` |

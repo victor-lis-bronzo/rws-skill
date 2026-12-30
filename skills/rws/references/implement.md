@@ -2,6 +2,8 @@
 
 **Goal:** orchestrate the mechanical construction of software from persistent specifications in the wiki, applying the full TDD cycle through to final delivery with a clean, traceable history.
 
+To deliver several tasks unattended, with subagents and PRs, use [/orchestrate](./orchestrate.md).
+
 ## Ways to Invoke
 
 | Invocation | Behavior |

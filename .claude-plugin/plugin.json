@@ -1,6 +1,6 @@
 {
   "name": "rws",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Raw Sources, Wiki & Schema (RWS): maintain a persistent LLM-curated project wiki (Karpathy LLM Wiki), with Socratic grilling and TDD orchestration.",
   "author": { "name": "victor-lis-bronzo" },
   "homepage": "https://github.com/victor-lis-bronzo/rws-skill",

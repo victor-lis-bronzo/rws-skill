@@ -5,15 +5,17 @@ description: >-
   architecture based on Andrej Karpathy's "LLM Wiki" pattern. ALWAYS use it when the
   project contains raw/, wiki/ or schema/ folders, or when the user asks to audit a
   codebase, record knowledge, plan features (grill), plan UI/UX (grill-design), develop
-  business rules/requirements without talking about code (grill-business), or run commands
+  business rules/requirements without talking about code (grill-business), deliver a whole
+  backlog with subagents (orchestrate), or run commands
   in the /<scope>:<action> format (raw-source, wiki, schema × add, remove, increment).
-argument-hint: "<command> [args], e.g. grill | grill-design | grill-business | ticket:new | wiki:add | implement | rws:lint"
+argument-hint: "<command> [args], e.g. grill | grill-design | grill-business | ticket:new | wiki:add | implement | orchestrate <backlog> | rws:lint"
 ---
 
 # RWS — Raw Sources, Wiki & Schema
 
 > General instruction. If this skill is active, **read this whole file before any action**
 > and consult the [Agent Router](./core/agent-router.md) whenever you need to decide what to do.
+> Exception: a subagent dispatched by `/orchestrate` reads only its packet and [its role](./references/orchestrate-roles.md).
 
 ## 1. The model in 30 seconds
 
@@ -55,7 +57,8 @@ Grammar: `/<scope>:<action>` — scopes `raw-source | wiki | schema | ticket`, a
 | `/grill-business` | [grill-business](./references/grill-business.md) — business rules and requirements, no tickets |
 | `/ticket:new` · `:add` | [new](./references/ticket-new.md) · [add](./references/ticket-add.md) |
 | `/ticket:tdd` · `:code` · `:review` | [tdd](./references/ticket-tdd.md) · [code](./references/ticket-code.md) · [review](./references/ticket-review.md) |
-| `/implement` | [implement](./references/implement.md) — implementation / roadmap orchestrator |
+| `/implement` | [implement](./references/implement.md) — one task, built inline |
+| `/orchestrate <backlog>` | [orchestrate](./references/orchestrate.md) — a whole backlog through subagents, gates and PRs ([roles and handoff contract](./references/orchestrate-roles.md)) |
 | `/raw-source:add` · `:remove` · `:increment` | [add](./references/raw-source-add.md) · [remove](./references/raw-source-remove.md) · [increment](./references/raw-source-increment.md) |
 | `/wiki:add` · `:remove` · `:increment` | [add](./references/wiki-add.md) · [remove](./references/wiki-remove.md) · [increment](./references/wiki-increment.md) |
 | `/schema:add` · `:remove` · `:increment` | [add](./references/schema-add.md) · [remove](./references/schema-remove.md) · [increment](./references/schema-increment.md) |

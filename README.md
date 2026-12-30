@@ -102,7 +102,8 @@ Grammar: `/<scope>:<action>` with scopes `raw-source · wiki · schema · ticket
 | `/grill-business` | Business-only interview (no code, no tickets) → rules, requirements and processes in `wiki/business/`, readable by non-technical stakeholders |
 | `/ticket:new` · `:add` | Create a wiki task + GitHub issue, or export an existing task to an issue |
 | `/ticket:tdd` · `:code` · `:review` | TDD cycle: failing tests, green code, lint/conventional commit/closure |
-| `/implement` | Implementation orchestrator driven by ticket, vertical or autonomous roadmap analysis |
+| `/implement` | Builds one task inline with TDD, chosen by ticket, vertical or roadmap |
+| `/orchestrate <backlog>` | Delivers a whole backlog: subagents code, review and QA each issue, and approved PRs are merged |
 | `/raw-source:add` · `:remove` · `:increment` | Ingest, archive or version sources |
 | `/wiki:add` · `:remove` · `:increment` | Create, remove or enrich pages |
 | `/schema:add` · `:remove` · `:increment` | Create, remove or evolve rules |
@@ -115,6 +116,17 @@ Grammar: `/<scope>:<action>` with scopes `raw-source · wiki · schema · ticket
 - **New material arrived:** `/raw-source:add`
 - **About to design screens:** `/grill-design`
 - **Business rules unclear:** `/grill-business` before `/grill`
+- **Backlog ready to build:** open a new session and run `/orchestrate <backlog>`
+
+### Orchestrating a backlog
+
+`/rws orchestrate #12 #15 #18` (or task slugs, `vertical:billing`, a file, pasted text) turns the session into the Maestro. It shows the plan, asks for **one** confirmation, and then takes one issue at a time:
+
+**Coder** (TDD + draft PR) → **CI Gate** (lint, typecheck, unit, `lint-rws`; no LLM) → **Reviewer** → **QA** → **UI/UX** (only for UI changes) → wiki update and **merge**.
+
+![Orchestration flow](docs/orchestrate-flow.svg)
+
+Each issue gets at most 2 CI retries and 2 rework cycles. After that, or when a decision is yours, it is labeled `needs-human` and only its dependents wait. The confirmation covers automatic merges; branch protection is always respected. How it works, step by step: [docs/orchestrate.md](docs/orchestrate.md).
 
 ## Repository layout
 
@@ -129,6 +141,7 @@ rws-skill/
 │   ├── templates/       # raw / wiki / schema page templates
 │   ├── references/      # one file per workflow
 │   └── bin/lint-rws.js  # dependency-free linter (Node >= 18)
+├── docs/                # guides for people (orchestration flow and diagram)
 ├── examples/demo/       # sample project already in RWS format
 └── AGENTS.md · CLAUDE.md · GEMINI.md   # thin agent adapters
 ```
