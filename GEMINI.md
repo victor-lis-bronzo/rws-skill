@@ -13,4 +13,5 @@ Invocation: `/rws <command>` (e.g. `/rws grill`); in the Claude Code plugin, `/r
 2. Use the multiple-choice question tool in `/grill`, `/grill-design` and `/grill-business`, with the recommended option first.
 3. In `/setup-brown-space` on large repositories, delegate the module scan to research subagents.
 4. In `/ticket:tdd` and `/ticket:code`, strictly follow the RED and GREEN phases. In `/ticket:review`, create strict conventional commits.
-5. Command mapping: identical to [CLAUDE.md](./CLAUDE.md#command-map). Accept `/ticket:new` and `/ticket-new`, `/wiki:add` and `/wiki-add`, etc. interchangeably.
+5. In `/orchestrate`, dispatch each role to a subagent; without subagents, follow its *Fallbacks* section.
+6. Command mapping: identical to [CLAUDE.md](./CLAUDE.md#command-map). Accept `/ticket:new` and `/ticket-new`, `/wiki:add` and `/wiki-add`, etc. interchangeably.

@@ -30,6 +30,7 @@ as an invocation and follow the matching file:
 | `grill-business` | `skills/rws/references/grill-business.md` |
 | `ticket:{new,add,tdd,code,review}` | `skills/rws/references/ticket-<action>.md` |
 | `implement` | `skills/rws/references/implement.md` |
+| `orchestrate <backlog>` | `skills/rws/references/orchestrate.md` |
 | `raw-source:{add,remove,increment}` | `skills/rws/references/raw-source-<action>.md` |
 | `wiki:{add,remove,increment}` | `skills/rws/references/wiki-<action>.md` |
 | `schema:{add,remove,increment}` | `skills/rws/references/schema-<action>.md` |

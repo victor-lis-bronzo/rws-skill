@@ -2,6 +2,8 @@
 
 **Goal:** finish the delivery cycle by ensuring static code quality, schema compliance, a standardized Git history via conventional commits, the new reality persisted in the wiki, and the issue closed.
 
+> Inside [/orchestrate](./orchestrate.md), the Coder runs only steps 1-3 and stages files by name; the Maestro does the rest after review.
+
 ## Steps
 
 1. **Static Quality and Refactoring (REFACTOR)**:

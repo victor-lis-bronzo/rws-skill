@@ -58,7 +58,7 @@ The header is standardized so simple tools can parse it:
 ```
 
 Valid operations: `setup`, `ingest`, `query`, `lint`, `grill`, `grill-design`, `grill-business`,
-`ticket:new|add|tdd|code|review`, `implement`,
+`ticket:new|add|tdd|code|review`, `implement`, `orchestrate`,
 `raw-source:add|remove|increment`, `wiki:add|remove|increment`, `schema:add|remove|increment`.
 
 ```markdown
