@@ -57,8 +57,8 @@ flowchart TD
 3. **Normalize the backlog into tasks.** Match each item to a `wiki/tasks/<slug>.md`. List items without one as tasks to create. For an existing GitHub issue, the new task takes its number in `github_issue` and no second issue is created. Drop tasks already `completed` or `cancelled` and report them. An item too vague to have testable acceptance criteria goes back to the user (suggest `/grill`); do not guess.
 4. **Order** by resolved `depends_on`, then priority, then `created`, as in [/implement](./implement.md#1-target-resolution-and-roadmap-analysis). Report cycles and dependencies outside the backlog that are not `completed`.
 5. **Resolve commands** for lint, typecheck, unit tests and the full suite (integration/e2e included) from `schema/schema.md`, then the project manifests. A missing command is `na`: never invent one. With no test command at all, ask the user.
-6. **Baseline.** On the updated base branch, run all of them plus `node <skill>/bin/lint-rws.js <project-root> --json`. Tests that run and fail → stop and report. A suite that cannot start for lack of environment is `na`. Keep the existing lint and `lint-rws` errors: later, only new ones count as failures.
-7. **UI environment and remote checks.** Check whether the app runs locally with mock/seed data, and whether the repository has PR checks (CI config files, or checks on recent PRs).
+6. **Baseline.** On the updated base branch, run all of them plus `node <skill>/bin/lint-rws.js <project-root> --json`. Tests that run and fail → stop and report. A suite that cannot start for lack of environment is `na`. Keep the existing lint and `lint-rws` errors: later, only new ones count as failures. Remove the artifacts these runs created.
+7. **UI environment and remote checks.** Check whether the app runs locally with mock/seed data, and whether the repository has PR checks (checks on recent PRs, or workflows triggered by PRs or branch pushes). Count only the ones that match the changed paths: a PR that touches only `wiki/` may have none.
 8. **One confirmation.** Show, and wait for an explicit yes:
    - ordered issues, and the tasks and GitHub issues to be created (including any created later by a split);
    - PRs and branches to be resumed, with their counters;
@@ -91,8 +91,9 @@ A retry adds the `blockers` to fix or, after a Gate failure, the failed command 
 
 Check out the branch and run lint, typecheck, unit tests and `lint-rws`. Send output to files in the OS temp folder; read the exit code and, on failure, a short tail.
 
-- First require a clean working tree and `HEAD` equal to the pushed branch. Uncommitted files → do not discard them: treat it as a Coder `fail`, with those files as the blocker.
-- Then set `wiki_delta` from `git diff --name-only <base>...HEAD -- wiki/`, leaving out `index.md`, `log.md` and `tasks/` (the Coder's list is only a hint), and add, commit and push the index line of any new page in it: an unindexed page is a `lint-rws` error.
+- First compare `HEAD` with the pushed branch: local ahead → push; remote ahead or diverged → `needs_human`; no remote → skip. Then require a clean working tree. Uncommitted files → do not discard them: treat it as a Coder `fail`, with those files as the blocker.
+- Set `wiki_delta` from `git diff --name-only <base>...HEAD -- wiki/`, leaving out `index.md`, `log.md` and `tasks/` (the Coder's list is only a hint), and add, commit and push the index line of any new page in it: an unindexed page is a `lint-rws` error.
+- After each run, remove the artifacts that run created, so they are not charged to the Coder.
 - **PASS** → set `has_ui_diff` from `git diff --name-only <base>...HEAD` (the Coder's value is only a hint), then go to the Reviewer.
 - **FAIL** → straight to a fresh Coder; costs one `ci_retries`.
 
